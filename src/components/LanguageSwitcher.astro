@@ -1,0 +1,165 @@
+---
+/**
+ * 语言切换器组件
+ * 允许用户在中文和英文之间切换
+ */
+
+import { languages, type Lang } from '@/i18n/config';
+import { switchLanguagePath } from '@/i18n/utils';
+
+interface Props {
+  currentLang: Lang;
+  currentPath: string;
+}
+
+const { currentLang, currentPath } = Astro.props;
+
+// 获取所有语言选项
+const languageOptions = Object.entries(languages).map(([code, info]) => ({
+  code: code as Lang,
+  name: info.name,
+  isCurrent: code === currentLang,
+  url: switchLanguagePath(currentPath, code as Lang),
+}));
+---
+
+<div class="language-switcher">
+  <button
+    id="lang-btn"
+    class="focus-outline"
+    aria-label="Select language"
+    aria-expanded="false"
+    aria-haspopup="true"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="icon-tabler"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      stroke-width="1.5"
+      stroke="currentColor"
+      fill="none"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+      <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"></path>
+      <path d="M3.6 9h16.8"></path>
+      <path d="M3.6 15h16.8"></path>
+      <path d="M11.5 3a17 17 0 0 0 0 18"></path>
+      <path d="M12.5 3a17 17 0 0 1 0 18"></path>
+    </svg>
+    <span class="sr-only">Language: {languages[currentLang].name}</span>
+    <span class="lang-text">{languages[currentLang].name}</span>
+  </button>
+
+  <ul id="lang-menu" role="menu" class="lang-menu hidden">
+    {
+      languageOptions.map(option => (
+        <li role="menuitem">
+          <a
+            href={option.url}
+            class:list={['lang-option', { active: option.isCurrent }]}
+            data-lang={option.code}
+            aria-current={option.isCurrent ? 'true' : 'false'}
+          >
+            {option.name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .language-switcher {
+    @apply relative;
+  }
+
+  #lang-btn {
+    @apply flex items-center gap-1 p-2 rounded-md hover:bg-skin-fill transition-colors;
+  }
+
+  .lang-text {
+    @apply text-sm font-medium;
+  }
+
+  .lang-menu {
+    @apply absolute right-0 mt-2 py-1 bg-skin-fill border border-skin-line rounded-md shadow-lg z-10 min-w-[120px];
+  }
+
+  .lang-menu.hidden {
+    @apply invisible opacity-0 scale-95 transition-all duration-200;
+  }
+
+  .lang-menu:not(.hidden) {
+    @apply visible opacity-100 scale-100 transition-all duration-200;
+  }
+
+  .lang-option {
+    @apply block px-4 py-2 text-sm hover:bg-skin-accent hover:text-skin-inverted transition-colors;
+  }
+
+  .lang-option.active {
+    @apply bg-skin-accent text-skin-inverted;
+  }
+
+  .icon-tabler {
+    @apply inline-block;
+  }
+
+  .sr-only {
+    @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
+    clip: rect(0, 0, 0, 0);
+  }
+</style>
+
+<script>
+  /**
+   * 语言切换器交互逻辑
+   */
+  function initLanguageSwitcher() {
+    const langBtn = document.getElementById('lang-btn');
+    const langMenu = document.getElementById('lang-menu');
+
+    if (!langBtn || !langMenu) return;
+
+    // 切换菜单显示/隐藏
+    langBtn.addEventListener('click', () => {
+      const isHidden = langMenu.classList.contains('hidden');
+      if (isHidden) {
+        langMenu.classList.remove('hidden');
+        langBtn.setAttribute('aria-expanded', 'true');
+      } else {
+        langMenu.classList.add('hidden');
+        langBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // 点击外部关闭菜单
+    document.addEventListener('click', e => {
+      if (!langBtn.contains(e.target as Node) && !langMenu.contains(e.target as Node)) {
+        langMenu.classList.add('hidden');
+        langBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // 语言切换时保存用户偏好
+    const langOptions = langMenu.querySelectorAll('.lang-option');
+    langOptions.forEach(option => {
+      option.addEventListener('click', (e) => {
+        const lang = (e.currentTarget as HTMLElement).dataset.lang;
+        if (lang) {
+          localStorage.setItem('preferredLang', lang);
+        }
+      });
+    });
+  }
+
+  // 页面加载时初始化
+  initLanguageSwitcher();
+
+  // 处理 Astro View Transitions（如果启用）
+  document.addEventListener('astro:after-swap', initLanguageSwitcher);
+</script>

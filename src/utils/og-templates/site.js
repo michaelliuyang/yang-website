@@ -2,7 +2,21 @@ import satori from "satori";
 import { SITE } from "@/config";
 import loadGoogleFonts from "../loadGoogleFont";
 
-export default async () => {
+/**
+ * 生成站点 OG 图片
+ * @param {string} [lang] - 语言代码（'zh' 或 'en'），默认使用全局配置
+ * @returns {Promise<string>} SVG 字符串
+ */
+export default async (lang) => {
+  // 根据语言选择对应的配置
+  const title = lang && SITE.i18n?.[lang]?.title
+    ? SITE.i18n[lang].title
+    : SITE.title;
+
+  const desc = lang && SITE.i18n?.[lang]?.desc
+    ? SITE.i18n[lang].desc
+    : SITE.desc;
+
   return satori(
     {
       type: "div",
@@ -78,14 +92,14 @@ export default async () => {
                             type: "p",
                             props: {
                               style: { fontSize: 72, fontWeight: "bold" },
-                              children: SITE.title,
+                              children: title,
                             },
                           },
                           {
                             type: "p",
                             props: {
                               style: { fontSize: 28 },
-                              children: SITE.desc,
+                              children: desc,
                             },
                           },
                         ],
@@ -122,7 +136,7 @@ export default async () => {
       width: 1200,
       height: 630,
       embedFont: true,
-      fonts: await loadGoogleFonts(SITE.title + SITE.desc + SITE.website),
+      fonts: await loadGoogleFonts(title + desc + SITE.website),
     }
   );
 };

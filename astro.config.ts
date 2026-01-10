@@ -17,6 +17,13 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: page => SITE.showArchives || !page.endsWith("/archives"),
+      i18n: {
+        defaultLocale: 'zh',
+        locales: {
+          zh: 'zh',
+          en: 'en',
+        },
+      },
     }),
   ],
   markdown: {

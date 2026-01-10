@@ -7,7 +7,12 @@ interface Tag {
   tagName: string;
 }
 
-const getUniqueTags = (posts: CollectionEntry<"blog">[]) => {
+/**
+ * 从文章数组中提取唯一标签
+ * @param posts 文章数组（支持任何博客集合）
+ * @returns 唯一标签数组
+ */
+const getUniqueTags = (posts: CollectionEntry<"blog-zh" | "blog-en">[]) => {
   const tags: Tag[] = posts
     .filter(postFilter)
     .flatMap(post => post.data.tags)

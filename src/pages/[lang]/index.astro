@@ -1,0 +1,121 @@
+---
+/**
+ * 多语言首页
+ */
+import type { GetStaticPaths } from "astro";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import { i18nConfig } from "@/i18n/config";
+import getSortedPosts from "@/utils/getSortedPosts";
+import type { Lang } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+import Card from "@/components/Card.astro";
+import Hr from "@/components/Hr.astro";
+import { SITE } from "@/config";
+
+export const getStaticPaths = (async () => {
+  const paths = [];
+
+  for (const lang of i18nConfig.locales) {
+    const posts = await getSortedPosts(lang as Lang);
+    const featuredPosts = posts.filter(({ data }) => data.featured);
+    const recentPosts = posts.filter(({ data }) => !data.featured).slice(0, SITE.postPerIndex);
+
+    paths.push({
+      params: { lang },
+      props: { posts, featuredPosts, recentPosts, lang },
+    });
+  }
+
+  return paths;
+}) satisfies GetStaticPaths;
+
+const { lang, featuredPosts, recentPosts } = Astro.props;
+const pageTitle = SITE.i18n[lang as Lang].title;
+const pageDesc = SITE.i18n[lang as Lang].desc;
+---
+
+<Layout title={pageTitle} description={pageDesc}>
+  <Header activeNav="home" />
+  <main id="main-content" data-layout="index">
+    <section id="hero" class="pt-8 pb-6">
+      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
+        {t(lang, 'home.greeting')}
+      </h1>
+
+      <p class="mb-4">
+        {t(lang, 'home.description')}
+      </p>
+
+      <p class="mb-4">
+        {t(lang, 'home.read_blog')}
+        <a
+          class="hover:text-skin-accent inline-block text-skin-accent underline decoration-dashed underline-offset-4"
+          href="https://github.com/satnaing/astro-paper#readme"
+          target="_blank"
+        >
+          {t(lang, 'home.readme')}
+        </a>
+        {t(lang, 'home.for_more_info')}
+      </p>
+    </section>
+
+    <Hr />
+
+    {
+      featuredPosts.length > 0 && (
+        <>
+          <section id="featured">
+            <h2 class="text-2xl font-semibold tracking-wide">
+              {t(lang, 'home.featured')}
+            </h2>
+            <ul>
+              {featuredPosts.map(({ data, id, filePath }) => (
+                <Card
+                  href={`/${lang}/posts/${id}`}
+                  frontmatter={data}
+                  filePath={filePath}
+                />
+              ))}
+            </ul>
+          </section>
+          {recentPosts.length > 0 && <Hr />}
+        </>
+      )
+    }
+
+    {
+      recentPosts.length > 0 && (
+        <section id="recent-posts">
+          <h2 class="text-2xl font-semibold tracking-wide">
+            {t(lang, 'home.recent_posts')}
+          </h2>
+          <ul>
+            {recentPosts.map(({ data, id, filePath }) => (
+              <Card
+                href={`/${lang}/posts/${id}`}
+                frontmatter={data}
+                filePath={filePath}
+              />
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <div class="all-posts-btn-wrapper text-center my-8">
+      <a
+        href={`/${lang}/posts/`}
+        class="hover:text-skin-accent inline-block text-skin-accent underline decoration-dashed underline-offset-4"
+      >
+        {t(lang, 'home.all_posts')}
+        <svg xmlns="http://www.w3.org/2000/svg" class="inline-block h-6 w-6 fill-current">
+          <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+        </svg>
+      </a>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

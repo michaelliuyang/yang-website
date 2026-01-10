@@ -1,0 +1,126 @@
+/**
+ * English translation dictionary
+ */
+
+export default {
+  // Navigation
+  nav: {
+    skip_to_content: 'Skip to content',
+    open_menu: 'Open Menu',
+    close_menu: 'Close Menu',
+    posts: 'Posts',
+    tags: 'Tags',
+    about: 'About',
+    archives: 'Archives',
+    search: 'Search',
+    toggle_theme: 'Toggles light & dark',
+  },
+
+  // Home page
+  home: {
+    greeting: 'Mingalaba',
+    rss_feed: 'RSS Feed',
+    description:
+      'AstroPaper is a minimal, responsive and SEO-friendly Astro blog theme. This theme follows best practices and provides out-of-the-box accessibility support.',
+    read_blog: 'Read the blog posts or check',
+    readme: 'README',
+    for_more_info: 'for more info.',
+    social_links: 'Social Links',
+    featured: 'Featured',
+    recent_posts: 'Recent Posts',
+    all_posts: 'All Posts',
+  },
+
+  // Pagination
+  pagination: {
+    prev: 'Prev',
+    next: 'Next',
+  },
+
+  // Post details
+  post: {
+    updated: 'Updated',
+    previous: 'Previous Post',
+    next: 'Next Post',
+    copy: 'Copy',
+    copied: 'Copied',
+    edit: 'Edit page',
+    back_to_top: 'Back To Top',
+    share: 'Share this post on',
+    go_back: 'Go back',
+  },
+
+  // Breadcrumb
+  breadcrumb: {
+    home: 'Home',
+    posts: 'Posts',
+    posts_page: 'Posts (page {page})',
+    page: 'page {page}',
+  },
+
+  // Page titles and descriptions
+  pages: {
+    posts: {
+      title: 'Posts',
+      desc: 'All the articles I\'ve posted.',
+    },
+    tags: {
+      title: 'Tags',
+      desc: 'All the tags used in posts.',
+    },
+    archives: {
+      title: 'Archives',
+      desc: 'All the articles I\'ve archived.',
+    },
+    search: {
+      title: 'Search',
+      desc: 'Search any article',
+      placeholder: 'Search articles...',
+      dev_warning: 'DEV mode Warning! Search functionality is only available in production build. Run',
+      dev_command: 'pnpm run build',
+    },
+    404: {
+      title: 'Page Not Found',
+      desc: 'Sorry, the page you\'re looking for cannot be found.',
+      back_home: 'Go back home',
+    },
+  },
+
+  // Month names
+  months: {
+    january: 'January',
+    february: 'February',
+    march: 'March',
+    april: 'April',
+    may: 'May',
+    june: 'June',
+    july: 'July',
+    august: 'August',
+    september: 'September',
+    october: 'October',
+    november: 'November',
+    december: 'December',
+  },
+
+  // Footer
+  footer: {
+    copyright: 'Copyright ©',
+    all_rights_reserved: 'All rights reserved.',
+  },
+
+  // RSS
+  rss: {
+    title: 'RSS Feed',
+    desc: 'Subscribe to get the latest posts',
+  },
+
+  // Common
+  common: {
+    by: 'by',
+    in: 'in',
+    on: 'on',
+    minute: 'minute',
+    minutes: 'minutes',
+    read: 'read',
+  },
+} as const;
