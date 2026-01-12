@@ -30,7 +30,7 @@ const currentLanguageLabel = t(currentLang, 'language.current', { language: curr
 <div class="relative">
   <button
     id="lang-btn"
-    class="focus-outline flex items-center gap-1 p-2 rounded-md hover:bg-skin-fill transition-colors"
+    class="focus-outline flex items-center gap-1 rounded-md p-2 transition-colors hover:bg-muted/60"
     aria-label={selectLanguageLabel}
     aria-expanded="false"
     aria-haspopup="true"
@@ -63,7 +63,7 @@ const currentLanguageLabel = t(currentLang, 'language.current', { language: curr
   <ul
     id="lang-menu"
     role="menu"
-    class="hidden absolute right-0 mt-2 py-1 bg-skin-fill border border-skin-line rounded-md shadow-lg z-10 min-w-[120px] invisible opacity-0 scale-95 transition-all duration-200"
+    class="absolute right-0 z-30 mt-2 min-w-[120px] rounded-md border border-border bg-background py-1 shadow-lg transition-all duration-200 hidden invisible scale-95 opacity-0"
   >
     {
       languageOptions.map(option => (
@@ -71,8 +71,10 @@ const currentLanguageLabel = t(currentLang, 'language.current', { language: curr
           <a
             href={option.url}
             class:list={[
-              'block px-4 py-2 text-sm hover:bg-skin-accent hover:text-skin-inverted transition-colors',
-              { 'bg-skin-accent text-skin-inverted': option.isCurrent }
+              'block px-4 py-2 text-sm transition-colors',
+              option.isCurrent
+                ? 'font-medium text-accent'
+                : 'hover:bg-accent hover:text-background'
             ]}
             data-lang={option.code}
             aria-current={option.isCurrent ? 'true' : 'false'}

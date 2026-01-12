@@ -13,6 +13,7 @@ import { getLangFromUrl, t } from "@/i18n/utils";
 
 const { pathname } = Astro.url;
 const lang = getLangFromUrl(pathname);
+const logo = SITE.logo;
 
 // Remove trailing slash from current pathname if exists
 const currentPath =
@@ -53,9 +54,22 @@ const { activeNav } = Astro.props;
     >
       <a
         href={`/${lang}/`}
-        class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"
+        class="absolute inline-flex items-center gap-2 py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"
       >
-        {SITE.i18n[lang].title}
+        {
+          logo?.src && (
+            <img
+              src={logo.src}
+              alt={logo.alt ?? ""}
+              width={logo.width ?? 28}
+              height={logo.height ?? 28}
+              class="size-7 shrink-0 sm:size-8"
+              decoding="async"
+              aria-hidden="true"
+            />
+          )
+        }
+        <span>{SITE.i18n[lang].title}</span>
       </a>
       <nav
         id="nav-menu"

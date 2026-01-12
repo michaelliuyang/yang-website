@@ -7,6 +7,8 @@ import IconWhatsapp from "@/assets/icons/IconWhatsapp.svg";
 import IconFacebook from "@/assets/icons/IconFacebook.svg";
 import IconTelegram from "@/assets/icons/IconTelegram.svg";
 import IconPinterest from "@/assets/icons/IconPinterest.svg";
+import IconWeChat from "@/assets/icons/IconWeChat.svg";
+import IconXiaohongshu from "@/assets/icons/IconXiaohongshu.svg";
 import { SITE } from "@/config";
 
 interface Social {
@@ -14,6 +16,8 @@ interface Social {
   href: string;
   linkTitle: string;
   icon: (_props: Props) => Element;
+  qrImage?: string;
+  qrAlt?: string;
 }
 
 export const SOCIALS: Social[] = [
@@ -25,7 +29,7 @@ export const SOCIALS: Social[] = [
   },
   {
     name: "X",
-    href: "https://x.com/username",
+    href: "https://x.com/LiuyangChina",
     linkTitle: `${SITE.title} on X`,
     icon: IconBrandX,
   },
@@ -34,6 +38,20 @@ export const SOCIALS: Social[] = [
     href: "https://www.linkedin.com/in/username/",
     linkTitle: `${SITE.title} on LinkedIn`,
     icon: IconLinkedin,
+  },
+  {
+    name: "WeChat",
+    href: "/assets/wechat-qr.svg",
+    linkTitle: `${SITE.title} on WeChat`,
+    icon: IconWeChat,
+    qrImage: "/assets/wechat-qr.svg",
+    qrAlt: `${SITE.title} WeChat QR`,
+  },
+  {
+    name: "Xiaohongshu",
+    href: "https://www.xiaohongshu.com/user/profile/586a476582ec397ccdedabfd",
+    linkTitle: `${SITE.title} on Xiaohongshu`,
+    icon: IconXiaohongshu,
   },
   {
     name: "Mail",
