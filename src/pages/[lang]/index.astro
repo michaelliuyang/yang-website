@@ -71,12 +71,8 @@ const pageDesc = SITE.i18n[lang as Lang].desc;
               {t(lang, 'home.featured')}
             </h2>
             <ul>
-              {featuredPosts.map(({ data, id, filePath }) => (
-                <Card
-                  href={`/${lang}/posts/${id}`}
-                  frontmatter={data}
-                  filePath={filePath}
-                />
+              {featuredPosts.map((post) => (
+                <Card {...post} {lang} />
               ))}
             </ul>
           </section>
@@ -92,12 +88,8 @@ const pageDesc = SITE.i18n[lang as Lang].desc;
             {t(lang, 'home.recent_posts')}
           </h2>
           <ul>
-            {recentPosts.map(({ data, id, filePath }) => (
-              <Card
-                href={`/${lang}/posts/${id}`}
-                frontmatter={data}
-                filePath={filePath}
-              />
+            {recentPosts.map((post) => (
+              <Card {...post} {lang} />
             ))}
           </ul>
         </section>

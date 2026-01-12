@@ -10,22 +10,35 @@ import { defaultLang, type Lang } from './config';
  * 翻译函数
  * @param lang 语言代码
  * @param key 翻译键（支持嵌套，如 'nav.posts'）
+ * @param params 可选的参数对象，用于替换模板中的占位符
  * @returns 翻译后的文本
  */
-export function t(lang: Lang, key: string): string {
+export function t(lang: Lang, key: string, params?: Record<string, string | number>): string {
   const keys = key.split('.');
-  let value: any = ui[lang];
+  let value: unknown = ui[lang];
 
   for (const k of keys) {
-    if (value && typeof value === 'object' && k in value) {
-      value = value[k];
+    if (value && typeof value === 'object' && !Array.isArray(value) && k in value) {
+      value = (value as Record<string, unknown>)[k];
     } else {
-      console.warn(`Translation key "${key}" not found for language "${lang}"`);
       return key;
     }
   }
 
-  return typeof value === 'string' ? value : key;
+  if (typeof value !== 'string') {
+    return key;
+  }
+
+  let result = value;
+
+  // 如果提供了参数，替换模板中的占位符
+  if (params) {
+    Object.entries(params).forEach(([paramKey, paramValue]) => {
+      result = result.replace(new RegExp(`\\{${paramKey}\\}`, 'g'), String(paramValue));
+    });
+  }
+
+  return result;
 }
 
 /**

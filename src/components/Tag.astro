@@ -1,13 +1,17 @@
 ---
 import IconHash from "@/assets/icons/IconHash.svg";
+import type { Lang } from "@/i18n/config";
+import { getLocalizedPath } from "@/i18n/utils";
 
 export interface Props {
   tag: string;
   tagName: string;
   size?: "sm" | "lg";
+  lang?: Lang;
 }
 
-const { tag, tagName, size = "sm" } = Astro.props;
+const { tag, tagName, size = "sm", lang = "zh" } = Astro.props;
+const tagPath = getLocalizedPath(`/tags/${tag}/`, lang);
 ---
 
 <li
@@ -17,7 +21,7 @@ const { tag, tagName, size = "sm" } = Astro.props;
   ]}
 >
   <a
-    href={`/tags/${tag}/`}
+    href={tagPath}
     transition:name={tag}
     class:list={[
       "relative pe-2 text-lg underline decoration-dashed group-hover:-top-0.5 group-hover:text-accent focus-visible:p-1 focus-visible:no-underline",

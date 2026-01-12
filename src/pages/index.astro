@@ -1,15 +1,7 @@
 ---
 /**
  * 根路径重定向页面
- * 自动重定向到默认语言（中文）
+ * 默认重定向到中文（/zh/）
  */
-import { defaultLang } from "@/i18n/config";
-import { detectBrowserLanguage } from "@/i18n/utils";
-
-// 检测浏览器首选语言
-const acceptLanguage = Astro.request.headers.get('accept-language');
-const detectedLang = detectBrowserLanguage(acceptLanguage);
-
-// 重定向到检测到的语言或默认语言
-return Astro.redirect(`/${detectedLang}/`, 302);
+return Astro.redirect("/zh/", 302);
 ---

@@ -16,6 +16,12 @@ export default {
     toggle_theme: 'Toggles light & dark',
   },
 
+  // Language switcher
+  language: {
+    select: 'Select language',
+    current: 'Language: {language}',
+  },
+
   // Home page
   home: {
     greeting: 'Mingalaba',
@@ -63,18 +69,26 @@ export default {
     posts: {
       title: 'Posts',
       desc: 'All the articles I\'ve posted.',
+      description: 'All the articles I\'ve posted.',
     },
     tags: {
       title: 'Tags',
       desc: 'All the tags used in posts.',
+      description: 'All the tags used in posts.',
+    },
+    tag: {
+      title: 'Tag',
+      description: 'All the articles with the tag "{tag}".',
     },
     archives: {
       title: 'Archives',
       desc: 'All the articles I\'ve archived.',
+      description: 'All the articles I\'ve archived.',
     },
     search: {
       title: 'Search',
       desc: 'Search any article',
+      description: 'Search any article...',
       placeholder: 'Search articles...',
       dev_warning: 'DEV mode Warning! Search functionality is only available in production build. Run',
       dev_command: 'pnpm run build',
@@ -86,21 +100,21 @@ export default {
     },
   },
 
-  // Month names
-  months: {
-    january: 'January',
-    february: 'February',
-    march: 'March',
-    april: 'April',
-    may: 'May',
-    june: 'June',
-    july: 'July',
-    august: 'August',
-    september: 'September',
-    october: 'October',
-    november: 'November',
-    december: 'December',
-  },
+  // Month names (accessible by index 0-11)
+  months: [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ],
 
   // Footer
   footer: {

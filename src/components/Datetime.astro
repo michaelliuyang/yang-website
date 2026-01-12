@@ -2,8 +2,12 @@
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
+import "dayjs/locale/zh-cn";
+import "dayjs/locale/en";
 import IconCalendar from "@/assets/icons/IconCalendar.svg";
 import { SITE } from "@/config";
+import { t } from "@/i18n/utils";
+import type { Lang } from "@/i18n/config";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -14,6 +18,7 @@ export interface Props {
   timezone: string | undefined;
   pubDatetime: string | Date;
   modDatetime: string | Date | undefined | null;
+  lang?: Lang;
 }
 
 const {
@@ -22,14 +27,21 @@ const {
   size = "sm",
   class: className = "",
   timezone: postTimezone,
+  lang = "zh",
 } = Astro.props;
 
 /* ========== Formatted Datetime ========== */
 const isModified = modDatetime && modDatetime > pubDatetime;
 
-const datetime = dayjs(isModified ? modDatetime : pubDatetime).tz(
-  postTimezone || SITE.timezone
-);
+// Map language codes to dayjs locale codes
+const dayjsLocaleMap: Record<Lang, string> = {
+  zh: "zh-cn",
+  en: "en",
+};
+
+const datetime = dayjs(isModified ? modDatetime : pubDatetime)
+  .tz(postTimezone || SITE.timezone)
+  .locale(dayjsLocaleMap[lang]);
 
 const date = datetime.format("D MMM, YYYY"); // e.g., '22 Mar, 2025'
 ---
@@ -44,7 +56,7 @@ const date = datetime.format("D MMM, YYYY"); // e.g., '22 Mar, 2025'
   {
     isModified && (
       <span class:list={["text-sm", { "sm:text-base": size === "lg" }]}>
-        Updated:
+        {t(lang, 'post.updated')}:
       </span>
     )
   }

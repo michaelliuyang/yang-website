@@ -14,13 +14,18 @@ import { slugifyStr } from "@/utils/slugify";
 import IconChevronLeft from "@/assets/icons/IconChevronLeft.svg";
 import IconChevronRight from "@/assets/icons/IconChevronRight.svg";
 import { SITE } from "@/config";
+import { getLangFromUrl, getLocalizedPath } from "@/i18n/utils";
+import { t } from "@/i18n/utils";
 
 export interface Props {
-  post: CollectionEntry<"blog">;
-  posts: CollectionEntry<"blog">[];
+  post: CollectionEntry<"blog-zh" | "blog-en">;
+  posts: CollectionEntry<"blog-zh" | "blog-en">[];
 }
 
 const { post, posts } = Astro.props;
+
+// Get language from URL
+const lang = getLangFromUrl(Astro.url.pathname);
 
 const {
   title,
@@ -48,7 +53,8 @@ if (typeof initOgImage === "string") {
 
 // Use dynamic OG image if enabled and no remote|local ogImage
 if (!ogImageUrl && SITE.dynamicOgImage) {
-  ogImageUrl = `${getPath(post.id, post.filePath)}/index.png`;
+  const postPath = getLocalizedPath(getPath(post.id, post.filePath), lang);
+  ogImageUrl = `${postPath}/index.png`;
 }
 
 // Resolve OG image URL (or fallback to SITE.ogImage / default `og.png`)
@@ -83,8 +89,8 @@ const nextPost =
 ---
 
 <Layout {...layoutProps}>
-  <Header />
-  <BackButton />
+  <Header activeNav="posts" />
+  <BackButton {lang} />
   <main
     id="main-content"
     class:list={[
@@ -100,7 +106,7 @@ const nextPost =
       {title}
     </h1>
     <div class="my-2 flex items-center gap-2">
-      <Datetime {pubDatetime} {modDatetime} {timezone} size="lg" />
+      <Datetime {pubDatetime} {modDatetime} {timezone} {lang} size="lg" />
       <span
         aria-hidden="true"
         class:list={[
@@ -122,12 +128,12 @@ const nextPost =
     <EditPost class="sm:hidden" {hideEditPost} {post} />
 
     <ul class="mt-4 mb-8 sm:my-8">
-      {tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} />)}
+      {tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} {lang} />)}
     </ul>
 
-    <BackToTopButton />
+    <BackToTopButton {lang} />
 
-    <ShareLinks />
+    <ShareLinks {lang} />
 
     <hr class="my-6 border-dashed" />
 
@@ -136,12 +142,12 @@ const nextPost =
       {
         prevPost && (
           <a
-            href={getPath(prevPost.id, prevPost.filePath)}
+            href={getLocalizedPath(getPath(prevPost.id, prevPost.filePath), lang)}
             class="flex w-full gap-1 hover:opacity-75"
           >
             <IconChevronLeft class="inline-block flex-none rtl:rotate-180" />
             <div>
-              <span>Previous Post</span>
+              <span>{t(lang, 'post.previous')}</span>
               <div class="text-sm text-accent/85">{prevPost.title}</div>
             </div>
           </a>
@@ -150,11 +156,11 @@ const nextPost =
       {
         nextPost && (
           <a
-            href={getPath(nextPost.id, nextPost.filePath)}
+            href={getLocalizedPath(getPath(nextPost.id, nextPost.filePath), lang)}
             class="flex w-full justify-end gap-1 text-end hover:opacity-75 sm:col-start-2"
           >
             <div>
-              <span>Next Post</span>
+              <span>{t(lang, 'post.next')}</span>
               <div class="text-sm text-accent/85">{nextPost.title}</div>
             </div>
             <IconChevronRight class="inline-block flex-none rtl:rotate-180" />
@@ -166,7 +172,7 @@ const nextPost =
   <Footer />
 </Layout>
 
-<script is:inline data-astro-rerun>
+<script is:inline data-astro-rerun define:vars={{ lang }}>
   /** Create a progress indicator
    *  at the top */
   function createProgressBar() {
@@ -233,7 +239,15 @@ const nextPost =
   /** Attaches copy buttons to code blocks in the document,
    * allowing users to copy code easily. */
   function attachCopyButtons() {
-    const copyButtonLabel = "Copy";
+    // Translation texts based on lang
+    const translations = {
+      zh: { copy: "复制", copied: "已复制" },
+      en: { copy: "Copy", copied: "Copied" }
+    };
+
+    const copyButtonLabel = translations[lang]?.copy || translations.en.copy;
+    const copiedLabel = translations[lang]?.copied || translations.en.copied;
+
     const codeBlocks = Array.from(document.querySelectorAll("pre"));
 
     for (const codeBlock of codeBlocks) {
@@ -272,7 +286,7 @@ const nextPost =
       await navigator.clipboard.writeText(text ?? "");
 
       // visual feedback that task is completed
-      button.innerText = "Copied";
+      button.innerText = copiedLabel;
 
       setTimeout(() => {
         button.innerText = copyButtonLabel;

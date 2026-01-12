@@ -1,39 +1,55 @@
 ---
-import { getCollection } from "astro:content";
+import type { GetStaticPaths } from "astro";
 import Main from "@/layouts/Main.astro";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Card from "@/components/Card.astro";
 import getPostsByGroupCondition from "@/utils/getPostsByGroupCondition";
+import getSortedPosts from "@/utils/getSortedPosts";
 import { SITE } from "@/config";
+import { i18nConfig, type Lang } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+import { ui } from "@/i18n/ui";
 
-// Redirect to 404 page if `showArchives` config is false
+export const getStaticPaths = (async () => {
+  // 如果未启用归档功能，返回空路径
+  if (!SITE.showArchives) {
+    return [];
+  }
+
+  const paths = [];
+
+  for (const lang of i18nConfig.locales) {
+    const posts = await getSortedPosts(lang as Lang);
+
+    paths.push({
+      params: { lang },
+      props: { posts, lang },
+    });
+  }
+
+  return paths;
+}) satisfies GetStaticPaths;
+
+const { lang, posts } = Astro.props;
+const pageTitle = SITE.i18n[lang as Lang].title;
+
+// 如果在运行时检查到未启用归档，重定向到 404
 if (!SITE.showArchives) {
-  return Astro.redirect("/404");
+  return Astro.redirect(`/${lang}/404`);
 }
 
-const posts = await getCollection("blog", ({ data }) => !data.draft);
-
-const months = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
+// 获取对应语言的月份名称数组
+const months = ui[lang as Lang].months;
 ---
 
-<Layout title={`Archives | ${SITE.title}`}>
-  <Header />
-  <Main pageTitle="Archives" pageDesc="All the articles I've archived.">
+<Layout title={`${t(lang as Lang, 'nav.archives')} | ${pageTitle}`}>
+  <Header activeNav="archives" />
+  <Main
+    pageTitle={t(lang as Lang, 'nav.archives')}
+    pageDesc={t(lang as Lang, 'pages.archives.description')}
+  >
     {
       Object.entries(
         getPostsByGroupCondition(posts, post =>
@@ -55,7 +71,9 @@ const months = [
               .map(([month, monthGroup]) => (
                 <div class="flex flex-col sm:flex-row">
                   <div class="mt-6 min-w-36 text-lg sm:my-6">
-                    <span class="font-bold">{months[Number(month) - 1]}</span>
+                    <span class="font-bold">
+                      {months[Number(month) - 1]}
+                    </span>
                     <sup class="text-xs">{monthGroup.length}</sup>
                   </div>
                   <ul>
@@ -69,8 +87,8 @@ const months = [
                             new Date(a.data.pubDatetime).getTime() / 1000
                           )
                       )
-                      .map(data => (
-                        <Card {...data} />
+                      .map((post) => (
+                        <Card {...post} lang={lang as Lang} />
                       ))}
                   </ul>
                 </div>

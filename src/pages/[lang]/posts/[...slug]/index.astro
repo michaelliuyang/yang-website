@@ -1,0 +1,39 @@
+---
+import { type CollectionEntry } from "astro:content";
+import PostDetails from "@/layouts/PostDetails.astro";
+import getSortedPosts from "@/utils/getSortedPosts";
+import { getPath } from "@/utils/getPath";
+import { i18nConfig, type Lang } from "@/i18n/config";
+
+export interface Props {
+  post: CollectionEntry<"blog-zh" | "blog-en">;
+  lang: Lang;
+}
+
+export async function getStaticPaths() {
+  const paths = [];
+
+  for (const lang of i18nConfig.locales) {
+    const posts = await getSortedPosts(lang as Lang);
+
+    const langPaths = posts.map(post => ({
+      params: {
+        lang,
+        slug: getPath(post.id, post.filePath, false),
+      },
+      props: { post, lang },
+    }));
+
+    paths.push(...langPaths);
+  }
+
+  return paths;
+}
+
+const { post, lang } = Astro.props;
+
+// 获取同语言的所有文章用于上一篇/下一篇导航
+const posts = await getSortedPosts(lang);
+---
+
+<PostDetails post={post} posts={posts} />

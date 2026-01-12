@@ -3,7 +3,9 @@
  * 处理语言检测和旧 URL 重定向
  */
 
-export const onRequest = async (context, next) => {
+import type { APIContext, MiddlewareNext } from 'astro';
+
+export const onRequest = async (context: APIContext, next: MiddlewareNext) => {
   const url = new URL(context.request.url);
   const path = url.pathname;
 

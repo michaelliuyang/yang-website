@@ -4,13 +4,18 @@
   "version": "5.5.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && pagefind --site dist && cp -r dist/pagefind public/",
+    "build": "astro check && astro build && pnpm run build:search && pnpm run copy:search",
+    "build:search": "pnpm run build:search:zh && pnpm run build:search:en",
+    "build:search:zh": "pagefind --site dist --glob \"zh/**/*.html\" --output-path dist/pagefind/zh",
+    "build:search:en": "pagefind --site dist --glob \"en/**/*.html\" --output-path dist/pagefind/en",
+    "copy:search": "mkdir -p public/pagefind && cp -r dist/pagefind public/",
     "preview": "astro preview",
     "sync": "astro sync",
     "astro": "astro",
     "format:check": "prettier --check .",
     "format": "prettier --write .",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "i18n:check": "node scripts/check-i18n.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.12",

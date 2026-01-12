@@ -1,4 +1,5 @@
 import { BLOG_PATH } from "@/content.config";
+import { i18nConfig } from "@/i18n/config";
 import { slugifyStr } from "./slugify";
 
 /**
@@ -21,16 +22,25 @@ export function getPath(
     .slice(0, -1) // remove the last segment_ file name_ since it's unnecessary
     .map(segment => slugifyStr(segment)); // slugify each segment path
 
-  const basePath = includeBase ? "/posts" : "";
-
   // Making sure `id` does not contain the directory
-  const blogId = id.split("/");
-  const slug = blogId.length > 0 ? blogId.slice(-1) : blogId;
+  const blogIdSegments = id.split("/");
+  const slug = blogIdSegments[blogIdSegments.length - 1] ?? id;
 
-  // If not inside the sub-dir, simply return the file path
-  if (!pathSegments || pathSegments.length < 1) {
-    return [basePath, slug].join("/");
-  }
+  const localeSet = new Set(i18nConfig.locales);
+  const normalizedSegments = pathSegments?.filter((segment, index) => {
+    if (index === 0 && localeSet.has(segment as (typeof i18nConfig.locales)[number])) {
+      return false;
+    }
 
-  return [basePath, ...pathSegments, slug].join("/");
+    return true;
+  });
+
+  const segments = [
+    ...(includeBase ? ["posts"] : []),
+    ...(normalizedSegments ?? []),
+    slug,
+  ].filter(Boolean);
+
+  const joined = segments.join("/");
+  return includeBase ? `/${joined}` : joined;
 }

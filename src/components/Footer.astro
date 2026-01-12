@@ -1,8 +1,10 @@
 ---
 import Hr from "./Hr.astro";
 import Socials from "./Socials.astro";
+import { getLangFromUrl, t } from "@/i18n/utils";
 
 const currentYear = new Date().getFullYear();
+const lang = getLangFromUrl(Astro.url.pathname);
 
 export interface Props {
   noMarginTop?: boolean;
@@ -18,9 +20,9 @@ const { noMarginTop = false } = Astro.props;
   >
     <Socials centered />
     <div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row">
-      <span>Copyright &#169; {currentYear}</span>
+      <span>{t(lang, 'footer.copyright')} {currentYear}</span>
       <span class="hidden sm:inline">&nbsp;|&nbsp;</span>
-      <span>All rights reserved.</span>
+      <span>{t(lang, 'footer.all_rights_reserved')}</span>
     </div>
   </div>
 </footer>

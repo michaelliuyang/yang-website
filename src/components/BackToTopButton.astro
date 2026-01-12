@@ -1,6 +1,14 @@
 ---
 import IconChevronLeft from "@/assets/icons/IconChevronLeft.svg";
 import IconArrowNarrowUp from "@/assets/icons/IconArrowNarrowUp.svg";
+import { t } from "@/i18n/utils";
+import type { Lang } from "@/i18n/config";
+
+export interface Props {
+  lang?: Lang;
+}
+
+const { lang = "zh" } = Astro.props;
 ---
 
 <div
@@ -27,7 +35,7 @@ import IconArrowNarrowUp from "@/assets/icons/IconArrowNarrowUp.svg";
     <IconChevronLeft class="inline-block rotate-90 md:hidden" />
     <span class="sr-only text-sm group-hover:text-accent md:not-sr-only">
       <IconArrowNarrowUp class="inline-block size-4" />
-      Back To Top
+      {t(lang, 'post.back_to_top')}
     </span>
   </button>
 </div>

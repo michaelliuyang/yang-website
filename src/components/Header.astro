@@ -7,20 +7,32 @@ import IconArchive from "@/assets/icons/IconArchive.svg";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
 import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
 import LinkButton from "./LinkButton.astro";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
 import { SITE } from "@/config";
+import { getLangFromUrl, t } from "@/i18n/utils";
 
 const { pathname } = Astro.url;
+const lang = getLangFromUrl(pathname);
 
 // Remove trailing slash from current pathname if exists
 const currentPath =
   pathname.endsWith("/") && pathname !== "/" ? pathname.slice(0, -1) : pathname;
 
+// Get path without language prefix for language switcher
+const pathWithoutLang = currentPath.replace(new RegExp(`^/${lang}`), '') || '/';
+
 const isActive = (path: string) => {
   const currentPathArray = currentPath.split("/").filter(p => p.trim());
   const pathArray = path.split("/").filter(p => p.trim());
 
-  return currentPath === path || currentPathArray[0] === pathArray[0];
+  return currentPath === path || currentPathArray[1] === pathArray[1];
 };
+
+export interface Props {
+  activeNav?: "home" | "posts" | "tags" | "about" | "archives" | "search";
+}
+
+const { activeNav } = Astro.props;
 ---
 
 <header>
@@ -29,7 +41,7 @@ const isActive = (path: string) => {
     href="#main-content"
     class="absolute start-16 -top-full z-50 bg-background px-3 py-2 text-accent backdrop-blur-lg transition-all focus:top-4"
   >
-    Skip to content
+    {t(lang, 'nav.skip_to_content')}
   </a>
   <div
     id="nav-container"
@@ -40,10 +52,10 @@ const isActive = (path: string) => {
       class="relative flex w-full items-baseline justify-between bg-background p-4 sm:items-center sm:py-6"
     >
       <a
-        href="/"
+        href={`/${lang}/`}
         class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"
       >
-        {SITE.title}
+        {SITE.i18n[lang].title}
       </a>
       <nav
         id="nav-menu"
@@ -52,7 +64,7 @@ const isActive = (path: string) => {
         <button
           id="menu-btn"
           class="focus-outline self-end p-2 sm:hidden"
-          aria-label="Open Menu"
+          aria-label={t(lang, 'nav.open_menu')}
           aria-expanded="false"
           aria-controls="menu-items"
         >
@@ -69,52 +81,52 @@ const isActive = (path: string) => {
           ]}
         >
           <li class="col-span-2">
-            <a href="/posts" class:list={{ "active-nav": isActive("/posts") }}>
-              Posts
+            <a href={`/${lang}/posts`} class:list={{ "active-nav": activeNav === "posts" || isActive(`/${lang}/posts`) }}>
+              {t(lang, 'nav.posts')}
             </a>
           </li>
           <li class="col-span-2">
-            <a href="/tags" class:list={{ "active-nav": isActive("/tags") }}>
-              Tags
+            <a href={`/${lang}/tags`} class:list={{ "active-nav": activeNav === "tags" || isActive(`/${lang}/tags`) }}>
+              {t(lang, 'nav.tags')}
             </a>
           </li>
           <li class="col-span-2">
-            <a href="/about" class:list={{ "active-nav": isActive("/about") }}>
-              About
+            <a href={`/${lang}/about`} class:list={{ "active-nav": activeNav === "about" || isActive(`/${lang}/about`) }}>
+              {t(lang, 'nav.about')}
             </a>
           </li>
           {
             SITE.showArchives && (
               <li class="col-span-2">
                 <LinkButton
-                  href="/archives"
+                  href={`/${lang}/archives`}
                   class:list={[
                     "focus-outline flex justify-center p-3 sm:p-1",
                     {
-                      "active-nav [&>svg]:stroke-accent": isActive("/archives"),
+                      "active-nav [&>svg]:stroke-accent": activeNav === "archives" || isActive(`/${lang}/archives`),
                     },
                   ]}
-                  ariaLabel="archives"
-                  title="Archives"
+                  ariaLabel={t(lang, 'nav.archives')}
+                  title={t(lang, 'nav.archives')}
                 >
                   <IconArchive class="hidden sm:inline-block" />
-                  <span class="sm:sr-only">Archives</span>
+                  <span class="sm:sr-only">{t(lang, 'nav.archives')}</span>
                 </LinkButton>
               </li>
             )
           }
           <li class="col-span-1 flex items-center justify-center">
             <LinkButton
-              href="/search"
+              href={`/${lang}/search`}
               class:list={[
                 "focus-outline flex p-3 sm:p-1",
-                { "[&>svg]:stroke-accent": isActive("/search") },
+                { "[&>svg]:stroke-accent": activeNav === "search" || isActive(`/${lang}/search`) },
               ]}
-              ariaLabel="search"
-              title="Search"
+              ariaLabel={t(lang, 'nav.search')}
+              title={t(lang, 'nav.search')}
             >
               <IconSearch />
-              <span class="sr-only">Search</span>
+              <span class="sr-only">{t(lang, 'nav.search')}</span>
             </LinkButton>
           </li>
           {
@@ -123,7 +135,7 @@ const isActive = (path: string) => {
                 <button
                   id="theme-btn"
                   class="focus-outline relative size-12 p-4 sm:size-8 hover:[&>svg]:stroke-accent"
-                  title="Toggles light & dark"
+                  title={t(lang, 'nav.toggle_theme')}
                   aria-label="auto"
                   aria-live="polite"
                 >
@@ -133,6 +145,9 @@ const isActive = (path: string) => {
               </li>
             )
           }
+          <li class="col-span-1 flex items-center justify-center">
+            <LanguageSwitcher currentLang={lang} currentPath={pathWithoutLang} />
+          </li>
         </ul>
       </nav>
     </div>
@@ -142,10 +157,10 @@ const isActive = (path: string) => {
 
 <script>
   function toggleNav() {
-    const menuBtn = document.querySelector("#menu-btn");
-    const menuItems = document.querySelector("#menu-items");
-    const menuIcon = document.querySelector("#menu-icon");
-    const closeIcon = document.querySelector("#close-icon");
+    const menuBtn = document.querySelector("#menu-btn") as HTMLElement | null;
+    const menuItems = document.querySelector("#menu-items") as HTMLElement | null;
+    const menuIcon = document.querySelector("#menu-icon") as HTMLElement | null;
+    const closeIcon = document.querySelector("#close-icon") as HTMLElement | null;
 
     if (!menuBtn || !menuItems || !menuIcon || !closeIcon) return;
 
@@ -153,7 +168,7 @@ const isActive = (path: string) => {
       const openMenu = menuBtn.getAttribute("aria-expanded") === "true";
 
       menuBtn.setAttribute("aria-expanded", openMenu ? "false" : "true");
-      menuBtn.setAttribute("aria-label", openMenu ? "Open Menu" : "Close Menu");
+      menuBtn.setAttribute("aria-label", openMenu ? menuBtn.dataset.openLabel || "Open Menu" : menuBtn.dataset.closeLabel || "Close Menu");
 
       menuItems.classList.toggle("hidden");
       menuIcon.classList.toggle("hidden");

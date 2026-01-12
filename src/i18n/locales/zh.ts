@@ -16,6 +16,12 @@ export default {
     toggle_theme: '切换明暗主题',
   },
 
+  // 语言切换
+  language: {
+    select: '选择语言',
+    current: '当前语言：{language}',
+  },
+
   // 首页
   home: {
     greeting: 'Mingalaba',
@@ -63,18 +69,26 @@ export default {
     posts: {
       title: '文章',
       desc: '我发布的所有文章。',
+      description: '我发布的所有文章。',
     },
     tags: {
       title: '标签',
       desc: '文章中使用的所有标签。',
+      description: '文章中使用的所有标签。',
+    },
+    tag: {
+      title: '标签',
+      description: '所有带有 "{tag}" 标签的文章。',
     },
     archives: {
       title: '归档',
       desc: '我归档的所有文章。',
+      description: '我归档的所有文章。',
     },
     search: {
       title: '搜索',
       desc: '搜索任何文章',
+      description: '搜索任何文章...',
       placeholder: '搜索文章...',
       dev_warning: '开发模式警告！搜索功能仅在生产构建后可用。运行',
       dev_command: 'pnpm run build',
@@ -86,21 +100,21 @@ export default {
     },
   },
 
-  // 月份名称
-  months: {
-    january: '一月',
-    february: '二月',
-    march: '三月',
-    april: '四月',
-    may: '五月',
-    june: '六月',
-    july: '七月',
-    august: '八月',
-    september: '九月',
-    october: '十月',
-    november: '十一月',
-    december: '十二月',
-  },
+  // 月份名称（按索引访问，0-11）
+  months: [
+    '一月',
+    '二月',
+    '三月',
+    '四月',
+    '五月',
+    '六月',
+    '七月',
+    '八月',
+    '九月',
+    '十月',
+    '十一月',
+    '十二月',
+  ],
 
   // 页脚
   footer: {

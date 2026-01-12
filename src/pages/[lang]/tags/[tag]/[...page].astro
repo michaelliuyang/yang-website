@@ -1,0 +1,60 @@
+---
+import type { GetStaticPathsOptions } from "astro";
+import Main from "@/layouts/Main.astro";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Card from "@/components/Card.astro";
+import Pagination from "@/components/Pagination.astro";
+import getUniqueTags from "@/utils/getUniqueTags";
+import getPostsByTag from "@/utils/getPostsByTag";
+import getSortedPosts from "@/utils/getSortedPosts";
+import { SITE } from "@/config";
+import { i18nConfig, type Lang } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+  const paths = [];
+
+  for (const lang of i18nConfig.locales) {
+    const posts = await getSortedPosts(lang as Lang);
+    const tags = getUniqueTags(posts);
+
+    for (const { tag, tagName } of tags) {
+      const tagPosts = getPostsByTag(posts, tag);
+
+      const paginatedPosts = paginate(tagPosts, {
+        pageSize: SITE.postPerPage,
+        params: { lang, tag },
+        props: { tagName },
+      });
+
+      paths.push(...paginatedPosts);
+    }
+  }
+
+  return paths;
+}
+
+const { lang, tag } = Astro.params;
+const { page, tagName } = Astro.props;
+const pageTitle = SITE.i18n[lang as Lang].title;
+---
+
+<Layout title={`${t(lang as Lang, 'pages.tag.title')}: ${tagName} | ${pageTitle}`}>
+  <Header activeNav="tags" />
+  <Main
+    pageTitle={[`${t(lang as Lang, 'pages.tag.title')}:`, `${tagName}`]}
+    titleTransition={tag}
+    pageDesc={t(lang as Lang, 'pages.tag.description', { tag: tagName })}
+  >
+    <h1 slot="title" transition:name={tag}>{`${t(lang as Lang, 'pages.tag.title')}:${tag}`}</h1>
+    <ul>
+      {page.data.map((post) => <Card {...post} lang={lang as Lang} />)}
+    </ul>
+  </Main>
+
+  <Pagination {page} />
+
+  <Footer noMarginTop={page.lastPage > 1} />
+</Layout>
