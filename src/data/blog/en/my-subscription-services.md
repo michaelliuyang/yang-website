@@ -2,7 +2,7 @@
 author: YANG
 pubDatetime: 2024-09-01T13:54:00+08:00
 modDatetime: 2024-09-01T10:01:31Z
-title: Spending Less: Slimming Down My Subscriptions
+title: "Spending Less: Slimming Down My Subscriptions"
 slug: my-subscription-services
 featured: false
 draft: false

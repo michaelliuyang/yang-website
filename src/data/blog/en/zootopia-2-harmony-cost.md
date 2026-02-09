@@ -2,7 +2,7 @@
 author: YANG
 pubDatetime: 2025-12-15T08:00:00+08:00
 modDatetime: 2025-12-15T02:47:05Z
-title: Zootopia 2: The Cost of Harmony?
+title: "Zootopia 2: The Cost of Harmony?"
 slug: zootopia-2-harmony-cost
 featured: false
 draft: false

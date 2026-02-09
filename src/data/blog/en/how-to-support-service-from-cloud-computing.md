@@ -10,7 +10,7 @@ tags:
   - cloud-services
   - saas
   - architecture
-description: From a SaaS provider's view: definitions, service models, deployment options, and a layered overview of cloud computing.
+description: "From a SaaS provider's view: definitions, service models, deployment options, and a layered overview of cloud computing."
 ---
 
 Recently I have been helping our marketing team with structured technical descriptions. While choosing topics, I realized how "AI" and "cloud computing" have become buzzwords. Most people only half understand them, but if you do not mention them you seem out of date. Since we are a SaaS provider, writing a cloud-computing explainer from that angle felt like a good direction.
