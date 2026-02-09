@@ -24,15 +24,15 @@ export default {
 
   // 首页
   home: {
-    greeting: 'Mingalaba',
+    greeting: 'YANG',
     rss_feed: 'RSS 订阅',
     description:
-      'AstroPaper 是一个简洁、响应式、可访问且 SEO 友好的 Astro 博客主题。这个主题遵循最佳实践，提供开箱即用的可访问性支持。',
-    read_blog: '阅读博客文章或查看',
+      '🧑‍💻教育SaaS产品研发负责人 💪专注效率工具｜AI工作流｜数字生活实践 🐶普通打工牛马，一娃，一汪',
+    read_blog: 'YANG',
     readme: 'README',
     for_more_info: '了解更多信息。',
     social_links: '社交链接',
-    featured: '精选文章',
+    featured: '置顶文章',
     recent_posts: '最近文章',
     all_posts: '所有文章',
   },
