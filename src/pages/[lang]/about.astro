@@ -1,5 +1,5 @@
 ---
-import type { GetStaticPaths } from "astro";
+import type { GetStaticPaths, MarkdownInstance } from "astro";
 import AboutLayout from "@/layouts/AboutLayout.astro";
 import { i18nConfig, type Lang } from "@/i18n/config";
 import { t } from "@/i18n/utils";
@@ -15,10 +15,17 @@ export const getStaticPaths = (async () => {
 const { lang } = Astro.props;
 const pageTitle = SITE.i18n[lang as Lang].title;
 
-const aboutEntries = import.meta.glob("../../data/about/*.md");
+type AboutFrontmatter = {
+  title?: string;
+};
+
+const aboutEntries =
+  import.meta.glob<MarkdownInstance<AboutFrontmatter>>(
+    "../../data/about/*.md",
+  );
 const aboutImporter = aboutEntries[`../../data/about/${lang}.md`];
 const aboutModule = aboutImporter ? await aboutImporter() : null;
-const AboutContent = aboutModule?.Content ?? aboutModule?.default;
+const AboutContent = aboutModule?.Content;
 ---
 
 <AboutLayout

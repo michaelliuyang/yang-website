@@ -3,6 +3,7 @@ import Hr from "./Hr.astro";
 import IconX from "@/assets/icons/IconX.svg";
 import IconMoon from "@/assets/icons/IconMoon.svg";
 import IconSearch from "@/assets/icons/IconSearch.svg";
+import IconRss from "@/assets/icons/IconRss.svg";
 import IconArchive from "@/assets/icons/IconArchive.svg";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
 import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
@@ -129,6 +130,20 @@ const { activeNav } = Astro.props;
               </li>
             )
           }
+          <li class="col-span-1 flex items-center justify-center">
+            <LinkButton
+              href={`/${lang}/rss.xml`}
+              class:list={[
+                "focus-outline flex p-3 sm:p-1",
+                { "[&>svg]:stroke-accent": isActive(`/${lang}/rss.xml`) },
+              ]}
+              ariaLabel={t(lang, 'rss.title')}
+              title={t(lang, 'rss.title')}
+            >
+              <IconRss />
+              <span class="sr-only">{t(lang, 'rss.title')}</span>
+            </LinkButton>
+          </li>
           <li class="col-span-1 flex items-center justify-center">
             <LinkButton
               href={`/${lang}/search`}
