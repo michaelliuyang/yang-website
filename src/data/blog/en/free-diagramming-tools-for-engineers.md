@@ -7,8 +7,8 @@ slug: free-diagramming-tools-for-engineers
 featured: false
 draft: false
 tags:
-  - tools
-  - diagramming
+  - Tools
+  - Diagramming
 description: A free diagramming toolkit for engineers, covering Excalidraw, Mermaid, Drawio, and Frame0 with use cases and highlights.
 ---
 

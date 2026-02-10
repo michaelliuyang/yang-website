@@ -10,6 +10,8 @@ html[data-theme="light"] {
   --accent: #006cac;
   --muted: #e6e6e6;
   --border: #ece9e9;
+  --logo-bg: transparent;
+  --logo-border: transparent;
 }
 
 html[data-theme="dark"] {
@@ -18,6 +20,8 @@ html[data-theme="dark"] {
   --accent: #ff6b01;
   --muted: #343f60;
   --border: #ab4b08;
+  --logo-bg: #f7f8fb;
+  --logo-border: #e1e5ee;
 }
 
 @theme inline {
@@ -60,6 +64,12 @@ html[data-theme="dark"] {
 
 .active-nav {
   @apply underline decoration-wavy decoration-2 underline-offset-4;
+}
+
+.site-logo {
+  background-color: var(--logo-bg);
+  border: 1px solid var(--logo-border);
+  border-radius: 9999px;
 }
 
 /* Source: https://piccalil.li/blog/a-more-modern-css-reset/ */

@@ -111,7 +111,7 @@ const nextPost =
         aria-hidden="true"
         class:list={[
           "max-sm:hidden",
-          { hidden: !SITE.editPost.enabled || hideEditPost },
+          { hidden: !(SITE.editPost?.enabled ?? false) || hideEditPost },
         ]}>|</span
       >
       <EditPost {hideEditPost} {post} class="max-sm:hidden" />

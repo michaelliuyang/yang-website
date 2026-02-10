@@ -21,12 +21,12 @@ interface Social {
 }
 
 export const SOCIALS: Social[] = [
-  {
-    name: "GitHub",
-    href: "https://github.com/satnaing/astro-paper",
-    linkTitle: `${SITE.title} on GitHub`,
-    icon: IconGitHub,
-  },
+  // {
+  //   name: "GitHub",
+  //   href: "https://github.com/satnaing/astro-paper",
+  //   linkTitle: `${SITE.title} on GitHub`,
+  //   icon: IconGitHub,
+  // },
   {
     name: "X",
     href: "https://x.com/LiuyangChina",
@@ -34,11 +34,17 @@ export const SOCIALS: Social[] = [
     icon: IconBrandX,
   },
   {
-    name: "LinkedIn",
-    href: "https://www.linkedin.com/in/username/",
-    linkTitle: `${SITE.title} on LinkedIn`,
-    icon: IconLinkedin,
+    name: "Telegram",
+    href: "https://t.me/skywalkeryang",
+    linkTitle: `${SITE.title} on Telegram`,
+    icon: IconTelegram,
   },
+  // {
+  //   name: "LinkedIn",
+  //   href: "https://www.linkedin.com/in/username/",
+  //   linkTitle: `${SITE.title} on LinkedIn`,
+  //   icon: IconLinkedin,
+  // },
   {
     name: "WeChat",
     href: "/assets/wechat-qr.svg",

@@ -1,0 +1,3 @@
+- 🧑‍💻 Head of R&D for an Education SaaS product 
+- 💪 Focused on productivity tools, AI workflows, and digital life practices 
+- 🐶 An ordinary working professional, one child, one dog

@@ -7,10 +7,8 @@ slug: aigc-share
 featured: false
 draft: false
 tags:
-  - aigc
-  - ai
-  - tools
-  - learning
+  - AI
+  - 工具
 description: 介绍AIGC的定义、生态与应用场景，并汇总常见工具与学习类示例。
 ---
 

@@ -13,6 +13,8 @@ import { t } from "@/i18n/utils";
 import Card from "@/components/Card.astro";
 import Hr from "@/components/Hr.astro";
 import { SITE } from "@/config";
+import HomeIntroZh from "@/data/home/zh.md";
+import HomeIntroEn from "@/data/home/en.md";
 
 export const getStaticPaths = (async () => {
   const paths = [];
@@ -34,6 +36,7 @@ export const getStaticPaths = (async () => {
 const { lang, featuredPosts, recentPosts } = Astro.props;
 const pageTitle = SITE.i18n[lang as Lang].title;
 const pageDesc = SITE.i18n[lang as Lang].desc;
+const HomeIntro = lang === "zh" ? HomeIntroZh : HomeIntroEn;
 ---
 
 <Layout title={pageTitle} description={pageDesc}>
@@ -44,21 +47,9 @@ const pageDesc = SITE.i18n[lang as Lang].desc;
         {t(lang, 'home.greeting')}
       </h1>
 
-      <p class="mb-4">
-        {t(lang, 'home.description')}
-      </p>
-
-      <p class="mb-4">
-        {t(lang, 'home.read_blog')}
-        <a
-          class="hover:text-skin-accent inline-block text-skin-accent underline decoration-dashed underline-offset-4"
-          href="https://github.com/satnaing/astro-paper#readme"
-          target="_blank"
-        >
-          {t(lang, 'home.readme')}
-        </a>
-        {t(lang, 'home.for_more_info')}
-      </p>
+      <div class="app-prose max-w-none">
+        <HomeIntro />
+      </div>
     </section>
 
     <Hr />
@@ -66,7 +57,7 @@ const pageDesc = SITE.i18n[lang as Lang].desc;
     {
       featuredPosts.length > 0 && (
         <>
-          <section id="featured">
+          <section id="featured" class="mt-6">
             <h2 class="text-2xl font-semibold tracking-wide">
               {t(lang, 'home.featured')}
             </h2>
@@ -83,7 +74,7 @@ const pageDesc = SITE.i18n[lang as Lang].desc;
 
     {
       recentPosts.length > 0 && (
-        <section id="recent-posts">
+        <section id="recent-posts" class="mt-6">
           <h2 class="text-2xl font-semibold tracking-wide">
             {t(lang, 'home.recent_posts')}
           </h2>

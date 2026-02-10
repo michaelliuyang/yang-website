@@ -7,9 +7,8 @@ slug: how-to-handle-online-defects
 featured: false
 draft: false
 tags:
-  - monitoring
-  - production-issues
-  - defects
+  - Monitoring
+  - Defects
 description: Defines production issues, severity levels, and handling flow, with on-call and postmortem practices.
 ---
 

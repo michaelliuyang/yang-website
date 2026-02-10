@@ -7,9 +7,9 @@ slug: ai-copilot
 featured: false
 draft: false
 tags:
-  - ai
-  - copilot
-  - tools
+  - AI
+  - Copilot
+  - Tools
 description: A quick guide to Bito, Copilot, Codeium, with features, installation, and usage tips.
 ---
 
