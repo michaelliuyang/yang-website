@@ -19,17 +19,31 @@ export async function GET(context: APIContext) {
 
   const siteTitle = SITE.i18n[lang].title;
   const siteDesc = SITE.i18n[lang].desc;
+  const logoUrl = SITE.logo?.src
+    ? new URL(SITE.logo.src, SITE.website).href
+    : "";
+  const channelImage = logoUrl
+    ? `<image><url>${logoUrl}</url><title>${siteTitle}</title><link>${SITE.website}</link></image>`
+    : "";
 
   return rss({
     title: siteTitle,
     description: siteDesc,
     site: SITE.website,
-    items: posts.map(({ data, id, filePath }) => ({
-      link: getLocalizedPath(getPath(id, filePath), lang),
-      title: data.title,
-      description: data.description,
-      pubDate: new Date(data.modDatetime ?? data.pubDatetime),
-    })),
-    customData: `<language>${lang}</language>`,
+    items: posts.map(post => {
+      const { data, id, filePath, body } = post;
+      const renderedHtml = (post as { rendered?: { html?: string } }).rendered
+        ?.html;
+      const content = renderedHtml ?? body;
+
+      return {
+        link: getLocalizedPath(getPath(id, filePath), lang),
+        title: data.title,
+        description: data.description,
+        pubDate: new Date(data.modDatetime ?? data.pubDatetime),
+        ...(content ? { content } : {}),
+      };
+    }),
+    customData: `<language>${lang}</language>${channelImage}`,
   });
 }
