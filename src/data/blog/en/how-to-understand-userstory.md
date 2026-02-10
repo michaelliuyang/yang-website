@@ -7,9 +7,9 @@ slug: how-to-understand-userstory
 featured: false
 draft: false
 tags:
-  - agile
-  - user-stories
-  - requirements
+  - Agile
+  - User-Stories
+  - Requirements
 description: Defines user stories, the INVEST criteria, estimation ideas, plus templates and FAQs.
 ---
 

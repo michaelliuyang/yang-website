@@ -7,10 +7,10 @@ slug: zootopia-2-harmony-cost
 featured: false
 draft: false
 tags:
-  - film
-  - society
-  - culture
-  - zootopia
+  - Film
+  - Society
+  - Culture
+  - Zootopia
 description: Analyzes how Zootopia 2 shifts from personal prejudice to institutional and structural oppression, and reflects on the limits of liberal multiculturalism and the "melting pot."
 ---
 

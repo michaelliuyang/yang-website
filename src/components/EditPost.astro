@@ -11,9 +11,10 @@ export interface Props {
 
 const { hideEditPost, post, class: className = "" } = Astro.props;
 
-const href = `${SITE.editPost.url}${post.filePath}`;
+const editPost = SITE.editPost ?? { enabled: false, url: "", text: "" };
+const href = `${editPost.url}${post.filePath}`;
 const showEditPost =
-  SITE.editPost.enabled && !hideEditPost && href.trim() !== "";
+  editPost.enabled && !hideEditPost && href.trim() !== "";
 ---
 
 {
@@ -28,7 +29,7 @@ const showEditPost =
       ]}
     >
       <IconEdit class="inline-block" />
-      <span>{SITE.editPost.text}</span>
+      <span>{editPost.text}</span>
     </a>
   )
 }

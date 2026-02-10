@@ -7,7 +7,7 @@ slug: ai-what-changed
 featured: false
 draft: false
 tags:
-  - ai
+  - AI
 ogImage: https://r2.ly85.dev/AI-Change.jpg
 description: From a gentle singularity, I reflect on how AI rewrote the way I work, amplified my abilities, and reshaped my sense of purpose.
 ---

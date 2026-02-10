@@ -7,9 +7,9 @@ slug: plan-poker
 featured: false
 draft: false
 tags:
-  - planning-poker
-  - agile
-  - user-stories
+  - Planning-Poker
+  - Agile
+  - User-Stories
 description: Explains planning poker roles, steps, and Fibonacci-based estimation rules.
 ---
 

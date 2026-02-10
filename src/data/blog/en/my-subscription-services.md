@@ -7,8 +7,8 @@ slug: my-subscription-services
 featured: false
 draft: false
 tags:
-  - subscriptions
-  - tools
+  - Subscriptions
+  - Tools
 description: Reviewing my subscription choices and costs, with a keep vs. cut list from the money-saving process.
 ---
 

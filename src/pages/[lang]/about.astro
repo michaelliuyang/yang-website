@@ -4,8 +4,6 @@ import AboutLayout from "@/layouts/AboutLayout.astro";
 import { i18nConfig, type Lang } from "@/i18n/config";
 import { t } from "@/i18n/utils";
 import { SITE } from "@/config";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 
 export const getStaticPaths = (async () => {
   return i18nConfig.locales.map(lang => ({
@@ -17,17 +15,10 @@ export const getStaticPaths = (async () => {
 const { lang } = Astro.props;
 const pageTitle = SITE.i18n[lang as Lang].title;
 
-// 读取对应语言的 About 内容
-const aboutPath = join(process.cwd(), "src", "data", "about", `${lang}.md`);
-let aboutContent = "";
-try {
-  aboutContent = await readFile(aboutPath, "utf-8");
-} catch {
-  aboutContent = "";
-}
-
-// 移除 frontmatter
-const contentWithoutFrontmatter = aboutContent.replace(/^---\n[\s\S]*?\n---\n/, "");
+const aboutEntries = import.meta.glob("../../data/about/*.md");
+const aboutImporter = aboutEntries[`../../data/about/${lang}.md`];
+const aboutModule = aboutImporter ? await aboutImporter() : null;
+const AboutContent = aboutModule?.Content ?? aboutModule?.default;
 ---
 
 <AboutLayout
@@ -35,5 +26,5 @@ const contentWithoutFrontmatter = aboutContent.replace(/^---\n[\s\S]*?\n---\n/, 
     title: `${t(lang as Lang, 'nav.about')} | ${pageTitle}`,
   }}
 >
-  <Fragment set:html={contentWithoutFrontmatter} />
+  {AboutContent ? <AboutContent /> : null}
 </AboutLayout>

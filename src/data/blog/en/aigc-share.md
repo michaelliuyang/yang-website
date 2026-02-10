@@ -7,10 +7,8 @@ slug: aigc-share
 featured: false
 draft: false
 tags:
-  - aigc
-  - ai
-  - tools
-  - learning
+  - AI
+  - Tools
 description: Introduces AIGC definitions, ecosystem, and application scenarios, plus common tools and learning examples.
 ---
 

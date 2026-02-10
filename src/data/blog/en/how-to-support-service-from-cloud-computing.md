@@ -7,9 +7,9 @@ slug: how-to-support-service-from-cloud-computing
 featured: false
 draft: false
 tags:
-  - cloud-services
-  - saas
-  - architecture
+  - Cloud-services
+  - SaaS
+  - Architecture
 description: "From a SaaS provider's view: definitions, service models, deployment options, and a layered overview of cloud computing."
 ---
 
