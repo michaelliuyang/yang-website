@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/feed",
+      "destination": "/zh/rss.xml",
+      "permanent": true
+    },
+    {
+      "source": "/feed/",
+      "destination": "/zh/rss.xml",
+      "permanent": true
+    }
+  ]
+}
