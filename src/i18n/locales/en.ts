@@ -24,10 +24,10 @@ export default {
 
   // Home page
   home: {
-    greeting: 'Mingalaba',
+    greeting: 'YANG',
     rss_feed: 'RSS Feed',
     description:
-      'AstroPaper is a minimal, responsive and SEO-friendly Astro blog theme. This theme follows best practices and provides out-of-the-box accessibility support.',
+      '🧑‍💻 Head of R&D for an Education SaaS Product｜💪 Focused on productivity tools, AI workflows, and digital life practices｜🐶 An ordinary working professional — one kid, one dog',
     read_blog: 'Read the blog posts or check',
     readme: 'README',
     for_more_info: 'for more info.',
