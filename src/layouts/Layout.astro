@@ -62,6 +62,9 @@ const structuredData = {
     },
   ],
 };
+
+const googleAnalyticsId = "G-8QNXQEMR0S";
+const shouldLoadGoogleAnalytics = import.meta.env.PROD;
 ---
 
 <!doctype html>
@@ -158,6 +161,33 @@ const structuredData = {
     }
 
     <ClientRouter />
+
+    {
+      shouldLoadGoogleAnalytics && (
+        <>
+          <script
+            async
+            is:inline
+            src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`}
+          ></script>
+          <script is:inline>
+            {`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              window.gtag = window.gtag || gtag;
+              gtag('js', new Date());
+              gtag('config', '${googleAnalyticsId}');
+
+              document.addEventListener('astro:page-load', () => {
+                window.gtag?.('config', '${googleAnalyticsId}', {
+                  page_path: window.location.pathname + window.location.search,
+                });
+              });
+            `}
+          </script>
+        </>
+      )
+    }
 
     <script is:inline src="/toggle-theme.js"></script>
 
