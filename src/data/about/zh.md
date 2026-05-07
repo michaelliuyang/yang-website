@@ -18,11 +18,11 @@ title: "关于"
 
 围绕一套已经运行多年的教育 SaaS 系统，持续梳理系统边界、平台能力和演进路径。这里既包括前台、中台、基础能力和数据能力的协同，也包括 AI 能力如何以可复用、可治理、可验证的方式进入真实业务流程。
 
-### AI Coding Workflow
+### AI 编码工作流
 
 把 Claude Code、Cursor 等Agent，以及 Harness 纳入团队迭代流程。目标不是让 AI 替代程序员，而是重新组织需求澄清、方案设计、任务拆解、编码、Review 和验证这些环节。
 
-### Personal Operating System
+### 个人操作系统
 
 用 Obsidian、Notion、NotebookLM 和各种 AI 工具构建自己的知识与内容系统。我对工具本身没有信仰，只关心它们是否能帮助我更清楚地思考、更稳定地输出。
 
