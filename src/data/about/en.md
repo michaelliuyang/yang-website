@@ -43,7 +43,6 @@ My writing is not centered on tool tutorials. It is about how AI enters real wor
 ### If You Care About AI Coding
 
 - [The Real Core Competency of Programmers in the AI Coding Era](/en/posts/ai-coding-core-competitiveness/)
-- [AI Coding Assistants](/en/posts/ai-copilot/)
 - [The Rise of OpenClaw: 2026 and the Start of the Self-Hosted AI Agent Era](/en/posts/openclaw-2026-agent-revolution/)
 
 ### If You Lead Engineering Teams
@@ -51,14 +50,13 @@ My writing is not centered on tool tutorials. It is about how AI enters real wor
 - [How R&D Leaders Manage Iterations](/en/posts/as-leader-how-to-manage-agile/)
 - [How R&D Leaders Evaluate Iteration Quality with Data](/en/posts/as-leader-how-to-evaluating-iteration-quality/)
 - [How to Understand User Stories](/en/posts/how-to-understand-userstory/)
-- [Code Review Practice](/en/posts/code-review-practice/)
+- [How to Plan](/en/posts/as-leader-how-to-plan/)
 - [How to Handle Production Issues](/en/posts/how-to-handle-online-defects/)
 
 ### If You Care About Personal Systems
 
 - [Subscription Diet: Trimming My Digital Services](/en/posts/my-subscription-services/)
 - [Free Diagramming Tools for Engineers](/en/posts/free-diagramming-tools-for-engineers/)
-- [My 2025 Review from GPT: A Brutal Mirror](/en/posts/my-2025/)
 
 ### If You Just Want to Know Me
 
