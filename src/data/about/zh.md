@@ -43,7 +43,6 @@ title: "关于"
 ### 如果你关心 AI Coding
 
 - [AI Coding 时代，程序员真正的核心竞争力](/zh/posts/ai-coding-engneer-core-competitiveness/)
-- [AI编码助手](/zh/posts/ai-copilot/)
 - [OpenClaw 的崛起 - 2026 年自托管 AI Agent 元年开启](/zh/posts/openclaw-2026-agent-revolution/)
 
 ### 如果你是研发负责人
@@ -51,14 +50,13 @@ title: "关于"
 - [作为研发Leader，如何做迭代管理](/zh/posts/as-leader-how-to-manage-agile/)
 - [作为研发Leader，如何数据化评价「迭代质量」](/zh/posts/as-leader-how-to-evaluating-iteration-quality/)
 - [如何理解「用户故事」](/zh/posts/how-to-understand-userstory/)
-- [Code Review Practice](/zh/posts/code-review-practice/)
+- [作为研发Leader，如何做规划](/zh/posts/as-leader-how-to-plan/)
 - [如何处理「线上问题」](/zh/posts/how-to-handle-online-defects/)
 
 ### 如果你关心个人系统
 
 - [消费降级，我的订阅服务瘦身](/zh/posts/my-subscription-services/)
 - [适合工程师的免费画图工具](/zh/posts/free-diagramming-tools-for-engineers/)
-- [来自GPT的2025总结：这面镜子有点狠](/zh/posts/my-2025/)
 
 ### 如果你只是想了解我
 
