@@ -8,8 +8,6 @@ featured: false
 draft: false
 tags:
   - AI Coding
-  - 软件工程
-  - 职业发展
 description: AI 不是在淘汰程序员，而是在淘汰“伪能力”。这篇文章拆解 AI 时代工程师最值钱的四项能力与行动路径。
 ogImage: https://r2.ly85.dev/ai-coding-core-competitiveness-zh.jpg
 ---

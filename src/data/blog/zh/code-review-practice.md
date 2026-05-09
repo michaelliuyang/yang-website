@@ -7,9 +7,7 @@ slug: code-review-practice
 featured: false
 draft: false
 tags:
-  - Code Review
-  - Sepc
-  - 代码规范
+  - 工程规范
 description: 什么是Code Review Google Code Review的描述 The biggest thing
 ---
 

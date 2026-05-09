@@ -7,10 +7,7 @@ slug: zootopia-2-harmony-cost
 featured: false
 draft: false
 tags:
-  - 电影
-  - 社会
-  - 文化
-  - 疯狂动物城
+  - 思考
 description: 解析《疯狂动物城2》如何从个人偏见延展到制度与结构性压迫，并反思自由多元主义与“文化大熔炉”的局限。
 ---
 

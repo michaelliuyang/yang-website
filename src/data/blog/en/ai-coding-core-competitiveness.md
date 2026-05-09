@@ -8,8 +8,6 @@ featured: false
 draft: false
 tags:
   - AI Coding
-  - Software Engineering
-  - Career Development
 description: AI is not replacing programmers. It is replacing inflated pseudo-skills. This article breaks down the four capabilities that become most valuable in the AI coding era.
 ogImage: https://r2.ly85.dev/ai-coding-core-competitiveness-en.jpg
 ---

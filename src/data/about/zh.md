@@ -4,35 +4,28 @@ title: "关于"
 
 > 记录，是为了更清晰地思考；输出，是为了真正拥有。
 
-我是 YANG，一名教育 SaaS 产品研发负责人，也是一名 AI 工作流和效率系统的长期实践者。
+我是 YANG，教育 SaaS 产品研发负责人。长期关注复杂业务系统、研发协作、AI Coding 和个人知识系统。
+
+我写作的重点不是工具教程，而是：AI 如何进入真实工作流，如何改变研发体系，以及个人如何把经验沉淀成可复用资产。
 
 ## 我长期关注的问题
 
 - 复杂业务系统的架构和构建
-- AI Agent 如何进入真实流程和任务
-- 个人如何用写作、工具和工作流对抗信息过载，并形成长期复利
+- AI 如何进入真实流程、真实任务和真实协作
+- 个人如何把经验、判断和工作流沉淀成长期复用的资产
 
-## 现在在做
+## 我能帮你理解或解决什么问题
 
-### 平台架构与能力建设
+- 如何把 AI Coding 从“写点代码更快”推进到团队级工程实践
+- 如何把敏捷、需求、迭代、Review、线上问题这些研发动作组织成更稳定的体系
+- 如何在复杂业务里处理架构演进、平台能力和协作边界
+- 如何用写作、知识管理和内容系统，把零散经验变成持续复利的资产
 
-围绕一套已经运行多年的教育 SaaS 系统，持续梳理系统边界、平台能力和演进路径。这里既包括前台、中台、基础能力和数据能力的协同，也包括 AI 能力如何以可复用、可治理、可验证的方式进入真实业务流程。
+## 我现在主要在做什么
 
-### AI 编码工作流
-
-把 Claude Code、Cursor 等Agent，以及 Harness 纳入团队迭代流程。目标不是让 AI 替代程序员，而是重新组织需求澄清、方案设计、任务拆解、编码、Review 和验证这些环节。
-
-### 个人操作系统
-
-用 Obsidian、Notion、NotebookLM 和各种 AI 工具构建自己的知识与内容系统。我对工具本身没有信仰，只关心它们是否能帮助我更清楚地思考、更稳定地输出。
-
-## 我构建过或正在构建的东西
-
-- 教育 SaaS 平台
-- 团队级 AI Coding 工程
-- 个人知识管理系统
-- 面向博客和小红书的内容资产库
-- 给孩子用的学习监督与计划系统
+- 围绕一套已经运行多年的 SaaS 系统，持续梳理系统边界、平台能力和演进路径
+- 把 Claude Code、Cursor、Codex、Harness 这类 Agent 和工具纳入真实研发流程
+- 用 Obsidian、Notion、NotebookLM 和博客体系搭建自己的知识与内容系统
 
 ## 常用工具
 
@@ -45,17 +38,32 @@ title: "关于"
 - AI Coding 的关键不是“生成代码”，而是把工程规则、架构边界和验证标准写进上下文
 - 写作不是表达欲，而是思维压缩。能写清楚，才说明真的想清楚
 
-## 写作
+## 你可以从这里开始
 
-我写的内容大多围绕 AI 工具、效率工作流、教育 SaaS、系统架构、AI Coding、知识管理和数字生活。
+### 如果你关心 AI Coding
 
-我更喜欢写一线实践后的判断，而不是工具说明书。也不太喜欢“颠覆”“重塑”“遥遥领先”这类词。真正有价值的变化通常更慢、更具体，也更难。
+- [AI Coding 时代，程序员真正的核心竞争力](/zh/posts/ai-coding-engneer-core-competitiveness/)
+- [AI编码助手](/zh/posts/ai-copilot/)
+- [OpenClaw 的崛起 - 2026 年自托管 AI Agent 元年开启](/zh/posts/openclaw-2026-agent-revolution/)
 
-我希望自己做的事情最后能指向一个结果：
+### 如果你是研发负责人
 
-- 把复杂的东西变清楚
-- 把重复的东西变系统
-- 把经验变成可复用的能力
+- [作为研发Leader，如何做迭代管理](/zh/posts/as-leader-how-to-manage-agile/)
+- [作为研发Leader，如何数据化评价「迭代质量」](/zh/posts/as-leader-how-to-evaluating-iteration-quality/)
+- [如何理解「用户故事」](/zh/posts/how-to-understand-userstory/)
+- [Code Review Practice](/zh/posts/code-review-practice/)
+- [如何处理「线上问题」](/zh/posts/how-to-handle-online-defects/)
+
+### 如果你关心个人系统
+
+- [消费降级，我的订阅服务瘦身](/zh/posts/my-subscription-services/)
+- [适合工程师的免费画图工具](/zh/posts/free-diagramming-tools-for-engineers/)
+- [来自GPT的2025总结：这面镜子有点狠](/zh/posts/my-2025/)
+
+### 如果你只是想了解我
+
+- [我的2024](/zh/posts/my-2024/)
+- [来自GPT的2025总结：这面镜子有点狠](/zh/posts/my-2025/)
 
 ## 联系我
 

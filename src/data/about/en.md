@@ -4,35 +4,28 @@ title: "About"
 
 > To record is to think more clearly. To publish is to truly own what you know.
 
-I'm YANG, Head of R&D for an education SaaS product, and a long-term practitioner of AI workflows and productivity systems.
+I'm YANG, Head of R&D for an education SaaS product. I focus on complex business systems, engineering collaboration, AI Coding, and personal knowledge systems.
+
+My writing is not centered on tool tutorials. It is about how AI enters real workflows, how it changes engineering systems, and how individuals can turn experience into reusable assets.
 
 ## What I Think About
 
 - The architecture and construction of complex business systems
-- How AI agents can enter real workflows and tasks
-- How individuals can use writing, tools, and workflows to fight information overload and build long-term leverage
+- How AI enters real workflows, real tasks, and real collaboration
+- How individuals can turn experience, judgment, and workflows into reusable long-term assets
 
-## Current Work
+## What I Can Help You Understand or Solve
 
-### Platform Architecture and Capability Building
+- How to move AI Coding from "writing code faster" into team-level engineering practice
+- How to organize requirements, iterations, reviews, production issues, and delivery routines into a more stable engineering system
+- How to handle architecture evolution, platform capabilities, and collaboration boundaries in complex education SaaS products
+- How to use writing, knowledge management, and content systems to turn scattered experience into compounding assets
 
-I work around an education SaaS system that has been running for years, continuously clarifying system boundaries, platform capabilities, and paths for evolution. This includes the coordination of frontend, middle platform, foundational capabilities, and data capabilities, as well as how AI capabilities can enter real business workflows in reusable, governable, and verifiable ways.
+## What I Am Working On
 
-### AI Coding Workflow
-
-I am bringing agents such as Claude Code and Cursor, together with Harness, into the team's iteration workflow. The goal is not to replace developers with AI, but to reorganize requirement clarification, solution design, task breakdown, coding, review, and verification.
-
-### Personal Operating System
-
-I use Obsidian, Notion, NotebookLM, and various AI tools to build my own knowledge and content system. I do not believe in tools for their own sake. I care whether they help me think more clearly and publish more consistently.
-
-## Things I Build
-
-- Education SaaS platforms
-- Team-level AI coding engineering practices
-- Personal knowledge management systems
-- Content asset systems for blogs and Rednote
-- Learning supervision and planning systems for my child
+- Clarifying system boundaries, platform capabilities, and evolution paths around a long-running education SaaS system
+- Bringing agents and tools such as Claude Code, Cursor, Codex, and Harness into real engineering workflows
+- Building my own knowledge and content system with Obsidian, Notion, NotebookLM, and this blog
 
 ## Tools I Use
 
@@ -42,20 +35,35 @@ I use Obsidian, Notion, NotebookLM, and various AI tools to build my own knowled
 ## Working Beliefs
 
 - Architecture is not about drawing many boxes. It is about defining boundaries, contracts, and paths for evolution.
-- The key to AI coding is not code generation. It is putting engineering rules, architecture boundaries, and verification standards into context.
-- Writing is not about the desire to express. It is compressed thinking. If I can write it clearly, I probably understand it better.
+- The key to AI Coding is not code generation. It is putting engineering rules, architectural boundaries, and verification standards into context.
+- Writing is not the desire to express. It is compressed thinking. If I can write it clearly, I probably understand it better.
 
-## Writing
+## Start Here
 
-Most of my writing is about AI tools, productivity workflows, education SaaS, system architecture, AI coding, knowledge management, and digital life.
+### If You Care About AI Coding
 
-I prefer judgments from hands-on practice over tool manuals. I am also skeptical of words like "disrupt", "reshape", and "revolutionary". Meaningful change is usually slower, more specific, and harder.
+- [The Real Core Competency of Programmers in the AI Coding Era](/en/posts/ai-coding-core-competitiveness/)
+- [AI Coding Assistants](/en/posts/ai-copilot/)
+- [The Rise of OpenClaw: 2026 and the Start of the Self-Hosted AI Agent Era](/en/posts/openclaw-2026-agent-revolution/)
 
-The work I care about points to one outcome:
+### If You Lead Engineering Teams
 
-- Make complex things clearer
-- Make repeated work systematic
-- and turn experience into reusable capability
+- [How R&D Leaders Manage Iterations](/en/posts/as-leader-how-to-manage-agile/)
+- [How R&D Leaders Evaluate Iteration Quality with Data](/en/posts/as-leader-how-to-evaluating-iteration-quality/)
+- [How to Understand User Stories](/en/posts/how-to-understand-userstory/)
+- [Code Review Practice](/en/posts/code-review-practice/)
+- [How to Handle Production Issues](/en/posts/how-to-handle-online-defects/)
+
+### If You Care About Personal Systems
+
+- [Subscription Diet: Trimming My Digital Services](/en/posts/my-subscription-services/)
+- [Free Diagramming Tools for Engineers](/en/posts/free-diagramming-tools-for-engineers/)
+- [My 2025 Review from GPT: A Brutal Mirror](/en/posts/my-2025/)
+
+### If You Just Want to Know Me
+
+- [My 2024](/en/posts/my-2024/)
+- [My 2025 Review from GPT: A Brutal Mirror](/en/posts/my-2025/)
 
 ## Get in Touch
 

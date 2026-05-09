@@ -7,9 +7,7 @@ slug: git-commit-guidelines
 featured: false
 draft: false
 tags:
-  - CI
-  - Git
-  - Spec
+  - Engineering Standards
 description: Why commit conventions matter, an Angular GitHub example, and how to enforce the workflow with Commitizen, Husky, commitlint, and standard-version.
 ---
 # Why We Need It
@@ -36,7 +34,7 @@ The most commonly used convention is the AngularJS standard.
 
 [angular/angular.js](https://github.com/angular/angular.js/blob/master/DEVELOPERS.md#-git-commit-guidelines)
 
-``` wp-block-code
+```text
 # Includes three parts: Header, Body, and Footer
 
 <type>(<scope>): <subject>
@@ -106,7 +104,7 @@ Example: Closes \#123, \#245, \#992
 
 Use the `git cz` command to generate commit messages that follow the convention.
 
-``` wp-block-code
+```text
 # Install (make sure npm is installed first)
 # Global install of commitizen
 npm install commitizen -g
@@ -114,7 +112,7 @@ npm install commitizen -g
 
 You also need to specify an adapter for Commitizen, such as `cz-conventional-changelog` (a preset that follows the Angular convention), so Commitizen can generate compliant messages.
 
-``` wp-block-code
+```text
 # Go to your repo root
 
 cd your_repo_root_path
@@ -140,7 +138,7 @@ If a commit does not match the target convention, it should be rejected.
 
 The best way to validate commit messages is via git hooks, so we use Husky.
 
-``` wp-block-code
+```text
 # In your repo root
 npm install --save-dev @commitlint/{config-conventional,cli}
 npm install husky --save-dev
@@ -176,7 +174,7 @@ Now try `git commit -m "test"` and you should see it blocked:
 
 With the tooling above, your commit messages should follow the Angular convention. That also makes it easy to use a tool like `standard-version` to generate CHANGELOGs and even semantic versions.
 
-``` wp-block-code
+```text
 # In your repo root
 npm install --save-dev standard-version
 # Add a script to package.json
@@ -208,6 +206,6 @@ When someone clones the project, they can run `npm install` in the repo root to 
 
 PS: If npm mirrors are unstable overseas, you can switch to the Taobao registry.
 
-``` wp-block-code
+```text
 npm config set registry https://registry.npm.taobao.org
 ```

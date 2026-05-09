@@ -7,7 +7,7 @@ slug: as-leader-howt-to-plan
 featured: false
 draft: false
 tags:
-  - 规划
+  - 研发管理
 description: 现实中的规划 刚刚过去的Q2，团队内部做了迭代和OKR的复盘，然后马上需要去做Q3的OKR拆分。在这个过程中，
 ---
 

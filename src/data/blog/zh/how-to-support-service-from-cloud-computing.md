@@ -7,9 +7,7 @@ slug: how-to-support-service-from-cloud-computing
 featured: false
 draft: false
 tags:
-  - 云服务
   - SaaS
-  - 架构
 description: 以SaaS服务商视角科普云计算的定义、服务模式、部署方式与分层示意。
 ---
 

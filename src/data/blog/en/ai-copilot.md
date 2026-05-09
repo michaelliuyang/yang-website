@@ -8,8 +8,8 @@ featured: false
 draft: false
 tags:
   - AI
-  - Copilot
-  - Tools
+  - AI Coding
+  - Knowledge Management
 description: A quick guide to Bito, Copilot, Codeium, with features, installation, and usage tips.
 ---
 

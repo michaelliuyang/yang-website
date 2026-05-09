@@ -9,6 +9,11 @@ import Pagination from "@/components/Pagination.astro";
 import getUniqueTags from "@/utils/getUniqueTags";
 import getPostsByTag from "@/utils/getPostsByTag";
 import getSortedPosts from "@/utils/getSortedPosts";
+import {
+  getCanonicalTagBySlug,
+  getCanonicalTagsWithCount,
+  hasCanonicalTagMeta,
+} from "@/data/tags";
 import { SITE } from "@/config";
 import { i18nConfig, type Lang } from "@/i18n/config";
 import { t } from "@/i18n/utils";
@@ -18,7 +23,11 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
 
   for (const lang of i18nConfig.locales) {
     const posts = await getSortedPosts(lang as Lang);
-    const tags = getUniqueTags(posts);
+    const tags = hasCanonicalTagMeta(lang as Lang)
+      ? getCanonicalTagsWithCount(posts, lang as Lang).filter(
+          ({ count }) => count > 0
+        )
+      : getUniqueTags(posts);
 
     for (const { tag, tagName } of tags) {
       const tagPosts = getPostsByTag(posts, tag);
@@ -37,8 +46,10 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
 }
 
 const { lang, tag } = Astro.params;
-const { page, tagName } = Astro.props;
+const { page } = Astro.props;
 const pageTitle = SITE.i18n[lang as Lang].title;
+const canonicalTag = getCanonicalTagBySlug(lang as Lang, tag ?? "");
+const tagName = canonicalTag?.label ?? Astro.props.tagName;
 ---
 
 <Layout title={`${t(lang as Lang, 'pages.tag.title')}: ${tagName} | ${pageTitle}`}>
@@ -48,7 +59,7 @@ const pageTitle = SITE.i18n[lang as Lang].title;
     titleTransition={tag}
     pageDesc={t(lang as Lang, 'pages.tag.description', { tag: tagName })}
   >
-    <h1 slot="title" transition:name={tag}>{`${t(lang as Lang, 'pages.tag.title')}:${tag}`}</h1>
+    <h1 slot="title" transition:name={tag}>{`${t(lang as Lang, 'pages.tag.title')}: ${tagName}`}</h1>
     <ul>
       {page.data.map((post) => <Card {...post} lang={lang as Lang} />)}
     </ul>

@@ -7,8 +7,7 @@ slug: my-subscription-services
 featured: false
 draft: false
 tags:
-  - 订阅
-  - 工具
+  - 知识管理
 description: 盘点个人订阅服务的取舍与成本，记录“省钱”过程中的保留与砍掉清单。
 ---
 

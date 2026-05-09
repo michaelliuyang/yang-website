@@ -7,10 +7,7 @@ slug: git-branch-guidelines
 featured: false
 draft: false
 tags:
-  - CI
-  - GIT
-  - Sepc
-  - 持续集成
+  - 工程规范
 description: 我们日常开发面临的问题 分支管理的目标 有一份前辈的参考资料 A successful Git branchi
 ---
 # 我们日常开发面临的问题
@@ -83,7 +80,7 @@ description: 我们日常开发面临的问题 分支管理的目标 有一份�
 
 解决提交路线图清晰问题，git pull默认是merge操作，可以使用如下命令进行rebase
 
-``` wp-block-code
+```text
 git pull --rebase
 
 #也可以做全局配置
@@ -95,7 +92,7 @@ git config --global branch.autoSetupRebase always
 
 解决fast-forward 合并的路线图问题，这种 merge 的结果就是一条直线，无法明确看到切出一个新的 feature 分支，但是使用 no-ff就可以明显看出新feature分支的合并路线图
 
-``` wp-block-code
+```text
 # 合并sprint01 到 develop 分支
 git merge --no-ff feature/sprint01
 ```

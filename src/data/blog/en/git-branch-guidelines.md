@@ -7,9 +7,7 @@ slug: git-branch-guidelines
 featured: false
 draft: false
 tags:
-  - CI
-  - Git
-  - Spec
+  - Engineering Standards
 description: Daily development pain points, the goals of branch management, and our team’s Git branching model.
 ---
 # Problems We Face in Day-to-Day Development
@@ -82,7 +80,7 @@ This is not official Git or GitHub documentation. It’s a personal summary base
 
 To keep a clean commit graph. `git pull` defaults to merge, so you can use rebase:
 
-``` wp-block-code
+```text
 git pull --rebase
 
 # also set a global config
@@ -94,7 +92,7 @@ git config --global branch.autoSetupRebase always
 
 Fast-forward merges produce a straight line and hide the branch history. Using `--no-ff` makes feature branch merges explicit:
 
-``` wp-block-code
+```text
 # Merge sprint01 into develop
 git merge --no-ff feature/sprint01
 ```

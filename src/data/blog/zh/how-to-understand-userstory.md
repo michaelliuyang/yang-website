@@ -7,9 +7,7 @@ slug: how-to-understand-userstory
 featured: false
 draft: false
 tags:
-  - 敏捷
-  - 用户故事
-  - 需求
+  - 研发管理
 description: 介绍用户故事的定义、INVEST准则与估算思路，附模板与常见问题。
 ---
 
