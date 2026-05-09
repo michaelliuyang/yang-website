@@ -4,7 +4,7 @@ pubDatetime: 2026-03-04T10:30:00+08:00
 modDatetime: 2026-03-04T01:44:56Z
 title: AI Coding 时代，程序员真正的核心竞争力
 slug: ai-coding-engneer-core-competitiveness
-featured: false
+featured: true
 draft: false
 tags:
   - AI Coding
