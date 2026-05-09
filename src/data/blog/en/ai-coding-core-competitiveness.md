@@ -4,7 +4,7 @@ pubDatetime: 2026-03-04T10:30:00+08:00
 modDatetime: 2026-03-04T01:44:56Z
 title: In the AI Coding Era, a Programmer's Real Core Competitiveness
 slug: ai-coding-core-competitiveness
-featured: false
+featured: true
 draft: false
 tags:
   - AI Coding

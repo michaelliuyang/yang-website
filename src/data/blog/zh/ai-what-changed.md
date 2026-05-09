@@ -4,7 +4,7 @@ pubDatetime: 2025-12-02T08:31:00+08:00
 modDatetime: 2025-12-02T05:33:05Z
 title: AI 带给了我什么改变？
 slug: ai-what-changed
-featured: false
+featured: true
 draft: false
 tags:
   - AI
