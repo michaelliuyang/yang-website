@@ -7,7 +7,7 @@ slug: as-leader-howt-to-plan
 featured: false
 draft: false
 tags:
-  - Planning
+  - Engineering Management
 description: In Q2 we reviewed iteration results and OKRs, then had to break down Q3 OKRs. That experience exposed how vague “listing problems and setting goals” can be.
 ---
 

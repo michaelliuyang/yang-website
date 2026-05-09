@@ -8,8 +8,6 @@ draft: false
 tags:
   - AI
   - Agent
-  - OpenClaw
-  - 开源
 description: 从一次险些误删重要邮件的自动化事故说起，复盘 OpenClaw 从爆红到生态扩张的路径，并分析 2026 年自托管 AI Agent 的机会、风险与落地方法。
 ogImage: ""
 ---

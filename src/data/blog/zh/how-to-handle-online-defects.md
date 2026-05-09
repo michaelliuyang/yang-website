@@ -7,9 +7,7 @@ slug: how-to-handle-online-defects
 featured: false
 draft: false
 tags:
-  - 监控
-  - 线上问题
-  - 缺陷
+  - 研发效能
 description: 梳理线上问题的定义、严重程度与处理流程，并给出值班与复盘实践。
 ---
 

@@ -7,10 +7,7 @@ slug: git-commit-guidelines
 featured: false
 draft: false
 tags:
-  - CI
-  - GIT
-  - Sepc
-  - 持续集成
+  - 工程规范
 description: 为什么需要 GitHub Angular Demo 目前Github的Angular项目，就是完全采用规范的G
 ---
 # 为什么需要
@@ -37,7 +34,7 @@ description: 为什么需要 GitHub Angular Demo 目前Github的Angular项目，
 
 [angular/angular.js](https://github.com/angular/angular.js/blob/master/DEVELOPERS.md#-git-commit-guidelines)
 
-``` wp-block-code
+```text
 # 包括三个部分：Header，Body 和 Footer
 
 <type>(<scope>): <subject>
@@ -107,7 +104,7 @@ Footer 部分只用于两种情况
 
 我们需要借助它提供的 git cz 命令替代我们的 git commit 命令, 帮助我们生成符合规范的 commit message
 
-``` wp-block-code
+```text
 # 如何安装，在安装之前请先安装npm
 # 全局安装 commitizen
 npm install commitizen -g
@@ -115,7 +112,7 @@ npm install commitizen -g
 
 除此之外, 我们还需要为 commitizen 指定一个 Adapter 比如: cz-conventional-changelog (一个符合 Angular团队规范的 preset). 使得 commitizen 按照我们指定的规范帮助我们生成 commit message
 
-``` wp-block-code
+```text
 # 进入到我们项目的根目录
 
 cd your_repo_root_path
@@ -141,7 +138,7 @@ commitizen init cz-conventional-changelog --save-dev --save-exact
 
 校验 commit message 的最佳方式是结合 git hook, 所以需要配合Husky
 
-``` wp-block-code
+```text
 # 在我们的项目根目录
 npm install --save-dev @commitlint/{config-conventional,cli}
 npm install husky --save-dev
@@ -177,7 +174,7 @@ module.exports = {
 
 通过以上工具的帮助, 我们的工程 commit message 应该是符合Angular团队那套，这样也便于我们借助standard-version这样的工具, 自动生成 CHANGELOG, 甚至是语义化的版本号(Semantic Version)
 
-``` wp-block-code
+```text
 # 在项目根目录
 npm install --save-dev standard-version
 # 在scripts结构体中加入执行脚本
@@ -209,6 +206,6 @@ npm run release
 
 PS：NPM有时候国外镜像不稳定，可以切换淘宝镜像
 
-``` wp-block-code
+```text
 npm config set registry https://registry.npm.taobao.org
 ```

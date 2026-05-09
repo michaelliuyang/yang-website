@@ -7,9 +7,7 @@ slug: how-to-understand-userstory
 featured: false
 draft: false
 tags:
-  - Agile
-  - User-Stories
-  - Requirements
+  - Engineering Management
 description: Defines user stories, the INVEST criteria, estimation ideas, plus templates and FAQs.
 ---
 

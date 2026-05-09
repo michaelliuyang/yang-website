@@ -7,8 +7,7 @@ slug: free-diagramming-tools-for-engineers
 featured: false
 draft: false
 tags:
-  - Tools
-  - Diagramming
+  - Knowledge Management
 description: A free diagramming toolkit for engineers, covering Excalidraw, Mermaid, Drawio, and Frame0 with use cases and highlights.
 ---
 

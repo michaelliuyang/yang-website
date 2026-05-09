@@ -7,7 +7,7 @@ slug: as-leader-how-to-evaluating-iteration-quality
 featured: false
 draft: false
 tags:
-  - 敏捷
+  - 研发管理
   - 研发效能
 description: 为什么要数据化 用事实说话 通过数据的客观事实反应团队的协同效果和成果的产出质量，是从另外一个客观视角去挖掘问
 ---

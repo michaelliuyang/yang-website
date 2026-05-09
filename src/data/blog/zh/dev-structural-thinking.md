@@ -7,8 +7,7 @@ slug: dev-structural-thinking
 featured: false
 draft: false
 tags:
-  - 结构化
-  - 规划
+  - 研发管理
 description: 为什么想到要「结构化」 人 前几年，有幸读过一本书《高效能人士的七个习惯》（想了解的同学，自己豆瓣搜下），其中讲到做人非常重要的一个逻辑
 ---
 

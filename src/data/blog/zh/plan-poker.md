@@ -7,9 +7,7 @@ slug: plan-poker
 featured: false
 draft: false
 tags:
-  - 计划扑克
-  - 敏捷
-  - 用户故事
+  - 研发管理
 description: 说明计划扑克的角色、步骤与斐波那契估算规则。
 ---
 

@@ -7,6 +7,10 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import getUniqueTags from "@/utils/getUniqueTags";
 import getSortedPosts from "@/utils/getSortedPosts";
+import {
+  getCanonicalTagsWithCount,
+  hasCanonicalTagMeta,
+} from "@/data/tags";
 import { SITE } from "@/config";
 import { i18nConfig, type Lang } from "@/i18n/config";
 import { t } from "@/i18n/utils";
@@ -16,7 +20,9 @@ export const getStaticPaths = (async () => {
 
   for (const lang of i18nConfig.locales) {
     const posts = await getSortedPosts(lang as Lang);
-    const tags = getUniqueTags(posts);
+    const tags = hasCanonicalTagMeta(lang as Lang)
+      ? getCanonicalTagsWithCount(posts, lang as Lang)
+      : getUniqueTags(posts);
 
     paths.push({
       params: { lang },

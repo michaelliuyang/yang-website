@@ -7,7 +7,7 @@ slug: what-is-tariff
 featured: false
 draft: false
 tags:
-  - 关税
+  - 思考
 description: 从关税的定义与功能讲起，梳理美国关税历史与政治逻辑，并讨论其对消费者、企业与全球贸易的影响。
 ---
 

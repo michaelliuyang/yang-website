@@ -7,9 +7,7 @@ slug: plan-poker
 featured: false
 draft: false
 tags:
-  - Planning-Poker
-  - Agile
-  - User-Stories
+  - Engineering Management
 description: Explains planning poker roles, steps, and Fibonacci-based estimation rules.
 ---
 

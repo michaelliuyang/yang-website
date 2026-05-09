@@ -7,9 +7,8 @@ slug: as-leader-how-to-manage-agile
 featured: false
 draft: false
 tags:
-  - 敏捷
+  - 研发管理
   - 研发效能
-  - 迭代管理
 description: 分享研发Leader视角的迭代流程框架与各阶段会议、职责分工。
 ---
 

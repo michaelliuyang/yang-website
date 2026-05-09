@@ -7,8 +7,7 @@ slug: free-diagramming-tools-for-engineers
 featured: false
 draft: false
 tags:
-  - 工具
-  - 画图
+  - 知识管理
 description: 面向工程师的免费画图工具清单，涵盖 Excalidraw、Mermaid、Drawio 与 Frame0 的使用场景与特点。
 ---
 

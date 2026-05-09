@@ -7,7 +7,7 @@ slug: as-leader-how-to-summary
 featured: false
 draft: false
 tags:
-  - Summary
+  - Engineering Management
 description: Why summarize? "When actions fail, seek the cause in yourself" (Mencius). Reflection helps us become better people and teams.
 ---
 

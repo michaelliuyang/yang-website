@@ -7,7 +7,7 @@ slug: as-leader-how-to-summary
 featured: false
 draft: false
 tags:
-  - 总结
+  - 研发管理
 description: 为什么要总结 行有不得，反求诸己。 —— 出自《孟子》 学会从自身寻找原因，可以帮助我们成为更好的人。 其实，
 ---
 

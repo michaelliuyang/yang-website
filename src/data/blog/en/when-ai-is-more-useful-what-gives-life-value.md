@@ -8,7 +8,6 @@ draft: false
 tags:
   - AI
   - Thinking
-  - Life
 ogImage: https://r2.ly85.dev/when-ai-is-more-useful-what-gives-life-value-cover.jpg
 description: As AI becomes faster, steadier, and cheaper across more tasks, what humans need to rebuild is not an efficiency edge, but judgment, choice, relationships, and authorship.
 ---

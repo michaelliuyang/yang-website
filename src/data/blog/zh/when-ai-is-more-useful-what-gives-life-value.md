@@ -8,7 +8,6 @@ draft: false
 tags:
   - AI
   - 思考
-  - 人生
 ogImage: https://r2.ly85.dev/when-ai-is-more-useful-what-gives-life-value-cover.jpg
 description: 当 AI 在越来越多事情上都比人更快、更稳定、更便宜，人真正需要重建的，不是效率优势，而是判断、选择、关系与作者性。
 ---

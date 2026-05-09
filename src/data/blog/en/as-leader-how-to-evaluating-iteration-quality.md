@@ -7,7 +7,7 @@ slug: as-leader-how-to-evaluating-iteration-quality
 featured: false
 draft: false
 tags:
-  - Agile
+  - Engineering Management
 description: Why quantify? Let facts speak. Data reveals collaboration outcomes and delivery quality from a more objective angle.
 ---
 

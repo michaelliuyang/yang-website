@@ -8,7 +8,7 @@ featured: false
 draft: false
 tags:
   - AI
-  - Tools
+  - Knowledge Management
 description: Introduces AIGC definitions, ecosystem, and application scenarios, plus common tools and learning examples.
 ---
 

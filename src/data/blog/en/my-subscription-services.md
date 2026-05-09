@@ -7,8 +7,7 @@ slug: my-subscription-services
 featured: false
 draft: false
 tags:
-  - Subscriptions
-  - Tools
+  - Knowledge Management
 description: Reviewing my subscription choices and costs, with a keep vs. cut list from the money-saving process.
 ---
 

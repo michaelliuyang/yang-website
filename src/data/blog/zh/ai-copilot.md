@@ -8,8 +8,8 @@ featured: false
 draft: false
 tags:
   - AI
-  - Copilot
-  - 工具
+  - AI Coding
+  - 知识管理
 description: 整理Bito、Copilot、Codeium等AI编码助手的功能、安装与使用建议。
 ---
 

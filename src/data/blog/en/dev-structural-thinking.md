@@ -7,8 +7,7 @@ slug: dev-structural-thinking
 featured: false
 draft: false
 tags:
-  - Structural-Thinking
-  - Planning
+  - Engineering Management
 description: Starting from the idea of "begin with the end in mind," this post explains why structured thinking matters in R&D management and how it guides planning and decisions.
 ---
 

@@ -8,7 +8,7 @@ featured: false
 draft: false
 tags:
   - AI
-  - 工具
+  - 知识管理
 description: 介绍AIGC的定义、生态与应用场景，并汇总常见工具与学习类示例。
 ---
 

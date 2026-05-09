@@ -7,7 +7,7 @@ slug: small-team-iteration-1-0
 featured: false
 draft: false
 tags:
-  - Agile
+  - Engineering Management
 description: You can’t manage what you don’t measure.
 ---
 > You can’t manage what you don’t measure. – Peter Drucker\

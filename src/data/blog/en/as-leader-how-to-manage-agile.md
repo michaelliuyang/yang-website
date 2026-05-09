@@ -7,8 +7,7 @@ slug: as-leader-how-to-manage-agile
 featured: false
 draft: false
 tags:
-  - Agile
-  - Iteration-Management
+  - Engineering Management
 description: An iteration workflow framework from a team lead's view, covering meetings and responsibilities at each stage.
 ---
 

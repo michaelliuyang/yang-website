@@ -7,9 +7,8 @@ slug: small-team-iteration-1-0
 featured: false
 draft: false
 tags:
-  - 敏捷
+  - 研发管理
   - 研发效能
-  - 迭代管理
 description: You can’t manage what you don’t measure. &#
 ---
 > You can’t manage what you don’t measure. – Peter Drucker\

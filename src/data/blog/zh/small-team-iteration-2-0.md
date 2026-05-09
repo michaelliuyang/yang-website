@@ -7,9 +7,8 @@ slug: small-team-iteration-2-0
 featured: false
 draft: false
 tags:
-  - 敏捷
+  - 研发管理
   - 研发效能
-  - 迭代管理
 description: 1.0阶段 1.0 一切从需求开始 在「1.0」阶段实施和使用过程中，我们发现了很多实际问题，所以整体对敏捷流
 ---
 

@@ -7,8 +7,7 @@ slug: as-leader-how-to-org-tech-share
 featured: false
 draft: false
 tags:
-  - Tech-Talk
-  - Tech-Sharing
+  - Engineering Management
 description: Clarify the purpose of tech sharing, who benefits (company, team, individual), and the outcomes you expect.
 ---
 # Purpose

@@ -61,7 +61,7 @@ export const SOCIALS: Social[] = [
   },
   {
     name: "Mail",
-    href: "mailto:yourmail@gmail.com",
+    href: "mailto:michaelliu99@sina.com",
     linkTitle: `Send an email to ${SITE.title}`,
     icon: IconMail,
   },

@@ -7,8 +7,7 @@ slug: code-review-practice
 featured: false
 draft: false
 tags:
-  - Code-Review
-  - Spec
+  - Engineering Standards
 description: What is Code Review? Google says the biggest thing that makes its code so good is code review.
 ---
 

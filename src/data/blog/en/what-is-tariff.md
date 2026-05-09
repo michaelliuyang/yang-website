@@ -7,7 +7,7 @@ slug: what-is-tariff
 featured: false
 draft: false
 tags:
-  - Tariffs
+  - Thinking
 description: From definitions and functions of tariffs to US tariff history and political logic, plus impacts on consumers, companies, and global trade.
 ---
 

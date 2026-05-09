@@ -7,8 +7,7 @@ slug: as-leader-how-to-org-tech-share
 featured: false
 draft: false
 tags:
-  - Tech Talk
-  - 技术分享
+  - 研发管理
 description: 目的 首先，我们需要明确为什么要做这件事情。这件事情能给大家带来什么，预期结果又是什么，这里的“大家”主要有3
 ---
 # 目的

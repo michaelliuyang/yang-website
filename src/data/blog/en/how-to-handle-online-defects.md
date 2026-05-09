@@ -7,8 +7,7 @@ slug: how-to-handle-online-defects
 featured: false
 draft: false
 tags:
-  - Monitoring
-  - Defects
+  - Engineering Productivity
 description: Defines production issues, severity levels, and handling flow, with on-call and postmortem practices.
 ---
 

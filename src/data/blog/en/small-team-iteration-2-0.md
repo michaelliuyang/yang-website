@@ -7,7 +7,7 @@ slug: small-team-iteration-2-0
 featured: false
 draft: false
 tags:
-  - Agile
+  - Engineering Management
 description: "From 1.0 to 2.0: after applying 1.0, we found many practical issues, so we upgraded the agile process to fit iteration changes."
 ---
 
