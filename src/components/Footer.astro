@@ -29,7 +29,11 @@ const { noMarginTop = false, wide = false } = Astro.props;
     </div>
   </div>
   <div class="mb-6 flex flex-wrap gap-4 font-mono text-xs text-secondary">
-    <span>Built with Astro</span>
+    <span>
+      built with <strong class="font-medium text-foreground">Astro</strong>
+      + <strong class="font-medium text-foreground">Codex</strong>
+      + <strong class="font-medium text-foreground">GPT‑6</strong>
+    </span>
     <a class="hover:text-accent" href={`/${lang}/rss.xml`}>RSS</a>
     <a class="hover:text-accent" href="/llms.txt">llms.txt</a>
   </div>
