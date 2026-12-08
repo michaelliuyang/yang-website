@@ -7,7 +7,6 @@ export const personal = {
     writing: "在写",
     using: "最近在用",
     buildLog: "构建日志",
-    siteUpdate: "把文章、个人产品和在用工具整理到同一个站点。",
     projects: {
       intro: "记录我用 AI Coding 做个人产品的过程。",
       title: "AI Coding 个人产品计划",
@@ -56,8 +55,6 @@ export const personal = {
     writing: "Writing",
     using: "Tools I use",
     buildLog: "Build log",
-    siteUpdate:
-      "Brought my writing, personal projects, and everyday tools together on one site.",
     projects: {
       intro: "Notes on building my own products with AI coding.",
       title: "Personal AI Coding Projects",
