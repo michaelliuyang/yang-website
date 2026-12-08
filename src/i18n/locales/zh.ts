@@ -5,6 +5,9 @@
 export default {
   // 导航
   nav: {
+    main_navigation: '主导航',
+    projects: '项目',
+    uses: '在用',
     skip_to_content: '跳到内容',
     open_menu: '打开菜单',
     close_menu: '关闭菜单',

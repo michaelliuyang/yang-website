@@ -1,0 +1,254 @@
+---
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import Layout from "@/layouts/Layout.astro";
+import { SITE } from "@/config";
+import { personal } from "@/data/personal";
+import type { Lang } from "@/i18n/config";
+import { getLocalizedPath, t } from "@/i18n/utils";
+import { getPath } from "@/utils/getPath";
+import getSortedPosts from "@/utils/getSortedPosts";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const content = personal[lang];
+const [start, emphasis, end] = content.greeting;
+const posts = await getSortedPosts(lang);
+const featured = posts.filter(({ data }) => data.featured);
+const recent = posts
+  .filter(({ data }) => !data.featured)
+  .slice(0, SITE.postPerIndex);
+const highlights = [...featured, ...recent];
+const tools = content.uses.groups
+  .flatMap((group) => [...group.items])
+  .slice(0, 3);
+---
+
+<Layout title={SITE.i18n[lang].title} description={content.intro}>
+  <Header />
+  <main id="main-content" class="home">
+    <div class="hero">
+      <p class="font-mono text-sm text-secondary" aria-hidden="true">
+        <span class="text-accent">$</span> whoami
+      </p>
+      <h1>
+        {start}<em>{emphasis}</em>{end}<span class="cursor" aria-hidden="true"
+        ></span>
+      </h1>
+      <p class="intro">{content.intro}</p>
+    </div>
+
+    <section>
+      <div class="section-heading">
+        <h2>{content.building}</h2>
+        <a href={`/${lang}/projects/`}>{t(lang, "nav.projects")} →</a>
+      </div>
+      <div class="project">
+        <div>
+          <a class="item-title" href={`/${lang}/projects/`}
+            >{content.projects.title}</a
+          >
+          <span class="status">{content.projects.status}</span>
+        </div>
+        <p>{content.projects.description}</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>{content.writing}</h2>
+        <a href={`/${lang}/posts/`}>{t(lang, "home.all_posts")} →</a>
+      </div>
+      <ul>
+        {
+          highlights.map(({ id, data, filePath }) => {
+            const date = data.pubDatetime.toISOString().slice(0, 10);
+            return (
+              <li>
+                <a
+                  class="post"
+                  href={getLocalizedPath(getPath(id, filePath), lang)}
+                >
+                  <span>
+                    {data.featured && (
+                      <span
+                        class="text-accent"
+                        aria-label={t(lang, "home.featured")}
+                      >
+                        ★{" "}
+                      </span>
+                    )}
+                    {data.title}
+                  </span>
+                  <time datetime={date}>{date}</time>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>{content.using}</h2>
+        <a href={`/${lang}/uses/`}>{t(lang, "nav.uses")} →</a>
+      </div>
+      <ul class="tool-list">
+        {
+          tools.map((tool) => (
+            <li>
+              <>
+                <strong>{tool.name}</strong>
+                <span>{tool.description}</span>
+              </>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <div class="section-heading"><h2>{content.buildLog}</h2></div>
+      <p class="log">
+        <time datetime="2026-12-08">2026-12-08</time><span
+          >{content.siteUpdate}</span
+        >
+      </p>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .home {
+    width: 100%;
+    max-width: 46rem;
+    margin-inline: auto;
+    padding: 0 1rem 2rem;
+  }
+  .hero {
+    padding-block: clamp(2.5rem, 7vw, 4.5rem) 2.4rem;
+  }
+  h1 {
+    margin-top: 1rem;
+    font-size: clamp(1.9rem, 6.5vw, 3.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    font-weight: 800;
+  }
+  em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .cursor {
+    display: inline-block;
+    width: 0.42em;
+    height: 0.85em;
+    margin-inline-start: 0.14em;
+    background: var(--accent);
+    vertical-align: -0.05em;
+  }
+  .intro {
+    max-width: 38rem;
+    margin-top: 1rem;
+    color: var(--secondary);
+    line-height: 1.8;
+  }
+  section {
+    max-width: none;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
+  }
+  .section-heading h2 {
+    font-weight: 650;
+    font-size: 1rem;
+  }
+  .section-heading h2::before {
+    content: "## ";
+    color: var(--accent);
+    font-family: var(--font-mono);
+  }
+  .section-heading a,
+  time,
+  .status {
+    color: var(--secondary);
+    font: 0.78rem var(--font-mono);
+  }
+  a:hover {
+    color: var(--accent);
+  }
+  .project {
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+  }
+  .project > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .project p {
+    margin-top: 0.35rem;
+    color: var(--secondary);
+    font-size: 0.9rem;
+  }
+  .item-title {
+    font-weight: 660;
+  }
+  .status {
+    white-space: nowrap;
+  }
+  .post,
+  .tool-list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    border-bottom: 1px dashed var(--border);
+    padding-block: 0.6rem;
+  }
+  time {
+    white-space: nowrap;
+  }
+  .tool-list li {
+    justify-content: start;
+    font-size: 0.9rem;
+  }
+  .tool-list strong {
+    flex: 0 0 8rem;
+  }
+  .tool-list span {
+    color: var(--secondary);
+  }
+  .log {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    align-items: baseline;
+    padding: 0.75rem 1rem;
+    background: var(--muted);
+    border-radius: 0.4rem;
+    font-size: 0.85rem;
+  }
+  @media (max-width: 36rem) {
+    .post,
+    .tool-list li {
+      flex-direction: column;
+    }
+    .tool-list strong {
+      flex: initial;
+    }
+  }
+</style>
