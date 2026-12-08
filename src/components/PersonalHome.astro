@@ -3,6 +3,7 @@ import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
 import Layout from "@/layouts/Layout.astro";
 import { SITE } from "@/config";
+import { buildLog } from "@/data/buildLog";
 import { personal } from "@/data/personal";
 import type { Lang } from "@/i18n/config";
 import { getLocalizedPath, t } from "@/i18n/utils";
@@ -15,6 +16,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const content = personal[lang];
+const logEntries = [...buildLog].sort((a, b) => b.date.localeCompare(a.date));
 const [start, emphasis, end] = content.greeting;
 const posts = await getSortedPosts(lang);
 const featured = posts.filter(({ data }) => data.featured);
@@ -113,11 +115,23 @@ const tools = content.uses.groups
 
     <section class="buildLog">
       <div class="section-heading"><h2>{content.buildLog}</h2></div>
-      <p class="log">
-        <time datetime="2026-12-08">2026-12-08</time><span
-          >{content.siteUpdate}</span
-        >
-      </p>
+      <ol class="log" role="list">
+        {
+          logEntries.map(({ date, notes }) => {
+            const note = notes[lang];
+            return (
+              <li>
+                <time datetime={date}>{date}</time>
+                {note.href ? (
+                  <a href={note.href}>{note.text}</a>
+                ) : (
+                  <span>{note.text}</span>
+                )}
+              </li>
+            );
+          })
+        }
+      </ol>
     </section>
   </main>
   <Footer wide />
@@ -234,14 +248,25 @@ const tools = content.uses.groups
     color: var(--secondary);
   }
   .log {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1rem;
-    align-items: baseline;
     padding: 0.75rem 1rem;
     background: var(--muted);
     border-radius: 0.4rem;
     font-size: 0.85rem;
+  }
+  .log li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    align-items: baseline;
+  }
+  .log li + li {
+    margin-top: 0.65rem;
+    border-top: 1px dashed var(--border);
+    padding-top: 0.65rem;
+  }
+  .log a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
   @media (min-width: 60rem) {
     .home {
