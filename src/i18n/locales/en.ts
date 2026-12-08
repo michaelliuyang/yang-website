@@ -5,6 +5,9 @@
 export default {
   // Navigation
   nav: {
+    main_navigation: 'Main navigation',
+    projects: 'Projects',
+    uses: 'Uses',
     skip_to_content: 'Skip to content',
     open_menu: 'Open Menu',
     close_menu: 'Close Menu',

@@ -1,0 +1,46 @@
+---
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import { SITE } from "@/config";
+import { personal } from "@/data/personal";
+import { i18nConfig } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+import Layout from "@/layouts/Layout.astro";
+
+export function getStaticPaths() {
+  return i18nConfig.locales.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const { intro, groups } = personal[lang].uses;
+const title = t(lang, "nav.uses");
+---
+
+<Layout title={`${title} | ${SITE.i18n[lang].title}`} description={intro}>
+  <Header />
+  <main id="main-content" class="personal-page">
+    <h1><span aria-hidden="true">~/</span>{title}</h1>
+    <p class="personal-intro">{intro}</p>
+    {
+      groups.map((group) => (
+        <section class="max-w-none border-t px-0 py-5">
+          <h2 class="mb-2 font-semibold">
+            <span class="font-mono text-accent" aria-hidden="true">
+              ##{" "}
+            </span>
+            {group.name}
+          </h2>
+          <dl>
+            {group.items.map((item) => (
+              <div class="grid gap-1 border-b border-dashed py-3 sm:grid-cols-[9rem_1fr]">
+                <dt class="font-medium">{item.name}</dt>
+                <dd class="text-secondary">{item.description}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))
+    }
+  </main>
+  <Footer />
+</Layout>
