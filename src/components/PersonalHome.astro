@@ -41,7 +41,7 @@ const tools = content.uses.groups
       <p class="intro">{content.intro}</p>
     </div>
 
-    <section>
+    <section class="building">
       <div class="section-heading">
         <h2>{content.building}</h2>
         <a href={`/${lang}/projects/`}>{t(lang, "nav.projects")} →</a>
@@ -57,7 +57,7 @@ const tools = content.uses.groups
       </div>
     </section>
 
-    <section>
+    <section class="writing">
       <div class="section-heading">
         <h2>{content.writing}</h2>
         <a href={`/${lang}/posts/`}>{t(lang, "home.all_posts")} →</a>
@@ -92,7 +92,7 @@ const tools = content.uses.groups
       </ul>
     </section>
 
-    <section>
+    <section class="using">
       <div class="section-heading">
         <h2>{content.using}</h2>
         <a href={`/${lang}/uses/`}>{t(lang, "nav.uses")} →</a>
@@ -111,7 +111,7 @@ const tools = content.uses.groups
       </ul>
     </section>
 
-    <section>
+    <section class="buildLog">
       <div class="section-heading"><h2>{content.buildLog}</h2></div>
       <p class="log">
         <time datetime="2026-12-08">2026-12-08</time><span
@@ -120,13 +120,13 @@ const tools = content.uses.groups
       </p>
     </section>
   </main>
-  <Footer />
+  <Footer wide />
 </Layout>
 
 <style>
   .home {
     width: 100%;
-    max-width: 46rem;
+    max-width: 72rem;
     margin-inline: auto;
     padding: 0 1rem 2rem;
   }
@@ -160,6 +160,7 @@ const tools = content.uses.groups
   }
   section {
     max-width: none;
+    margin-inline: 0;
     padding: 1.5rem 0;
     border-top: 1px solid var(--border);
   }
@@ -241,6 +242,41 @@ const tools = content.uses.groups
     background: var(--muted);
     border-radius: 0.4rem;
     font-size: 0.85rem;
+  }
+  @media (min-width: 60rem) {
+    .home {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      grid-template-areas:
+        "hero hero"
+        "writing building"
+        "writing using"
+        "writing log";
+      column-gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: start;
+      padding-inline: 2rem;
+    }
+    .hero {
+      grid-area: hero;
+    }
+    .writing {
+      grid-area: writing;
+    }
+    .building {
+      grid-area: building;
+    }
+    .using {
+      grid-area: using;
+    }
+    .buildLog {
+      grid-area: log;
+    }
+    .tool-list li {
+      flex-direction: column;
+    }
+    .tool-list strong {
+      flex: initial;
+    }
   }
   @media (max-width: 36rem) {
     .post,

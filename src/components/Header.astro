@@ -2,6 +2,7 @@
 import IconMoon from "@/assets/icons/IconMoon.svg";
 import IconSearch from "@/assets/icons/IconSearch.svg";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
+import CommandPalette from "./CommandPalette.astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import { SITE } from "@/config";
 import { getLangFromUrl, t } from "@/i18n/utils";
@@ -73,6 +74,7 @@ export interface Props {
           </button>
         )
       }
+      <CommandPalette {lang} {links} {pathWithoutLang} />
       <LanguageSwitcher currentLang={lang} currentPath={pathWithoutLang} />
     </div>
   </div>
@@ -80,6 +82,10 @@ export interface Props {
 
 <style>
   .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--background);
     border-bottom: 1px solid var(--border);
   }
   .site-header-inner {
@@ -87,7 +93,7 @@ export interface Props {
     grid-template-columns: auto 1fr auto;
     align-items: center;
     gap: 0.75rem 1rem;
-    max-width: 46rem;
+    max-width: 72rem;
     margin-inline: auto;
     padding: 0.75rem 1rem;
   }
@@ -131,7 +137,20 @@ export interface Props {
   .site-control:hover {
     color: var(--accent);
   }
-  @media (max-width: 40rem) {
+  @media (min-width: 60rem) {
+    .site-header-inner {
+      padding-inline: 2rem;
+    }
+  }
+  @media (max-width: 23rem) {
+    .terminal-brand {
+      font-size: 0.875rem;
+    }
+    .site-controls :global(#lang-btn svg) {
+      display: none;
+    }
+  }
+  @media (max-width: 44rem) {
     .site-header-inner {
       grid-template-columns: 1fr auto;
       gap: 0.35rem 0.5rem;
