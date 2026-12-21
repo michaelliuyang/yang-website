@@ -60,6 +60,7 @@ My writing is not centered on tool tutorials. It is about how AI enters real wor
 
 ### If You Just Want to Know Me
 
+- [Coffee Bean’s Story](/en/coffee-bean/)
 - [My 2024](/en/posts/my-2024/)
 - [My 2025 Review from GPT: A Brutal Mirror](/en/posts/my-2025/)
 
