@@ -1,4 +1,6 @@
 ---
+import { listeningCopy } from "@/data/listeningCopy";
+import Tape from "@/assets/images/listening.svg";
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
 import { SITE } from "@/config";
@@ -12,6 +14,7 @@ export function getStaticPaths() {
 }
 
 const { lang } = Astro.params;
+const listening = listeningCopy[lang];
 const project = personal[lang].projects;
 const title = t(lang, "nav.projects");
 ---
@@ -24,6 +27,17 @@ const title = t(lang, "nav.projects");
   <main id="main-content" class="personal-page">
     <h1><span aria-hidden="true">~/</span>{title}</h1>
     <p class="personal-intro">{project.intro}</p>
+    <article class="flex items-start gap-5 border-t py-5">
+      <Tape aria-hidden="true" class="hidden w-24 shrink-0 sm:block" />
+      <div>
+        <h2 class="text-lg font-semibold">
+          <a class="hover:text-accent" href={`/${lang}/listening/`}
+            >{listening.project} <span class="text-accent">→</span></a
+          >
+        </h2>
+        <p class="text-secondary mt-2">{listening.intro}</p>
+      </div>
+    </article>
     <article class="border-y py-5" aria-labelledby="project-title">
       <div
         class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"
@@ -32,11 +46,11 @@ const title = t(lang, "nav.projects");
           {project.title}
         </h2>
         <span
-          class="rounded border px-2 py-0.5 font-mono text-xs text-secondary"
+          class="text-secondary rounded border px-2 py-0.5 font-mono text-xs"
           >{project.status}</span
         >
       </div>
-      <p class="mt-2 text-secondary">{project.description}</p>
+      <p class="text-secondary mt-2">{project.description}</p>
     </article>
   </main>
   <Footer />

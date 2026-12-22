@@ -1,4 +1,7 @@
 ---
+import { recent as recentNotes, showFor } from "@/data/listening";
+import { listeningCopy } from "@/data/listeningCopy";
+import Tape from "@/assets/images/listening.svg";
 import Desk from "@/assets/images/coffee-bean-desk.svg";
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
@@ -17,6 +20,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const content = personal[lang];
+const listening = listeningCopy[lang];
 const logEntries = [...buildLog].sort((a, b) => b.date.localeCompare(a.date));
 const [start, emphasis, end] = content.greeting;
 const posts = await getSortedPosts(lang);
@@ -35,7 +39,7 @@ const tools = content.uses.groups
   <main id="main-content" class="home">
     <div class="hero">
       <div>
-        <p class="font-mono text-sm text-secondary" aria-hidden="true">
+        <p class="text-secondary font-mono text-sm" aria-hidden="true">
           <span class="text-accent">$</span> whoami
         </p>
         <h1>
@@ -58,12 +62,15 @@ const tools = content.uses.groups
       </div>
       <div class="project">
         <div>
-          <a class="item-title" href={`/${lang}/projects/`}
-            >{content.projects.title}</a
+          <a
+            class="item-title inline-flex items-center gap-2"
+            href={`/${lang}/listening/`}
           >
-          <span class="status">{content.projects.status}</span>
+            <Tape class="w-8 shrink-0" aria-hidden="true" />{listening.project}
+          </a>
+          <span class="status">{listening.status}</span>
         </div>
-        <p>{content.projects.description}</p>
+        <p>{listening.intro}</p>
       </div>
     </section>
 
@@ -101,6 +108,35 @@ const tools = content.uses.groups
         }
       </ul>
     </section>
+
+    {
+      recentNotes.length > 0 && (
+        <section class="listening">
+          <div class="section-heading">
+            <h2>{listening.recent}</h2>
+            <a href={`/${lang}/listening/`}>{listening.all} →</a>
+          </div>
+          <ul>
+            {recentNotes.map((note) => (
+              <li>
+                <a
+                  class="block border-b border-dashed py-2"
+                  href={`/${lang}/listening/episodes/${note.slug}/`}
+                >
+                  <div class="text-secondary flex justify-between gap-2 text-xs">
+                    <span>{showFor(note).name}</span>
+                    <time datetime={note.published_at!}>
+                      {note.published_at}
+                    </time>
+                  </div>
+                  <div class="mt-1 text-sm">{note.title}</div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
 
     <section class="using">
       <div class="section-heading">
@@ -260,7 +296,7 @@ const tools = content.uses.groups
   }
   .project > div {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
   }
@@ -325,6 +361,7 @@ const tools = content.uses.groups
       grid-template-areas:
         "hero hero"
         "writing building"
+        "writing listening"
         "writing using"
         "writing log";
       column-gap: clamp(2rem, 5vw, 4.5rem);
@@ -339,6 +376,9 @@ const tools = content.uses.groups
     }
     .building {
       grid-area: building;
+    }
+    .listening {
+      grid-area: listening;
     }
     .using {
       grid-area: using;

@@ -1,0 +1,106 @@
+---
+import { i18nConfig } from "@/i18n/config";
+import ListeningPage from "@/layouts/ListeningPage.astro";
+import ListeningEpisodes from "@/components/ListeningEpisodes.astro";
+import { shows, episodes, coverFor } from "@/data/listening";
+import { listeningCopy } from "@/data/listeningCopy";
+
+export function getStaticPaths() {
+  return shows
+    .filter((s) => s.profile_public)
+    .flatMap((show) =>
+      i18nConfig.locales.map((lang) => ({
+        params: { lang, slug: show.slug },
+        props: { show },
+      }))
+    );
+}
+const { lang } = Astro.params;
+const { show } = Astro.props;
+const text = listeningCopy[lang];
+const items = episodes.filter((e) => e.show_id === show.id);
+const facts = [show.schedule, show.duration, show.duration_sample].filter(
+  Boolean
+);
+---
+
+<ListeningPage
+  {lang}
+  detail
+  title={show.name}
+  description={show.intro || show.name}
+>
+  <div class="flex items-center gap-5">
+    {
+      coverFor(show) && (
+        <img
+          class="w-20 shrink-0 rounded-lg sm:w-28"
+          src={coverFor(show)}
+          alt=""
+        />
+      )
+    }
+    <div>
+      <h1>{show.name}</h1>
+      {
+        show.creators && show.creators.length > 0 && (
+          <p class="mt-2 font-medium">{show.creators.join(" · ")}</p>
+        )
+      }
+      <div class="meta mt-2">{facts.join(" · ")}</div>
+    </div>
+  </div>
+  {show.intro && <p class="mt-5">{show.intro}</p>}
+  {
+    show.style && (
+      <p class="text-secondary mt-3">
+        <strong>{text.style}</strong> · {show.style}
+      </p>
+    )
+  }
+  {
+    show.audience && (
+      <p class="text-secondary mt-2">
+        <strong>{text.audience}</strong> · {show.audience}
+      </p>
+    )
+  }
+  {
+    show.homepage && (
+      <a href={show.homepage} class="source-link" rel="noreferrer">
+        {show.platform || text.homepage} ↗
+      </a>
+    )
+  }
+  {
+    show.picks.length > 0 && (
+      <section>
+        <h2>{text.picks}</h2>
+        <ul class="grid gap-3 sm:grid-cols-2">
+          {show.picks.map((p) => {
+            const e = items.find((e) => e.id === p.episode_id)!;
+            return (
+              <li>
+                <a
+                  href={`/${lang}/listening/episodes/${e.slug}/`}
+                  class="hover:border-accent block h-full rounded-lg border p-4"
+                >
+                  <span class="text-accent text-sm">{p.topic} →</span>
+                  <h3 class="mt-2 font-semibold">{e.title}</h3>
+                  <p class="text-secondary mt-2 text-sm">{p.reason}</p>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )
+  }
+  <section>
+    <h2>{text.episodes}</h2><ListeningEpisodes
+      {lang}
+      {items}
+      showName={false}
+    />
+  </section>
+</ListeningPage>

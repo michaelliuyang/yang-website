@@ -1,0 +1,134 @@
+---
+import { i18nConfig } from "@/i18n/config";
+import ListeningPage from "@/layouts/ListeningPage.astro";
+import ListeningEpisodes from "@/components/ListeningEpisodes.astro";
+import { episodes, showFor, topicNames, coverFor } from "@/data/listening";
+import { listeningCopy } from "@/data/listeningCopy";
+
+export function getStaticPaths() {
+  return episodes.flatMap((episode) =>
+    i18nConfig.locales.map((lang) => ({
+      params: { lang, slug: episode.slug },
+      props: { episode },
+    }))
+  );
+}
+const { lang } = Astro.params;
+const { episode: e } = Astro.props;
+const s = showFor(e);
+const text = listeningCopy[lang];
+const related = episodes.filter((item) => e.related_episodes.includes(item.id));
+---
+
+<ListeningPage
+  {lang}
+  detail
+  title={e.title}
+  description={(e.recommendation || e.summary || e.title).slice(0, 160)}
+>
+  <article>
+    <div class="mb-4 flex items-center gap-3 text-sm">
+      {coverFor(s) && <img src={coverFor(s)} alt="" class="size-9 rounded" />}
+      {
+        s.profile_public ? (
+          <a class="text-accent" href={`/${lang}/listening/shows/${s.slug}/`}>
+            {s.name} →
+          </a>
+        ) : (
+          s.name
+        )
+      }
+    </div>
+    <h1>{e.title}</h1>
+    <div class="meta mt-4">
+      <time datetime={e.released_at}>{text.released} {e.released_at}</time>
+      {
+        e.published_at && (
+          <time datetime={e.published_at}>
+            {text.shared} {e.published_at}
+          </time>
+        )
+      }
+      {
+        e.topics.map((t) => (
+          <span class="text-accent">#{topicNames.get(t)}</span>
+        ))
+      }
+    </div>
+    {
+      e.listen_url && (
+        <a href={e.listen_url} class="source-link" rel="noreferrer">
+          {text.original} ↗
+        </a>
+      )
+    }
+    {
+      e.recommendation && (
+        <section>
+          <>
+            <h2>{text.why}</h2>
+            <p>{e.recommendation}</p>
+          </>
+        </section>
+      )
+    }
+    {
+      e.summary && (
+        <section>
+          <>
+            <h2>{text.summary}</h2>
+            <p>{e.summary}</p>
+          </>
+        </section>
+      )
+    }
+    {
+      e.evidence.length > 0 && (
+        <section>
+          <h2>{text.moments}</h2>
+          <p class="text-secondary mb-6 text-sm">
+            {text.labels[e.verification]} · {e.verification_note || text.check}
+          </p>
+          <ol class="ml-1 border-l">
+            {e.evidence.map((point) => (
+              <li class="relative pb-6 pl-5 last:pb-0">
+                <span class="bg-accent absolute top-1.5 -left-1 size-2 rounded-full" />
+                <div class="meta">
+                  <span class="text-accent font-mono">
+                    {point.timestamp.replace("-", "–")}
+                  </span>
+                  <span>
+                    {point.speaker !== "unknown" && point.speaker + " · "}
+                    {text.labels[point.type]}
+                  </span>
+                  <span>{text.labels[point.status]}</span>
+                </div>
+                <p class="mt-1">{point.statement}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+    {
+      e.thoughts && (
+        <section>
+          <>
+            <h2>{text.thoughts}</h2>
+            <p>{e.thoughts}</p>
+          </>
+        </section>
+      )
+    }
+  </article>
+  {
+    related.length > 0 && (
+      <section>
+        <>
+          <h2>{text.related}</h2>
+          <ListeningEpisodes {lang} items={related} />
+        </>
+      </section>
+    )
+  }
+</ListeningPage>
