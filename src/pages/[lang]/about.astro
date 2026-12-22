@@ -1,37 +1,21 @@
 ---
-import type { GetStaticPaths, MarkdownInstance } from "astro";
 import AboutLayout from "@/layouts/AboutLayout.astro";
-import { i18nConfig, type Lang } from "@/i18n/config";
-import { t } from "@/i18n/utils";
-import { SITE } from "@/config";
+import { i18nConfig } from "@/i18n/config";
+import * as en from "@/data/about/en.md";
+import * as zh from "@/data/about/zh.md";
 
-export const getStaticPaths = (async () => {
-  return i18nConfig.locales.map(lang => ({
-    params: { lang },
-    props: { lang },
-  }));
-}) satisfies GetStaticPaths;
+export function getStaticPaths() {
+  return i18nConfig.locales.map((lang) => ({ params: { lang } }));
+}
 
-const { lang } = Astro.props;
-const pageTitle = SITE.i18n[lang as Lang].title;
-
-type AboutFrontmatter = {
-  title?: string;
-};
-
-const aboutEntries =
-  import.meta.glob<MarkdownInstance<AboutFrontmatter>>(
-    "../../data/about/*.md",
-  );
-const aboutImporter = aboutEntries[`../../data/about/${lang}.md`];
-const aboutModule = aboutImporter ? await aboutImporter() : null;
-const AboutContent = aboutModule?.Content;
+const { lang } = Astro.params;
+const { Content, frontmatter } = { zh, en }[lang];
 ---
 
 <AboutLayout
-  frontmatter={{
-    title: `${t(lang as Lang, 'nav.about')} | ${pageTitle}`,
-  }}
+  {lang}
+  title={frontmatter.title}
+  description={frontmatter.description}
 >
-  {AboutContent ? <AboutContent /> : null}
+  <Content />
 </AboutLayout>

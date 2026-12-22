@@ -3,7 +3,7 @@ import { i18nConfig } from "@/i18n/config";
 import ListeningPage from "@/layouts/ListeningPage.astro";
 import ListeningEpisodes from "@/components/ListeningEpisodes.astro";
 import Tape from "@/assets/images/listening.svg";
-import { shows, episodes, coverFor } from "@/data/listening";
+import { shows, episodes, shared, showFor, coverFor } from "@/data/listening";
 import { listeningCopy } from "@/data/listeningCopy";
 export function getStaticPaths() {
   return i18nConfig.locales.map((lang) => ({ params: { lang } }));
@@ -11,9 +11,11 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const text = listeningCopy[lang];
 const profiles = shows.filter((s) => s.profile_public);
+const featured = episodes.filter((e) => e.featured).slice(0, 6);
+const latest = shared.filter((e) => !featured.includes(e)).slice(0, 5);
 ---
 
-<ListeningPage {lang} title={text.project} description={text.intro}>
+<ListeningPage {lang} title={text.title} description={text.intro}>
   <div class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-3">
     <h1 class="sm:self-end"><span aria-hidden="true">~/</span>{text.name}</h1>
     <Tape class="w-16 sm:row-span-2 sm:w-36" aria-hidden="true" />
@@ -21,6 +23,13 @@ const profiles = shows.filter((s) => s.profile_public);
       {text.intro}
     </p>
   </div>
+  {
+    episodes.length > 0 && (
+      <a class="source-link text-sm" href={`/${lang}/listening/archive/`}>
+        {text.all} ({episodes.length}) →
+      </a>
+    )
+  }
   {
     !episodes.length && (
       <>
@@ -82,10 +91,35 @@ const profiles = shows.filter((s) => s.profile_public);
     )
   }
   {
-    episodes.length > 0 && (
+    featured.length > 0 && (
       <section>
-        <h2>{text.episodes}</h2>
-        <ListeningEpisodes {lang} items={episodes} searchable />
+        <h2>{text.highlights}</h2>
+        <ul class="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+          {featured.map((e) => (
+            <li>
+              <a class="block" href={`/${lang}/listening/episodes/${e.slug}/`}>
+                <div class="meta">
+                  <span class="text-accent" aria-hidden="true">
+                    ★
+                  </span>
+                  {showFor(e).name}
+                </div>
+                <h3 class="mt-1 font-semibold">{e.title}</h3>
+                <p class="text-secondary mt-1 text-sm">
+                  {e.recommendation || e.summary}
+                </p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+  {
+    latest.length > 0 && (
+      <section>
+        <h2>{text.recent}</h2>
+        <ListeningEpisodes {lang} items={latest} />
       </section>
     )
   }

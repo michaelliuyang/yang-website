@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import { PUBLIC_GOOGLE_SITE_VERIFICATION } from "astro:env/client";
+import GoogleAnalytics from "@/components/GoogleAnalytics.astro";
 import { SITE } from "@/config";
 import { languages } from "@/i18n/config";
 import { getLangFromUrl } from "@/i18n/utils";
@@ -36,13 +37,15 @@ const lang = getLangFromUrl(Astro.url.pathname);
 // 使用语言特定的默认值
 const siteTitle = title || SITE.i18n[lang].title;
 const siteDesc = description || SITE.i18n[lang].desc;
-const siteOgImage = ogImage || (SITE.i18n[lang].ogImage ? `/${SITE.i18n[lang].ogImage}` : `/${lang}/og.png`);
+const siteOgImage =
+  ogImage ||
+  (SITE.i18n[lang].ogImage ? `/${SITE.i18n[lang].ogImage}` : `/${lang}/og.png`);
 
 const socialImageURL = new URL(siteOgImage, Astro.url);
 
 // 生成 hreflang 标签
-const currentPath = Astro.url.pathname.replace(new RegExp(`^/${lang}`), '');
-const alternateUrls = Object.keys(languages).map(locale => ({
+const currentPath = Astro.url.pathname.replace(new RegExp(`^/${lang}`), "");
+const alternateUrls = Object.keys(languages).map((locale) => ({
   lang: locale,
   url: new URL(`/${locale}${currentPath}`, Astro.site).href,
 }));
@@ -62,17 +65,10 @@ const structuredData = {
     },
   ],
 };
-
-const googleAnalyticsId = "G-8QNXQEMR0S";
-const shouldLoadGoogleAnalytics = import.meta.env.PROD;
 ---
 
 <!doctype html>
-<html
-  dir={SITE.dir}
-  lang={lang}
-  class={`${scrollSmooth && "scroll-smooth"}`}
->
+<html dir={SITE.dir} lang={lang} class={`${scrollSmooth && "scroll-smooth"}`}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -87,10 +83,16 @@ const shouldLoadGoogleAnalytics = import.meta.env.PROD;
     <meta name="generator" content={Astro.generator} />
 
     <!-- Hreflang tags for multilingual SEO -->
-    {alternateUrls.map(({ lang: alternateLang, url }) => (
-      <link rel="alternate" hreflang={alternateLang} href={url} />
-    ))}
-    <link rel="alternate" hreflang="x-default" href={new URL(`/zh${currentPath}`, Astro.site).href} />
+    {
+      alternateUrls.map(({ lang: alternateLang, url }) => (
+        <link rel="alternate" hreflang={alternateLang} href={url} />
+      ))
+    }
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL(`/zh${currentPath}`, Astro.site).href}
+    />
 
     <!-- General Meta Tags -->
     <title>{siteTitle}</title>
@@ -162,32 +164,7 @@ const shouldLoadGoogleAnalytics = import.meta.env.PROD;
 
     <ClientRouter />
 
-    {
-      shouldLoadGoogleAnalytics && (
-        <>
-          <script
-            async
-            is:inline
-            src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`}
-          ></script>
-          <script is:inline>
-            {`
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              window.gtag = window.gtag || gtag;
-              gtag('js', new Date());
-              gtag('config', '${googleAnalyticsId}');
-
-              document.addEventListener('astro:page-load', () => {
-                window.gtag?.('config', '${googleAnalyticsId}', {
-                  page_path: window.location.pathname + window.location.search,
-                });
-              });
-            `}
-          </script>
-        </>
-      )
-    }
+    {import.meta.env.PROD && <GoogleAnalytics />}
 
     <script is:inline src="/toggle-theme.js"></script>
 

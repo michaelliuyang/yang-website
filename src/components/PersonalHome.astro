@@ -1,13 +1,13 @@
 ---
 import { recent as recentNotes, showFor } from "@/data/listening";
 import { listeningCopy } from "@/data/listeningCopy";
-import Tape from "@/assets/images/listening.svg";
 import Desk from "@/assets/images/coffee-bean-desk.svg";
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
 import Layout from "@/layouts/Layout.astro";
 import { SITE } from "@/config";
 import { buildLog } from "@/data/buildLog";
+import { recentTools } from "@/data/tools";
 import { personal } from "@/data/personal";
 import type { Lang } from "@/i18n/config";
 import { getLocalizedPath, t } from "@/i18n/utils";
@@ -29,9 +29,6 @@ const recent = posts
   .filter(({ data }) => !data.featured)
   .slice(0, SITE.postPerIndex);
 const highlights = [...featured, ...recent];
-const tools = content.uses.groups
-  .flatMap((group) => [...group.items])
-  .slice(0, 3);
 ---
 
 <Layout title={SITE.i18n[lang].title} description={content.intro}>
@@ -63,14 +60,14 @@ const tools = content.uses.groups
       <div class="project">
         <div>
           <a
-            class="item-title inline-flex items-center gap-2"
-            href={`/${lang}/listening/`}
+            class="item-title text-balance"
+            href={`/${lang}/projects/#project-title`}
           >
-            <Tape class="w-8 shrink-0" aria-hidden="true" />{listening.project}
+            {content.projects.title}
           </a>
-          <span class="status">{listening.status}</span>
+          <span class="status">{content.projects.status}</span>
         </div>
-        <p>{listening.intro}</p>
+        <p>{content.projects.description}</p>
       </div>
     </section>
 
@@ -114,7 +111,7 @@ const tools = content.uses.groups
         <section class="listening">
           <div class="section-heading">
             <h2>{listening.recent}</h2>
-            <a href={`/${lang}/listening/`}>{listening.all} →</a>
+            <a href={`/${lang}/listening/archive/`}>{listening.all} →</a>
           </div>
           <ul>
             {recentNotes.map((note) => (
@@ -145,12 +142,24 @@ const tools = content.uses.groups
       </div>
       <ul class="tool-list">
         {
-          tools.map((tool) => (
+          recentTools.map((tool) => (
             <li>
-              <>
-                <strong>{tool.name}</strong>
-                <span>{tool.description}</span>
-              </>
+              <a
+                href={`/${lang}/uses/#${tool.id}`}
+                class="flex items-center gap-3"
+              >
+                <img
+                  src={`/assets/tools/${tool.id}.png`}
+                  width="40"
+                  height="40"
+                  alt=""
+                  class="shrink-0"
+                />
+                <span>
+                  <strong class="block">{tool.name}</strong>
+                  <span class="text-secondary">{tool[lang]}</span>
+                </span>
+              </a>
             </li>
           ))
         }
@@ -296,9 +305,10 @@ const tools = content.uses.groups
   }
   .project > div {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
-    gap: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
   }
   .project p {
     margin-top: 0.35rem;
@@ -311,8 +321,7 @@ const tools = content.uses.groups
   .status {
     white-space: nowrap;
   }
-  .post,
-  .tool-list li {
+  .post {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
@@ -324,14 +333,9 @@ const tools = content.uses.groups
     white-space: nowrap;
   }
   .tool-list li {
-    justify-content: start;
+    padding-block: 0.6rem;
+    border-bottom: 1px dashed var(--border);
     font-size: 0.9rem;
-  }
-  .tool-list strong {
-    flex: 0 0 8rem;
-  }
-  .tool-list span {
-    color: var(--secondary);
   }
   .log {
     padding: 0.75rem 1rem;
@@ -386,20 +390,10 @@ const tools = content.uses.groups
     .buildLog {
       grid-area: log;
     }
-    .tool-list li {
-      flex-direction: column;
-    }
-    .tool-list strong {
-      flex: initial;
-    }
   }
   @media (max-width: 36rem) {
-    .post,
-    .tool-list li {
+    .post {
       flex-direction: column;
-    }
-    .tool-list strong {
-      flex: initial;
     }
   }
 </style>

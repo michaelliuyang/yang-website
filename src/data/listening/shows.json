@@ -1,4 +1,29 @@
 {
   "schema_version": 1,
-  "shows": []
+  "shows": [
+    {
+      "id": "xushi-zhijian",
+      "name": "虚实之间True Imagination",
+      "episode_ids": [
+        "podwise:4979991"
+      ],
+      "medium": "podcast",
+      "creators": [
+        "老饕",
+        "活在当下"
+      ],
+      "platform": "小宇宙",
+      "homepage": "https://www.xiaoyuzhoufm.com/podcast/652fda39f071cb959eef1af4",
+      "schedule": "每周更新",
+      "duration": "约 74 分钟",
+      "duration_sample": "小宇宙 E117–E126 的单集时长中位数",
+      "intro": "黄金为什么到了水贝就换了一种卖法？日程排得更满，生活为什么反而更难掌控？两位主播从商业故事聊到日常选择，带你看价格、规则和习惯怎样影响决定。",
+      "style": "双人对谈，从故事讲到经济学和心理学，再回到身边的例子。",
+      "audience": "喜欢商业故事，也想借别人的经历想清楚自己该怎么选的人。",
+      "picks": [],
+      "slug": "xushi-zhijian",
+      "profile_public": true,
+      "cover": "covers/cover-f6753577d4f106bfb666d2ea38bdae7d910457d3555d74787e0435022ae1bf49.jpg"
+    }
+  ]
 }

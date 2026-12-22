@@ -1,28 +1,72 @@
 ---
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
-import Breadcrumb from "@/components/Breadcrumb.astro";
 import Layout from "./Layout.astro";
 import { SITE } from "@/config";
+import type { Lang } from "@/i18n/config";
 
-export interface Props {
-  frontmatter: {
-    title: string;
-    description?: string;
-  };
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
 }
 
-const { frontmatter } = Astro.props;
+const { lang, title, description } = Astro.props;
 ---
 
-<Layout title={`${frontmatter.title} | ${SITE.title}`}>
+<Layout title={`${title} | ${SITE.i18n[lang].title}`} description={description}>
   <Header />
-  <Breadcrumb />
-  <main id="main-content">
-    <section id="about" class="app-prose mb-28 max-w-app prose-img:border-0">
-      <h1 class="text-2xl tracking-wider sm:text-3xl">{frontmatter.title}</h1>
+  <main id="main-content" class="personal-page">
+    <article id="about">
+      <h1><span aria-hidden="true">~/</span>{title}</h1>
       <slot />
-    </section>
+    </article>
   </main>
   <Footer />
 </Layout>
+
+<style>
+  article {
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+  }
+  article :global(h2) {
+    border-top: 1px solid var(--border);
+    margin: 1.75rem 0 0.75rem;
+    padding-top: 1.25rem;
+    font-size: 1.1rem;
+    font-weight: 650;
+  }
+  article :global(h2)::before {
+    content: "## ";
+    color: var(--accent);
+    font-family: var(--font-mono);
+  }
+  article :global(p) {
+    margin-top: 0.85rem;
+  }
+  article :global(ul) {
+    list-style: disc;
+    padding-inline-start: 1.25rem;
+  }
+  article :global(li) {
+    margin-block: 0.4rem;
+  }
+  article :global(li)::marker {
+    color: var(--accent);
+  }
+  article :global(a) {
+    color: var(--accent);
+    text-underline-offset: 0.24em;
+  }
+  article :global(a:hover) {
+    text-decoration: underline;
+  }
+  article :global(ul:last-child) {
+    display: flex;
+    gap: 0 1.25rem;
+    flex-wrap: wrap;
+    padding: 0;
+    list-style: none;
+  }
+</style>
