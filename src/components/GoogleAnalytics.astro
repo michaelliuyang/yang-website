@@ -1,0 +1,19 @@
+---
+const googleAnalyticsId = "G-8QNXQEMR0S";
+---
+
+<script
+  async
+  is:inline
+  src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`}
+></script>
+<script is:inline define:vars={{ googleAnalyticsId }}>
+  window.dataLayer = window.dataLayer || [];
+  window.gtag ||= function () {
+    // eslint-disable-next-line prefer-rest-params -- gtag queues Arguments objects.
+    window.dataLayer.push(arguments);
+  };
+  window.gtag("js", new Date());
+  // GA4 enhanced measurement tracks history changes made by ClientRouter.
+  window.gtag("config", googleAnalyticsId);
+</script>

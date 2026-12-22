@@ -1,4 +1,40 @@
 {
   "schema_version": 1,
-  "episodes": []
+  "episodes": [
+    {
+      "id": "podwise:4979991",
+      "slug": "podwise-4979991",
+      "show_id": "xushi-zhijian",
+      "title": "E083 运动员生涯竟是绝佳人生模型？",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "04:53",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者借大 Beta 比喻环境带来的共同收益，设想先找到一条进入后就能受益的路径。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "14:48",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "节目把运动中的进步感和团队联系作为持续参与的反馈。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "Podwise 转写，仅核读所列段落，未回听。发言按参与者记录，案例和转述未独立核实。",
+      "related_episodes": [],
+      "released_at": "2025-08-20",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/689ac42e032793b18af48db1",
+      "summary": "讨论从追求最优人生转向选择环境，特别关注进入某种环境后能获得哪些持续反馈。",
+      "relations": []
+    }
+  ]
 }

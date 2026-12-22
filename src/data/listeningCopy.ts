@@ -2,8 +2,7 @@ export const listeningCopy = {
   zh: {
     nav: "在听",
     name: "声迹",
-    project: "声迹 · 播客听记",
-    status: "开发中",
+    title: "声迹 · 播客听记",
     intro:
       "把听过的播客整理成带时间戳的笔记。从一个问题出发，找到值得回听的几分钟。",
     recent: "最近在听",
@@ -17,7 +16,9 @@ export const listeningCopy = {
       ["找片段", "从时间戳定位到原节目，听听一段话前后的语境。"],
       ["读想法", "把节目里说的、我推荐的理由和自己的思考分开写。"],
     ],
-    back: "所有听记",
+    highlights: "精选听记",
+    allShows: "全部节目",
+    featuredOnly: "只看精选",
     original: "收听原节目",
     homepage: "节目主页",
     featured: "精选",
@@ -34,7 +35,7 @@ export const listeningCopy = {
     check: "回听状态仅说明音频核对范围，节目观点仍需独立判断。",
     search: "搜索标题、摘要或主题",
     noResults: "没有匹配的听记",
-    clear: "清空搜索",
+    clear: "重置",
     labels: {
       unverified: "未核验",
       spot_checked: "已抽查",
@@ -51,8 +52,7 @@ export const listeningCopy = {
   en: {
     nav: "Listening",
     name: "Soundmarks",
-    project: "Soundmarks · Podcast notes",
-    status: "In progress",
+    title: "Soundmarks · Podcast notes",
     intro:
       "A collection of timestamped podcast notes. Start with a question and find a few minutes worth replaying.",
     recent: "Recently shared",
@@ -75,7 +75,9 @@ export const listeningCopy = {
         "See what the speakers said, why I picked the episode and my own reflections separately.",
       ],
     ],
-    back: "All notes",
+    highlights: "Featured notes",
+    allShows: "All shows",
+    featuredOnly: "Featured only",
     original: "Listen to the episode",
     homepage: "Show website",
     featured: "Featured",
@@ -93,7 +95,7 @@ export const listeningCopy = {
       "Audio checks cover the recording only. Claims still need independent verification.",
     search: "Search titles, summaries or topics",
     noResults: "No matching notes",
-    clear: "Clear search",
+    clear: "Reset",
     labels: {
       unverified: "Unchecked",
       spot_checked: "Spot-checked",

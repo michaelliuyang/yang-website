@@ -1,77 +1,47 @@
 ---
-title: "关于"
+title: 关于
+description: 我是 YANG，教育 SaaS 产品研发负责人。我写团队研发、AI 和数字生活，也在给自己设计一款 Beancount 记账工具。
 ---
 
-> 记录，是为了更清晰地思考；输出，是为了真正拥有。
+我是 YANG，教育 SaaS 产品研发负责人。
 
-我是 YANG，教育 SaaS 产品研发负责人。长期关注复杂业务系统、研发协作、AI Coding 和个人知识系统。
+白天，我和团队一起开发和维护一套庞大的业务系统。下班后，我听播客、写文章，最近还给自己当起了产品经理。
 
-我写作的重点不是工具教程，而是：AI 如何进入真实工作流，如何改变研发体系，以及个人如何把经验沉淀成可复用资产。
+## 最近在做什么
 
-## 我长期关注的问题
+**和团队一起从传统软件开发转向 AI Native 开发。** 我们在重新梳理一个需求从提出到上线的过程。就拿需求文档来说，过去写给同事看的那些业务规则，Agent 能看懂吗？哪些地方得补上例子，哪些验收条件可以直接写成测试？
 
-- 复杂业务系统的架构和构建
-- AI 如何进入真实流程、真实任务和真实协作
-- 个人如何把经验、判断和工作流沉淀成长期复用的资产
+**给自己做记账工具。** 我用 Beancount 记账，正在设计一款 [AI Native 记账工具](/zh/projects/)。第一版出来，我就拿自己的账本 dogfood。等新鲜劲儿过去了，我还愿不愿意每天打开它？
 
-## 我能帮你理解或解决什么问题
+**给第二大脑写了一套 AI Agent 工作流。** 我把读过的文章和听过的播客放进 Obsidian。拿播客来说，SubCast 负责转写，Codex 把观点和时间戳整理成听记，再把它们连到我一直在追的问题上。下次写文章，我就能顺着一个问题，找到不同人的说法，回去听听原话。我会挑一些听记放在[声迹](/zh/listening/)里。
 
-- 如何把 AI Coding 从“写点代码更快”推进到团队级工程实践
-- 如何把敏捷、需求、迭代、Review、线上问题这些研发动作组织成更稳定的体系
-- 如何在复杂业务里处理架构演进、平台能力和协作边界
-- 如何用写作、知识管理和内容系统，把零散经验变成持续复利的资产
+## 我长期思考的问题
 
-## 我现在主要在做什么
+**我想把更多事交给 AI，试试一个人能走多远。** 以前觉得一个人做不完的产品，现在我愿意动手试试了。写文章时，我也想让 AI 找出最能动摇我观点的反例，看看自己漏想了什么。
 
-- 围绕一套已经运行多年的 SaaS 系统，持续梳理系统边界、平台能力和演进路径
-- 把 Claude Code、Cursor、Codex、Harness 这类 Agent 和工具纳入真实研发流程
-- 用 Obsidian、Notion、NotebookLM 和博客体系搭建自己的知识与内容系统
+**当越来越多的事都能交给 AI，我想把省下来的时间花在哪里？** 如果省下一个小时，转头又往待办清单里塞了三件事，那我好像只是把自己安排得更满了。
 
-## 常用工具
+**我想把平常的日子过得有意思一点。** 跟娃聊天，能从历史一路聊到 NBA 和足球，最后又拐到游戏上。晚上遛咖啡豆，快到家了，晚风吹着挺舒服。那就再绕一圈。
 
-- AI: ChatGPT, Codex, Claude Code, Youmind, Cursor, NotebookLM
-- Writing / PKM: Obsidian, Notion
+## 工作之外
 
-## 我的一些判断
+我喜欢折腾 [Mac 上的工具](/zh/uses/)。听播客的口味也挺杂，能从 AI 模型一路听到水贝的黄金生意。
 
-- 系统架构不是画很多框，而是定义边界、契约和演进路径
-- AI Coding 的关键不是“生成代码”，而是把工程规则、架构边界和验证标准写进上下文
-- 写作不是表达欲，而是思维压缩。能写清楚，才说明真的想清楚
+偶尔也开 PS5，打两场《NBA 2K》，或者接着玩《空之轨迹》系列。
 
-## 你可以从这里开始
+家里有一娃一汪。每天回家，门一开，两个小家伙就一起扑上来。那个有四条腿的，叫[咖啡豆](/zh/coffee-bean/)。
 
-### 如果你关心 AI Coding
+## 从这里开始
 
 - [AI Coding 时代，程序员真正的核心竞争力](/zh/posts/ai-coding-engneer-core-competitiveness/)
-- [OpenClaw 的崛起 - 2026 年自托管 AI Agent 元年开启](/zh/posts/openclaw-2026-agent-revolution/)
-
-### 如果你是研发负责人
-
-- [作为研发Leader，如何做迭代管理](/zh/posts/as-leader-how-to-manage-agile/)
-- [作为研发Leader，如何数据化评价「迭代质量」](/zh/posts/as-leader-how-to-evaluating-iteration-quality/)
-- [如何理解「用户故事」](/zh/posts/how-to-understand-userstory/)
-- [作为研发Leader，如何做规划](/zh/posts/as-leader-how-to-plan/)
+- [作为研发负责人，如何做规划](/zh/posts/as-leader-howt-to-plan/)
 - [如何处理「线上问题」](/zh/posts/how-to-handle-online-defects/)
+- [当 AI 比你更有用，人还凭什么活得有价值？](/zh/posts/when-ai-is-more-useful-what-gives-life-value/)
 
-### 如果你关心个人系统
-
-- [消费降级，我的订阅服务瘦身](/zh/posts/my-subscription-services/)
-- [适合工程师的免费画图工具](/zh/posts/free-diagramming-tools-for-engineers/)
-
-### 如果你只是想了解我
-
-- [咖啡豆的故事](/zh/coffee-bean/)
-- [我的2024](/zh/posts/my-2024/)
-- [来自GPT的2025总结：这面镜子有点狠](/zh/posts/my-2025/)
-
-## 联系我
+## 找到我
 
 - [小红书](https://www.xiaohongshu.com/user/profile/586a476582ec397ccdedabfd)
-- [Email](mailto:michaelliu99@sina.com)
 - [X](https://x.com/LiuyangChina)
 - [Telegram](https://t.me/skywalkeryang)
-- [Folo.is](https://app.folo.is/share/users/62395040668634112)
+- [微信公众号「天行者YANG」](https://r2.ly85.dev/yang_wechat_qrcode.jpg)
 - [即刻](https://m.okjike.com/users/544E29D6-4369-4EFE-BB4C-58FC4953D2CF)
-- 微信公众号搜索：天行者YANG
-
-![](https://r2.ly85.dev/yang_wechat_qrcode.jpg)

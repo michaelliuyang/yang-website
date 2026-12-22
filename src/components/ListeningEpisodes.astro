@@ -10,18 +10,39 @@ interface Props {
 }
 const { lang, items, searchable, showName = true } = Astro.props;
 const text = listeningCopy[lang];
+const shows = searchable ? [...new Set(items.map(showFor))] : [];
 ---
 
 <listening-episodes class="block">
   {
     searchable && (
-      <div class="mb-2 flex gap-3" data-pagefind-ignore>
+      <div
+        class="mb-3 flex flex-wrap items-center gap-3 text-sm"
+        data-pagefind-ignore
+      >
         <input
           type="search"
           aria-label={text.search}
           placeholder={text.search}
-          class="min-w-0 grow rounded-lg border bg-transparent px-3 py-2 text-base"
+          class="w-full min-w-0 rounded-lg border bg-transparent px-3 py-2 text-base"
         />
+        {shows.length > 1 && (
+          <select
+            aria-label={text.shows}
+            class="bg-background max-w-full rounded-lg border px-2 py-2"
+          >
+            <option value="">{text.allShows}</option>
+            {shows.map((s) => (
+              <option value={s.id}>{s.name}</option>
+            ))}
+          </select>
+        )}
+        {items.some((e) => e.featured) && (
+          <label class="flex cursor-pointer items-center gap-2">
+            <input type="checkbox" class="accent-accent" />
+            {text.featuredOnly}
+          </label>
+        )}
         <button hidden class="text-accent text-sm" type="button">
           {text.clear}
         </button>
@@ -33,6 +54,8 @@ const text = listeningCopy[lang];
       items.map((e) => (
         <li
           class="border-b border-dashed last:border-0"
+          data-show={searchable ? e.show_id : undefined}
+          data-featured={searchable && e.featured ? "true" : undefined}
           data-summary={searchable && e.recommendation ? e.summary : undefined}
         >
           <a href={`/${lang}/listening/episodes/${e.slug}/`} class="block py-4">
@@ -74,8 +97,14 @@ const text = listeningCopy[lang];
 <script>
   class ListeningEpisodes extends HTMLElement {
     connectedCallback() {
-      const input = this.querySelector("input");
+      const input = this.querySelector<HTMLInputElement>(
+        'input[type="search"]',
+      );
       if (!input) return;
+      const show = this.querySelector("select");
+      const featured = this.querySelector<HTMLInputElement>(
+        'input[type="checkbox"]',
+      );
       const clear = this.querySelector("button")!;
       const empty = this.querySelector<HTMLElement>("[role=status]")!;
       const rows = [...this.querySelectorAll("li")].map((row) => ({
@@ -84,13 +113,22 @@ const text = listeningCopy[lang];
       }));
       const filter = () => {
         const query = input.value.trim().toLowerCase();
-        for (const { row, value } of rows) row.hidden = !value.includes(query);
-        clear.hidden = !input.value;
+        for (const { row, value } of rows) {
+          row.hidden =
+            !value.includes(query) ||
+            (!!show?.value && show.value !== row.dataset.show) ||
+            (!!featured?.checked && !row.dataset.featured);
+        }
+        clear.hidden = !input.value && !show?.value && !featured?.checked;
         empty.hidden = rows.some(({ row }) => !row.hidden);
       };
       input.oninput = filter;
+      if (show) show.onchange = filter;
+      if (featured) featured.onchange = filter;
       clear.onclick = () => {
         input.value = "";
+        if (show) show.value = "";
+        if (featured) featured.checked = false;
         filter();
         input.focus();
       };

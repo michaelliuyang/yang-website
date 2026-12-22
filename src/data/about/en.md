@@ -1,75 +1,47 @@
 ---
-title: "About"
+title: About
+description: I’m YANG, an R&D lead in education SaaS. I write about AI and engineering teams and design tools for my own use.
 ---
 
-> To record is to think more clearly. To publish is to truly own what you know.
+I’m YANG. I lead R&D for an education SaaS product.
 
-I'm YANG, Head of R&D for an education SaaS product. I focus on complex business systems, engineering collaboration, AI Coding, and personal knowledge systems.
+By day, my team and I build and maintain a large business system. After work, I listen to podcasts and write. Lately, I’ve also been playing product manager for myself.
 
-My writing is not centered on tool tutorials. It is about how AI enters real workflows, how it changes engineering systems, and how individuals can turn experience into reusable assets.
+## What I’m working on
 
-## What I Think About
+**Moving from traditional to AI-native software development.** My team and I are rethinking how we take a feature from the first request to production. Could an agent understand the business rules in a spec we wrote for a teammate? Where would examples help? Which acceptance criteria could we turn into tests?
 
-- The architecture and construction of complex business systems
-- How AI enters real workflows, real tasks, and real collaboration
-- How individuals can turn experience, judgment, and workflows into reusable long-term assets
+**Designing a tool for my own books.** I use Beancount and I’m designing an [AI-native bookkeeping tool](/en/projects/). I’ll dogfood the first version with my own books. Once the novelty wears off, will I still reach for it every day?
 
-## What I Can Help You Understand or Solve
+**Building an AI agent workflow for my second brain.** I keep notes on articles and podcasts in Obsidian. For podcasts, SubCast transcribes the audio. Codex pulls out the key points with timestamps and connects them to questions I keep coming back to. When I sit down to write, I can start with a question, compare different takes and listen to the original conversations. I share selected notes on [Soundmarks](/en/listening/).
 
-- How to move AI Coding from "writing code faster" into team-level engineering practice
-- How to organize requirements, iterations, reviews, production issues, and delivery routines into a more stable engineering system
-- How to handle architecture evolution, platform capabilities, and collaboration boundaries in complex education SaaS products
-- How to use writing, knowledge management, and content systems to turn scattered experience into compounding assets
+## Questions I keep coming back to
 
-## What I Am Working On
+**I want to see how far I can go on my own by handing more work to AI.** I want to build products I used to think were too big to tackle alone. When I write, I’d also like AI to find the strongest counterexample to my argument so I can see what I’ve missed.
 
-- Clarifying system boundaries, platform capabilities, and evolution paths around a long-running education SaaS system
-- Bringing agents and tools such as Claude Code, Cursor, Codex, and Harness into real engineering workflows
-- Building my own knowledge and content system with Obsidian, Notion, NotebookLM, and this blog
+**As I hand more tasks over to AI, how do I want to spend the time I get back?** If I save an hour and immediately add three things to my to-do list, all I’ve done is make my day busier.
 
-## Tools I Use
+**I want to find more joy in ordinary days.** A chat with my kid can start with history, wander through the NBA and soccer, and somehow end up on video games. On an evening walk with Coffee Bean, we’re almost home and the breeze feels good. So we go around the block one more time.
 
-- AI: ChatGPT, Codex, Claude Code, Youmind, Cursor, NotebookLM
-- Writing / PKM: Obsidian, Notion
+## Outside work
 
-## Working Beliefs
+I like tinkering with [Mac apps](/en/uses/). My podcast queue jumps from AI models to the gold trade in Shuibei.
 
-- Architecture is not about drawing many boxes. It is about defining boundaries, contracts, and paths for evolution.
-- The key to AI Coding is not code generation. It is putting engineering rules, architectural boundaries, and verification standards into context.
-- Writing is not the desire to express. It is compressed thinking. If I can write it clearly, I probably understand it better.
+Every now and then I fire up the PS5 for a couple of games of NBA 2K or pick up where I left off in the Trails in the Sky series.
 
-## Start Here
+My kid and our dog both come running when I open the door. The one with four legs is [Coffee Bean](/en/coffee-bean/).
 
-### If You Care About AI Coding
+## Start here
 
-- [The Real Core Competency of Programmers in the AI Coding Era](/en/posts/ai-coding-core-competitiveness/)
-- [The Rise of OpenClaw: 2026 and the Start of the Self-Hosted AI Agent Era](/en/posts/openclaw-2026-agent-revolution/)
+- [What skills matter most when programmers use AI?](/en/posts/ai-coding-core-competitiveness/)
+- [How I approach planning as an engineering lead](/en/posts/as-leader-howt-to-plan/)
+- [How to handle production issues](/en/posts/how-to-handle-online-defects/)
+- [When AI is more useful than you, what still gives life value?](/en/posts/when-ai-is-more-useful-what-gives-life-value/)
 
-### If You Lead Engineering Teams
-
-- [How R&D Leaders Manage Iterations](/en/posts/as-leader-how-to-manage-agile/)
-- [How R&D Leaders Evaluate Iteration Quality with Data](/en/posts/as-leader-how-to-evaluating-iteration-quality/)
-- [How to Understand User Stories](/en/posts/how-to-understand-userstory/)
-- [How to Plan](/en/posts/as-leader-how-to-plan/)
-- [How to Handle Production Issues](/en/posts/how-to-handle-online-defects/)
-
-### If You Care About Personal Systems
-
-- [Subscription Diet: Trimming My Digital Services](/en/posts/my-subscription-services/)
-- [Free Diagramming Tools for Engineers](/en/posts/free-diagramming-tools-for-engineers/)
-
-### If You Just Want to Know Me
-
-- [Coffee Bean’s Story](/en/coffee-bean/)
-- [My 2024](/en/posts/my-2024/)
-- [My 2025 Review from GPT: A Brutal Mirror](/en/posts/my-2025/)
-
-## Get in Touch
+## Find me
 
 - [Rednote](https://www.xiaohongshu.com/user/profile/586a476582ec397ccdedabfd)
-- [Email](mailto:michaelliu99@sina.com)
 - [X](https://x.com/LiuyangChina)
 - [Telegram](https://t.me/skywalkeryang)
-- [Folo.is](https://app.folo.is/share/users/62395040668634112)
+- [WeChat · 天行者YANG](https://r2.ly85.dev/yang_wechat_qrcode.jpg)
 - [Jike](https://m.okjike.com/users/544E29D6-4369-4EFE-BB4C-58FC4953D2CF)
-- WeChat Official Account: 天行者YANG
