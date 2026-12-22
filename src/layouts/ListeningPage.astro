@@ -1,0 +1,91 @@
+---
+import Layout from "./Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import type { Lang } from "@/i18n/config";
+import { SITE } from "@/config";
+import { listeningCopy } from "@/data/listeningCopy";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  detail?: boolean;
+}
+const { lang, title, description, detail } = Astro.props;
+const text = listeningCopy[lang];
+---
+
+<Layout title={`${title} | ${SITE.i18n[lang].title}`} description={description}>
+  <Header />
+  <main
+    class="personal-page notes grow wrap-anywhere"
+    id="main-content"
+    data-pagefind-body
+  >
+    {
+      detail && (
+        <a
+          data-pagefind-ignore
+          class="text-secondary hover:text-accent mb-6 inline-block font-mono text-sm"
+          href={`/${lang}/listening/`}
+        >
+          ← {text.back}
+        </a>
+      )
+    }
+    <slot />
+  </main>
+  <Footer />
+</Layout>
+
+<style is:global>
+  .notes section {
+    max-width: none;
+    margin: 1.75rem 0 0;
+    padding: 1.4rem 0 0;
+    border-top: 1px solid var(--border);
+  }
+  .notes h2 {
+    font-size: 1.1rem;
+    font-weight: 650;
+    margin-bottom: 1rem;
+  }
+  .notes h2::before {
+    content: "## ";
+    color: var(--accent);
+    font-family: var(--font-mono);
+  }
+  .notes p {
+    line-height: 1.85;
+    white-space: pre-line;
+  }
+  .notes a:hover {
+    color: var(--accent);
+  }
+  .notes .meta {
+    display: flex;
+    gap: 0.3rem 0.8rem;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    color: var(--secondary);
+  }
+  .notes .source-link {
+    display: inline-flex;
+    color: var(--accent);
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+  .notes .source-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .notes .artwork {
+    border-radius: 0.55rem;
+    width: 4.5rem;
+    aspect-ratio: 1;
+    flex: none;
+    object-fit: cover;
+  }
+</style>

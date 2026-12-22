@@ -1,0 +1,100 @@
+---
+import { i18nConfig } from "@/i18n/config";
+import ListeningPage from "@/layouts/ListeningPage.astro";
+import ListeningEpisodes from "@/components/ListeningEpisodes.astro";
+import Tape from "@/assets/images/listening.svg";
+import { shows, episodes, coverFor } from "@/data/listening";
+import { listeningCopy } from "@/data/listeningCopy";
+export function getStaticPaths() {
+  return i18nConfig.locales.map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params;
+const text = listeningCopy[lang];
+const profiles = shows.filter((s) => s.profile_public);
+---
+
+<ListeningPage {lang} title={text.project} description={text.intro}>
+  <div class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-3">
+    <h1 class="sm:self-end"><span aria-hidden="true">~/</span>{text.name}</h1>
+    <Tape class="w-16 sm:row-span-2 sm:w-36" aria-hidden="true" />
+    <p class="text-secondary col-span-2 max-w-md sm:col-span-1 sm:self-start">
+      {text.intro}
+    </p>
+  </div>
+  {
+    !episodes.length && (
+      <>
+        <div class="bg-muted mt-7 flex items-center gap-3 rounded-lg px-4 py-3 text-sm">
+          <span aria-hidden="true" class="text-accent font-mono">
+            $
+          </span>
+          {text.empty}
+          <span aria-hidden="true" class="bg-accent inline-block h-4 w-2" />
+        </div>
+        <section>
+          <h2>{text.how}</h2>
+          <ol>
+            {text.steps.map(([name, copy], i) => (
+              <li class="flex items-baseline gap-5 border-b border-dashed py-4 last:border-none">
+                <span class="text-accent shrink-0 font-mono text-sm">
+                  0{i + 1}
+                </span>
+                <div>
+                  <h3 class="font-semibold">{name}</h3>
+                  <p class="text-secondary mt-1 text-sm">{copy}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </>
+    )
+  }
+  {
+    profiles.length > 0 && (
+      <section>
+        <h2>{text.shows}</h2>
+        <ul class="grid gap-3 sm:grid-cols-2">
+          {profiles.map((s) => (
+            <li>
+              <a
+                href={`/${lang}/listening/shows/${s.slug}/`}
+                class="hover:border-accent flex h-full items-center gap-4 rounded-lg border p-3"
+              >
+                {coverFor(s) ? (
+                  <img src={coverFor(s)} alt="" class="artwork" />
+                ) : (
+                  <Tape class="w-14 shrink-0" aria-hidden="true" />
+                )}
+                <div>
+                  <h3 class="font-semibold">
+                    {s.name} <span class="text-accent">→</span>
+                  </h3>
+                  <p class="text-secondary mt-1 text-sm">
+                    {s.creators?.join(" · ")}
+                  </p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+  {
+    episodes.length > 0 && (
+      <section>
+        <h2>{text.episodes}</h2>
+        <ListeningEpisodes {lang} items={episodes} searchable />
+      </section>
+    )
+  }
+</ListeningPage>
+
+<style>
+  @media (max-width: 23rem) {
+    h1:lang(en) {
+      font-size: 1.55rem;
+    }
+  }
+</style>

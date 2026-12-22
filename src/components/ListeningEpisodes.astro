@@ -1,0 +1,101 @@
+---
+import { showFor, topicNames, type Episode } from "@/data/listening";
+import { listeningCopy } from "@/data/listeningCopy";
+import type { Lang } from "@/i18n/config";
+interface Props {
+  lang: Lang;
+  items: Episode[];
+  searchable?: boolean;
+  showName?: boolean;
+}
+const { lang, items, searchable, showName = true } = Astro.props;
+const text = listeningCopy[lang];
+---
+
+<listening-episodes class="block">
+  {
+    searchable && (
+      <div class="mb-2 flex gap-3" data-pagefind-ignore>
+        <input
+          type="search"
+          aria-label={text.search}
+          placeholder={text.search}
+          class="min-w-0 grow rounded-lg border bg-transparent px-3 py-2 text-base"
+        />
+        <button hidden class="text-accent text-sm" type="button">
+          {text.clear}
+        </button>
+      </div>
+    )
+  }
+  <ul>
+    {
+      items.map((e) => (
+        <li
+          class="border-b border-dashed last:border-0"
+          data-summary={searchable && e.recommendation ? e.summary : undefined}
+        >
+          <a href={`/${lang}/listening/episodes/${e.slug}/`} class="block py-4">
+            <div class="meta">
+              {e.featured && <span class="text-accent">★ {text.featured}</span>}
+              {showName && <span>{showFor(e).name}</span>}
+              {e.published_at && (
+                <time datetime={e.published_at}>
+                  {text.shared} {e.published_at}
+                </time>
+              )}
+            </div>
+            <h3 class="mt-1 text-lg font-semibold">{e.title}</h3>
+            {(e.recommendation || e.summary) && (
+              <p class="text-secondary mt-1 line-clamp-2 text-sm">
+                {e.recommendation || e.summary}
+              </p>
+            )}
+            {e.topics.length > 0 && (
+              <div class="text-accent mt-2 flex flex-wrap gap-x-3 text-xs">
+                {e.topics.map((t) => (
+                  <span>#{topicNames.get(t)}</span>
+                ))}
+              </div>
+            )}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  {
+    searchable && (
+      <p role="status" class="text-secondary text-sm" hidden>
+        {text.noResults}
+      </p>
+    )
+  }
+</listening-episodes>
+<script>
+  class ListeningEpisodes extends HTMLElement {
+    connectedCallback() {
+      const input = this.querySelector("input");
+      if (!input) return;
+      const clear = this.querySelector("button")!;
+      const empty = this.querySelector<HTMLElement>("[role=status]")!;
+      const rows = [...this.querySelectorAll("li")].map((row) => ({
+        row,
+        value: [row.textContent, row.dataset.summary].join(" ").toLowerCase(),
+      }));
+      const filter = () => {
+        const query = input.value.trim().toLowerCase();
+        for (const { row, value } of rows) row.hidden = !value.includes(query);
+        clear.hidden = !input.value;
+        empty.hidden = rows.some(({ row }) => !row.hidden);
+      };
+      input.oninput = filter;
+      clear.onclick = () => {
+        input.value = "";
+        filter();
+        input.focus();
+      };
+      filter();
+    }
+  }
+  customElements.define("listening-episodes", ListeningEpisodes);
+</script>

@@ -4,6 +4,7 @@ import IconSearch from "@/assets/icons/IconSearch.svg";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
 import CommandPalette from "./CommandPalette.astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
+import { listeningCopy } from "@/data/listeningCopy";
 import { SITE } from "@/config";
 import { getLangFromUrl, t } from "@/i18n/utils";
 
@@ -15,6 +16,7 @@ const pathWithoutLang = pathname.replace(/^\/(zh|en)(?=\/|$)/, "") || "/";
 const links = [
   { path: "posts", label: t(lang, "nav.posts") },
   { path: "projects", label: t(lang, "nav.projects") },
+  { path: "listening", label: listeningCopy[lang].nav },
   { path: "uses", label: t(lang, "nav.uses") },
   { path: "about", label: t(lang, "nav.about") },
 ];
@@ -28,7 +30,7 @@ export interface Props {
   <a
     id="skip-to-content"
     href="#main-content"
-    class="absolute start-4 -top-full z-50 bg-background px-3 py-2 text-accent focus:top-4"
+    class="bg-background text-accent absolute start-4 -top-full z-50 px-3 py-2 focus:top-4"
   >
     {t(lang, "nav.skip_to_content")}
   </a>
@@ -143,6 +145,9 @@ export interface Props {
     }
   }
   @media (max-width: 23rem) {
+    nav {
+      font-size: 0.77rem;
+    }
     .terminal-brand {
       font-size: 0.875rem;
     }
@@ -150,7 +155,7 @@ export interface Props {
       display: none;
     }
   }
-  @media (max-width: 44rem) {
+  @media (max-width: 48rem) {
     .site-header-inner {
       grid-template-columns: 1fr auto;
       gap: 0.35rem 0.5rem;
@@ -158,7 +163,7 @@ export interface Props {
     nav {
       grid-area: 2 / 1 / auto / -1;
       justify-content: start;
-      gap: 1.25rem;
+      gap: clamp(0.65rem, 3vw, 1.25rem);
       flex-wrap: wrap;
     }
   }
