@@ -17,6 +17,7 @@ const title = t(lang, "nav.uses");
 const text = {
   zh: {
     intro: "在 Mac 上写代码、整理听记、起草文章，我常用这些工具。",
+    external: "在新标签页打开",
     agents: "AI Agent",
     connected: "Agent 可调用",
     daily: "日常工具",
@@ -28,6 +29,7 @@ const text = {
   en: {
     intro:
       "The Mac tools I use to write code, take podcast notes and draft articles.",
+    external: "Opens in a new tab",
     agents: "AI agents",
     connected: "Tools my agents can use",
     daily: "Everyday apps",
@@ -37,6 +39,37 @@ const text = {
     listening: "Soundmarks",
   },
 }[lang];
+
+const groups = [
+  {
+    id: "agents",
+    title: text.agents,
+    tools: agents,
+    size: 64,
+    grid: "gap-3 sm:grid-cols-2",
+  },
+  {
+    id: "connected",
+    title: text.connected,
+    tools: connected,
+    size: 48,
+    grid: "gap-x-6 gap-y-5 sm:grid-cols-2",
+  },
+  {
+    id: "daily",
+    title: text.daily,
+    tools: everyday,
+    size: 52,
+    grid: "grid-cols-2 gap-x-2 gap-y-6 text-center sm:grid-cols-4",
+  },
+  {
+    id: "cli",
+    title: "CLI",
+    tools: cli,
+    size: 0,
+    grid: "terminal gap-4 rounded-lg p-5 sm:grid-cols-3",
+  },
+];
 ---
 
 <Layout title={`${title} | ${SITE.i18n[lang].title}`} description={text.intro}>
@@ -50,112 +83,74 @@ const text = {
       <Toolbox class="w-20 shrink-0 sm:w-28" aria-hidden="true" />
     </div>
 
-    <section>
-      <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
-        <h2>{text.agents}</h2>
-        <a class="text-accent text-sm" href={`/${lang}/posts/${text.post}/`}
-          >{text.article} →</a
-        >
-      </div>
-      <ul class="grid gap-3 sm:grid-cols-2">
-        {
-          agents.map((tool) => (
-            <li
-              id={tool.id}
-              class="flex items-center gap-3 rounded-lg border p-3"
-            >
-              <img
-                src={`/assets/tools/${tool.id}.png`}
-                alt=""
-                width="64"
-                height="64"
-                class="size-16 shrink-0"
-              />
-              <div>
-                <h3 class="text-lg">{tool.name}</h3>
-                <p>{tool[lang]}</p>
+    {
+      groups.map((group) => (
+        <section>
+          <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
+            <h2>{group.title}</h2>
+            {group.id === "agents" && (
+              <a
+                class="text-accent text-sm"
+                href={`/${lang}/posts/${text.post}/`}
+              >
+                {text.article} →
+              </a>
+            )}
+          </div>
+          <ul class:list={["grid", group.id, group.grid]}>
+            {group.tools.map((tool) => (
+              <li id={tool.id}>
+                <a
+                  class="tool"
+                  href={tool.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {group.size > 0 && (
+                    <img
+                      src={`/assets/tools/${tool.id}.png`}
+                      alt=""
+                      width={group.size}
+                      height={group.size}
+                    />
+                  )}
+                  <div>
+                    <h3>
+                      {group.id === "cli" && (
+                        <span aria-hidden="true" class="text-green-400">
+                          ${" "}
+                        </span>
+                      )}
+                      {tool.id === "miaoyan" && lang === "en"
+                        ? "MiaoYan"
+                        : tool.name}
+                      <span class="out" aria-hidden="true">
+                        ↗
+                      </span>
+                      <span class="sr-only"> ({text.external})</span>
+                    </h3>
+                    <p>{tool[lang]}</p>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+          {group.id === "connected" && (
+            <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-dashed pt-4 text-sm">
+              <span class="text-secondary">{text.workflow}</span>
+              <div class="flow flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span>SubCast</span>
+                <span>Codex</span>
+                <span>Obsidian</span>
+                <a href={`/${lang}/listening/`} class="text-accent font-medium">
+                  {text.listening}
+                </a>
               </div>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
-    <section>
-      <h2 class="mb-5">{text.connected}</h2>
-      <ul class="grid gap-x-6 gap-y-5 sm:grid-cols-2">
-        {
-          connected.map((tool) => (
-            <li id={tool.id} class="flex items-start gap-3">
-              <img
-                src={`/assets/tools/${tool.id}.png`}
-                alt=""
-                width="48"
-                height="48"
-                class="size-12 shrink-0"
-              />
-              <div>
-                <h3>{tool.name}</h3>
-                <p>{tool[lang]}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ul>
-      <div
-        class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-dashed pt-4 text-sm"
-      >
-        <span class="text-secondary">{text.workflow}</span>
-        <div class="flow flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span>SubCast</span><span>Codex</span><span>Obsidian</span>
-          <a href={`/${lang}/listening/`} class="text-accent font-medium"
-            >{text.listening}</a
-          >
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2 class="mb-5">{text.daily}</h2>
-      <ul class="grid grid-cols-2 gap-x-2 gap-y-6 text-center sm:grid-cols-4">
-        {
-          everyday.map((tool) => (
-            <li id={tool.id}>
-              <img
-                src={`/assets/tools/${tool.id}.png`}
-                width="52"
-                height="52"
-                class="mx-auto mb-1"
-                alt=""
-              />
-              <h3 class="text-sm">
-                {tool.id === "miaoyan" && lang === "en" ? "MiaoYan" : tool.name}
-              </h3>
-              <p>{tool[lang]}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
-    <section>
-      <h2 class="mb-5">CLI</h2>
-      <ul class="terminal grid gap-4 rounded-lg p-5 sm:grid-cols-3">
-        {
-          cli.map((tool) => (
-            <li>
-              <h3 class="font-mono">
-                <span aria-hidden="true" class="text-green-400">
-                  ${" "}
-                </span>
-                {tool.name}
-              </h3>
-              <p>{tool[lang]}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
+            </div>
+          )}
+        </section>
+      ))
+    }
   </main>
   <Footer />
 </Layout>
@@ -183,6 +178,75 @@ const text = {
     line-height: 1.6;
     color: var(--secondary);
   }
+  .tool {
+    display: block;
+    height: 100%;
+    border-radius: 0.5rem;
+    outline-offset: 4px;
+    --highlight: var(--accent);
+  }
+  .agents .tool,
+  .connected .tool {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  .agents .tool {
+    align-items: center;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+  }
+  .agents h3 {
+    font-size: 1.125rem;
+  }
+  .daily img {
+    margin: 0 auto 0.25rem;
+  }
+  .daily h3 {
+    font-size: 0.875rem;
+  }
+  .terminal .tool {
+    --highlight: #4ade80;
+  }
+  .terminal h3 {
+    font-family: var(--font-mono);
+  }
+  .tool img {
+    flex-shrink: 0;
+  }
+  .tool h3 {
+    display: inline-block;
+    position: relative;
+  }
+  .out {
+    position: absolute;
+    margin-inline-start: 0.22rem;
+    color: var(--highlight);
+    font-size: 0.9em;
+    font-weight: 500;
+  }
+  .tool:is(:hover, :focus-visible, :active) h3 {
+    color: var(--highlight);
+  }
+  .tool:focus-visible {
+    outline-color: var(--highlight);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .tool:not(:hover, :focus-visible) .out {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tool img {
+      transition: transform 160ms ease-out;
+    }
+    .tool:is(:hover, :focus-visible) img {
+      transform: scale(1.07);
+    }
+    .out {
+      transition: opacity 160ms ease-out;
+    }
+  }
   /* This icon has no built-in macOS padding. */
   #cuadriver img {
     width: 2.5rem;
@@ -195,7 +259,7 @@ const text = {
     outline: 1px dashed var(--accent);
     outline-offset: 0.3rem;
   }
-  a:hover {
+  a:not(.tool):hover {
     text-decoration: underline;
     text-underline-offset: 0.25em;
   }
