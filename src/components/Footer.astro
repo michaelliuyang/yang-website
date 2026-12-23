@@ -8,21 +8,42 @@ const lang = getLangFromUrl(Astro.url.pathname);
 
 export interface Props {
   noMarginTop?: boolean;
+  wide?: boolean;
 }
 
-const { noMarginTop = false } = Astro.props;
+const { noMarginTop = false, wide = false } = Astro.props;
 ---
 
-<footer class:list={["w-full", { "mt-auto": !noMarginTop }]}>
+<footer
+  class:list={["w-full", { "mt-auto": !noMarginTop, "geek-footer-wide": wide }]}
+>
   <Hr noPadding />
   <div
     class="flex flex-col items-center justify-between py-6 sm:flex-row-reverse sm:py-4"
   >
     <Socials centered />
     <div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row">
-      <span>{t(lang, 'footer.copyright')} {currentYear}</span>
+      <span>{t(lang, "footer.copyright")} {currentYear}</span>
       <span class="hidden sm:inline">&nbsp;|&nbsp;</span>
-      <span>{t(lang, 'footer.all_rights_reserved')}</span>
+      <span>{t(lang, "footer.all_rights_reserved")}</span>
     </div>
   </div>
+  <div class="mb-6 flex flex-wrap gap-4 font-mono text-xs text-secondary">
+    <span>
+      built with <strong class="font-medium text-foreground">Astro</strong>
+      + <strong class="font-medium text-foreground">Codex</strong>
+      + <strong class="font-medium text-foreground">GPT‑6</strong>
+    </span>
+    <a class="hover:text-accent" href={`/${lang}/rss.xml`}>RSS</a>
+    <a class="hover:text-accent" href="/llms.txt">llms.txt</a>
+  </div>
 </footer>
+
+<style>
+  @media (min-width: 60rem) {
+    .geek-footer-wide {
+      max-width: 72rem;
+      padding-inline: 2rem;
+    }
+  }
+</style>

@@ -1,0 +1,3757 @@
+{
+  "schema_version": 1,
+  "episodes": [
+    {
+      "id": "podwise:1163867",
+      "slug": "podwise-1163867",
+      "show_id": "xushi-zhijian",
+      "title": "E028 小米SU7逆风翻盘：注意力经济下的反向仿生与信息筛选",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "01:56-04:50",
+          "speaker": "参与者",
+          "type": "personal_testimony",
+          "statement": "参与者谈到朋友很快锁单，以及陪发小去工厂提车、现场有人想一起看车的经历。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "07:45-12:08",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者回顾此前的疑虑，低价和智能化两头都有强劲对手，晚入场的车企很难找位置。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "12:08-13:56",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "两人承认订单表现超出预期，同时保留对交付能力和未曾试用的辅助驾驶的判断。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "15:03-15:48",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "一位参与者回忆读过的任天堂故事，开发者把游戏带回家，请平常不玩游戏的人试一试。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "15:50-17:25",
+          "speaker": "参与者",
+          "type": "personal_testimony",
+          "statement": "一位参与者回忆，原本介意续航的朋友后来选择了小米汽车，并推测部分用户的比较对象仍是燃油车。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "18:49-20:18",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者从米家产品的日常接触推测，熟悉的品牌可能让过去不关注电动车的人开始考虑这个品类。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "20:03-21:11",
+          "speaker": "参与者",
+          "type": "prediction",
+          "statement": "参与者猜测小米也会替其他品牌带来试驾者，能否留住订单还得看交付。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "22:57-24:36",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目借西蒙关于注意力的论述，解释信息丰富时接收者需要付出的筛选成本。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "26:30-29:23",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目用纽约《太阳报》举例，低价扩大读者群，广告商再为触达这群人付钱。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "35:59-37:32",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者指出社交网络中的人一面把时间给朋友，一面也发内容争取朋友的注意。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "41:13-42:00",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者用一次错误操作碰巧获利说明，结果也会反过来鼓励自己重复坏习惯。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "42:00-44:43",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者用顺手收到的消息和亲历挫折后的领悟作对照，提出获取信息的代价会影响自己如何使用它。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "46:10-47:53",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "参与者转述双环学习，提醒熟练的思维模式可能遮蔽新事实，建议主动寻找其他视角。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "47:53-48:43",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者建议听友保留多个信息渠道，别把判断全交给一个来源。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "据 Podwise 整期转写分段整理，未回听音频。说话人标签有混用，按参与者记录。节目转述与数字未经独立核实。",
+      "related_episodes": [],
+      "released_at": "2024-05-01",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/6631a2594b7d3b5d3b85b817",
+      "summary": "一位朋友不到一分钟就锁了单，另一位去提车时还有陌生人想坐进车里看看。两人原先都不看好小米此时入场造车。复盘时，他们发现自己一直在替已经打算买电动车的人比较配置，漏掉了原本只开油车、却愿意看雷军发布会的那群人。\n\n节目从这次误判聊到播客上首页、廉价报纸和社交网络。谁在为你的注意力付钱？换个方向，假如把自己看成一个不断学习的模型，今天读到的消息、碰巧赚到的钱，又会教会自己什么？",
+      "relations": [
+        {
+          "id": "audience-reference-point",
+          "evidence": [
+            "15:50-17:25",
+            "18:49-20:18"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "podwise:1435878",
+      "slug": "podwise-1435878",
+      "show_id": "xushi-zhijian",
+      "title": "E035 高考经济学：当我们用数据分析人生选择",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "03:48-07:07",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "两人用相隔十八年的出生数和报名数粗估高考参与程度，并提醒录取人数里包含专科生。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "07:07-08:47",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "节目把争取名校和专业优势当作家庭的一条投入路径，另列以艺术为职业方向的路径。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "12:14-15:49",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "参与者逐项解释校内收费、校外培训和补贴如何计入家庭支出，另提学区房没有算进来。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "15:49-17:22",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "节目用高支出家庭的数据近似名校学生的教育成本，并承认两个群体并不重合。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "18:58-20:20",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "两人用工资减去基本生活开支来估计回收教育投入的时间，另把实际储蓄分开讨论。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "21:51-23:21",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "两人指出继续深造的人较多时，直接受雇的比例也会降低，单看这一栏容易误读。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "28:07",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "参与者引用艺术类本科录取率和毕业半年后就业率，比较两道不同的门槛。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "29:52-31:31",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "讨论转到毕业五年后的就业满意度，又提出专业选择偏好可能影响评价。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "33:07-34:42",
+          "speaker": "参与者",
+          "type": "personal_testimony",
+          "statement": "一位参与者回忆同学当年集中选择房产和金融相关专业，后来聚会时已有同学在考虑转行。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "34:42-37:57",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目谈到只看签约练习生的出道比例，会漏掉想入行却没能签约的人。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "39:35-41:20",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者建议先看经历过同一件事的人通常做到什么程度，再考虑个人条件会怎样改变机会。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "44:58-46:46",
+          "speaker": "参与者",
+          "type": "personal_testimony",
+          "statement": "一位参与者说，原本指望咨询公司给业务预测一个准数，最后模型帮他找到了哪些系数仍要凭经验定。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "据 Podwise 整期转写分段整理，未回听音频。说话人标签有混用，按参与者记录。节目转述与数字未经独立核实。",
+      "related_episodes": [],
+      "released_at": "2024-06-25",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/667a2558b6a8412729166e88",
+      "summary": "家里有人刚考完，大人们围着饭桌出主意。有人觉得考名校容易，有人说今年最火的专业一定好就业。节目把这顿假想的家庭聚餐拆成几笔账，从幼儿园到大学要花多少钱，毕业后有多少人去工作，扣掉房租和吃饭还能剩多少？\n\n算到艺考，最初的直觉动摇了。节目引用的艺术类本科录取率、毕业收入和五年后的满意度，分别指向不同的选择。到结尾，一位参与者讲起和咨询公司做模型的经历，表格填完，反而更清楚哪几个数仍得自己拿主意。",
+      "relations": []
+    },
+    {
+      "id": "podwise:1532262",
+      "slug": "podwise-1532262",
+      "show_id": "xushi-zhijian",
+      "title": "E038 躺平经济学：当躺平成为一种理性选择",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "06:00-07:15",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者用条件改善后是否愿意行动，区分暂时达不到某个目标和已经不再回应这种期待。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "12:17",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目拿宋代一天收入与一册书的价格比较，说明当时消费选择受到怎样的约束。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "13:35-16:13",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "节目将花钱很少也能读书听播客和亲友对生活选择的容忍度并列，讨论自足的条件。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "19:35-21:25",
+          "speaker": "参与者",
+          "type": "personal_testimony",
+          "statement": "一位参与者回忆自己读日本社会研究时，读到后两本已能迅速认出彼此重叠的内容。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "24:41-26:32",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "节目认为当新岗位变少，按工龄晋升和集中招聘应届生会抬高换工作的代价。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "28:57-32:39",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "两人设想一个与父母同住的年轻人转做全职、独立租房，新增工资未必抵得过家庭新增的开支。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "33:24-35:32",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "节目用起身取饮料解释知识、信念和行为的关系，人得先相信冰箱里还有可乐。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "37:18",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者认为对回报失去信心后，外部刺激未必立即改变行动。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "39:05-41:41",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "参与者比较几轮调查中受访者对贫富原因的解释，并提到新一轮通过支付宝平台取样。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "41:41",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "发言者主动提示讨论中引用的调查样本较小。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "43:48-45:47",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者担心员工多次发现额外付出得不到回应后，会把在一家公司的应对方式带到别处。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "45:47-47:32",
+          "speaker": "参与者",
+          "type": "personal_testimony",
+          "statement": "一位参与者说为节目准备长稿时两人很少想到要用字数强调劳动量，写着写着就写完了。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "据 Podwise 整期转写分段整理，未回听音频。说话人标签有混用，按参与者记录。节目转述与数字未经独立核实。",
+      "related_episodes": [],
+      "released_at": "2024-07-17",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/66973b248fcadceb90df0606",
+      "summary": "房价降了两成，一个原本买不起房的人马上开始看房。按节目给的定义，这个人一直想买，只是先前条件不允许。两人用这个小测试追问，旁人眼里都叫躺平的生活，到底有几种？\n\n他们先算宋代一日工钱能买几本书，再替一位住在父母家的日本年轻人算搬出去的成本。算到最后，话题落到自己身上。在公司里少做一点，回家却愿意为一期播客写上万字的稿子，这样的人还算躺平吗？",
+      "relations": []
+    },
+    {
+      "id": "podwise:1624932",
+      "slug": "podwise-1624932",
+      "show_id": "xushi-zhijian",
+      "title": "E040 亲爱的小孩---从育儿经济学到育儿启示录",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "04:02-05:54",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目借《别相信直觉》列举父母在孩子出生第一年面临的琐碎选择。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "09:33-11:25",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者质疑同一家庭能否对每个孩子一视同仁，以及研究能否测出孩子感受到的差别。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "15:07-16:48",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者担心把群体研究读成放弃照顾和努力的理由。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "16:48",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "参与者转述书中观点，把居住地点列为家庭可能影响成长环境的一项选择。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "16:48-18:40",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目转述一种比较方法，同一家人一起搬家，年龄不同的孩子在新社区度过的童年时长也不同。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "18:40",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "讨论社区如何补充父母示范，尤其在孩子不愿只听父母意见时。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "23:49-25:41",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目借高普尼克的比喻，比较预先规定孩子的用途和为探索准备条件两种做法。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "33:05-36:38",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "两人讨论大人出面制止错误时，能否给孩子留下思考为什么要改的机会。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "38:29-40:07",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目转述一位母亲对求助的女儿发火，后来想起自己小时候很少获准冒险，回去向女儿道歉。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "43:47-45:26",
+          "speaker": "参与者",
+          "type": "personal_testimony",
+          "statement": "一位参与者回忆自己经济独立后，和父母逐渐形成了避开争议的默契。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "45:26-48:54",
+          "speaker": "参与者",
+          "type": "personal_testimony",
+          "statement": "一位父亲说母亲来帮忙后，两代人常有争执，也有了反复商量、互相让步的机会。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "50:45-54:20",
+          "speaker": "参与者",
+          "type": "personal_testimony",
+          "statement": "新手爸爸回忆女儿出生后顾不上投资波动，第一次具体体会到愿意单方面作出承诺的心情。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "据 Podwise 整期转写分段整理，未回听音频。说话人标签有混用，按参与者记录。节目转述与数字未经独立核实。",
+      "related_episodes": [],
+      "released_at": "2024-08-07",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/66b07a537349f7a557d50b4a",
+      "summary": "老饕刚当上爸爸，搭档把这一期当礼物送给他。起名、喂养、谁来哄睡，每个决定都想替孩子选到最好。两人翻出双胞胎、收养和搬家研究，想知道家长花这么多力气，哪些地方可能真的有差别。\n\n后半段换了个方向，孩子也在改变大人。一位父亲说，以前和爸妈碰到不合的事，换个话题就过去了。现在几个人得一起带娃，今天争完，明天还得商量好照谁的办法做。另一位讲起女儿出生后，自己牵挂的事情怎么突然换了顺序。",
+      "relations": []
+    },
+    {
+      "id": "podwise:244284",
+      "slug": "podwise-244284",
+      "show_id": "xushi-zhijian",
+      "title": "E016 银发经济：当你老了，千金散尽方为上策？",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "04:20-06:05",
+          "speaker": "参与者",
+          "type": "personal_testimony",
+          "statement": "一位摄影爱好者说，在北京街头看到的老年拍摄者中，有人用着自己舍不得买的镜头。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "06:05-07:50",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目引述不同平台的唱歌与旅游数据，指出中老年人也会在白天和长假以外消费。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "08:40-11:15",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者从职业起步的时机和适应技术变化的经历解释部分用户的消费能力。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "11:47-12:36",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目介绍杭州深度游，每天安排一个景点，留出动手体验非遗项目和听讲解的时间。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "13:37-16:03",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目称团队从用户调研发现合奏需求，转而开发适合本土曲目、上手较快的电吹管。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "14:10-14:47",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "参与者转述，音乐应用团队调研后发现，一些中老年用户想尽快学会一件能与同伴合奏的乐器。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "14:57-15:19",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "据节目介绍，团队转向开发更易操作的电吹管，增加民乐音色，用户在公园演奏时相互介绍。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "16:52-18:42",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目把临时陪同就医与事先商定谁在日后履行监护职责区分开。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "21:15-22:57",
+          "speaker": "参与者",
+          "type": "personal_testimony",
+          "statement": "一位参与者说自己趁还有名额报了诗词格律课，录制时仍在等开课。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "25:28-27:35",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "对于一生花完积蓄的设想，节目随即提出寿命、疾病和后续现金流的问题。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "28:20-30:31",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "主播用子女准备成家或创业的例子，比较在需要时提供支持与日后被动继承的差别。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "32:08-33:49",
+          "speaker": "参与者",
+          "type": "personal_testimony",
+          "statement": "一位参与者回忆毕业后曾担心体力流失，后来更在意自己能否一直投入喜欢的事情。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "据 Podwise 整期转写分段整理，未回听音频。节目转述与数字未经独立核实。",
+      "related_episodes": [
+        "podwise:1163867"
+      ],
+      "released_at": "2024-01-31",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/65b9eb51513a776b57d1a50b",
+      "summary": "北京公园里，背着长焦镜头的大爷可能用着摄影爱好者放在购物车里舍不得买的镜头。两人由此问，为什么聊到老龄化就先想到照护，忽略了唱歌、旅行和学乐器的人？一款音乐软件的团队，正是从意料之外的用户里找到了做电吹管的机会。\n\n节目也聊到助浴、陪诊、监护和老年大学。后半段围绕《最优解人生》讨论花钱的时机。等到身体走不动了才去旅行，等到孩子也退休了才留下积蓄，钱能换来的东西还一样吗？寿命和照护开销的不确定性，也让题目里的「千金散尽」很难照字面执行。",
+      "relations": []
+    },
+    {
+      "id": "podwise:244286",
+      "slug": "podwise-244286",
+      "show_id": "xushi-zhijian",
+      "title": "E014 从出门到出家---寺庙经济与困在社会转型中的青年",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "01:29-03:52",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目把寺庙相关景区订单和上市公司的索道收入用作出游线索，区分旅游资产与宗教场所。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "03:52-06:33",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "两人转述文件，分别讨论资本参与经营和借宗教名义营销的限制。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "08:18-11:53",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目比较购买用品、短期住寺和寺内咖啡店，指出不同活动的经营主体有别。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "14:24-15:10",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "参与者谈免税安排如何吸引土地与人口，并提到重新纳入纳税户的措施。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "15:10-18:11",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者从税源与可征调劳动力的角度解读寺院和统治者之间的冲突。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "20:12",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目以长生库为例，解释放款本金与利息如何支持资金继续周转。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "20:53-23:05",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "节目借文学里的相遇，解释寺庙为何可能为不同身份的人提供接触机会。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "23:05-25:19",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者提出，工作和生活圈重合的人也许想暂时脱开他人规定的生活方式。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "25:19-26:59",
+          "speaker": "参与者",
+          "type": "prediction",
+          "statement": "参与者提出自己的社会分期，设想物质丰裕和消费期望落空都可能促使人另寻意义。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "32:09-35:07",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "两人把自设限制理解为一种提醒，让人在欲望出现时仍能选择不行动。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "据 Podwise 整期转写分段整理，未回听音频。说话人标签有混用，按参与者记录。节目转述与数字未经独立核实。",
+      "related_episodes": [],
+      "released_at": "2024-01-17",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/65a676d91519ccb103247c77",
+      "summary": "景区里卖门票、坐索道、请念珠、喝咖啡，钱都进了寺庙吗？两人从年轻游客的搜索和订单谈起，把旅游公司的经营、寺院维持运转的收入和借宗教名义做生意分开，再回到历史上的寺田、寺户和长生库。\n\n讲到寺庙作为公共空间，话题从土地转向人。平时只在单位和家之间往返的人，进了寺门，可以暂时放下职位和年龄带来的期待。节目借此推想，当消费不再给人明确的方向，人会到哪里找意义？结尾借「戒」谈一种能不跟着欲望走的自由。",
+      "relations": []
+    },
+    {
+      "id": "podwise:244290",
+      "slug": "podwise-244290",
+      "show_id": "xushi-zhijian",
+      "title": "E010 拼多多出海---TEMU增长背后黄峥的创业哲学和中企出海之路",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "02:56-04:41",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "参与者引述机构拆分的海外收入，并提醒平台成交额和收入不是同一个数字。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "08:04-09:43",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "语言、合规、客服和物流都需要人手，平台还会根据同类商品给供货商反馈报价。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "10:02-10:35",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目描述商家备货入仓，平台接手店铺装修、客服、仓储和物流等环节。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "15:41-16:07",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "参与者转述一位卖家试用不同平台时所需人手的变化，据此讨论运营成本。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "16:20-16:45",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "按节目当时的说法，同款竞价影响曝光，持续落败的商品还可能被限制上线或退回。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "16:45-17:42",
+          "speaker": "参与者",
+          "type": "prediction",
+          "statement": "参与者推测，持续比价会使中间商承压，让能直接供货的工厂更容易留下。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "17:42-19:18",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目称平台内部团队也围绕吸引供应商和压低价格竞争，补贴则是另一笔投入。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "19:18-20:58",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目将投放当晚的下载和活跃变化作为广告触达的线索。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "23:17-24:02",
+          "speaker": "参与者",
+          "type": "personal_testimony",
+          "statement": "两人聊到和亲友一起参加助力活动却未成功的经历。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "27:22-28:16",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目转述黄峥文章中从追求自身完美转向关注外部事物的想法。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "29:07-29:56",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者把不同收入群体的实际生活需要与拼多多选择的价格带联系起来。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "35:36-37:12",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "节目区分靠近客户、出口组织方式、对外提供技术和直接输出内容几条路径。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "据 Podwise 整期转写分段整理，未回听音频。节目转述与数字未经独立核实。",
+      "related_episodes": [
+        "podwise:936740"
+      ],
+      "released_at": "2023-12-20",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/657fc03f991e2ee608f54f98",
+      "summary": "一家做货的工厂，不会外语、不会投广告，能不能直接卖到海外？两位主播从拼多多 2023 年三季报里超预期的交易服务收入讲起，沿着 Temu 的核价、入仓和同款竞价，看平台怎样把一批不会经营海外店铺的工厂拉到同一张报价单上。\n\n接下来的问题是，顾客从哪里来？从超级碗广告到拉朋友领券，低价之外还有获客支出。节目随后借黄峥谈幸福的文章解释他的创业选择，再把平台出海与海外建厂、前置仓、技术合作和内容出口放在一起比较。",
+      "relations": [
+        {
+          "id": "platform-entry-and-control",
+          "evidence": [
+            "10:02-10:35",
+            "16:20-16:45"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "podwise:4979991",
+      "slug": "podwise-4979991",
+      "show_id": "xushi-zhijian",
+      "title": "E083 运动员生涯竟是绝佳人生模型？",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "04:53",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者借大 Beta 比喻环境带来的共同收益，设想先找到一条进入后就能受益的路径。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "06:53-10:31",
+          "speaker": "活在当下",
+          "type": "personal_testimony",
+          "statement": "活在当下说原想把掉下来的骑行速度练回来，查资料时却转向了运动员的职业生涯。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "10:31-14:08",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者用从小爱玩球解释自主性，随后也承认有人练体育是为了争取另一条出路。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "14:48",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "节目把运动中的进步感和团队联系作为持续参与的反馈。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "17:33-19:34",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "活在当下说，年龄组、运动等级和不同层级的比赛，提前替年轻选手列出了阶段目标。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "19:34-21:23",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "两人用百米成绩、起跑反应和跨栏步点，区分争取名次、刷新个人成绩和打磨动作。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "24:55-25:40",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "活在当下把职业训练看作一段有人付费支持学习的时间，比赛则像阶段考试。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "28:53-32:58",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目介绍一项用模型研究学习难度的工作，又把这种思路类比到熟悉动作中加入新任务。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "36:57-39:29",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者认为表现下滑能提示选手回头检查训练安排、生活节奏和心理状态。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "43:12-45:00",
+          "speaker": "老饕",
+          "type": "host_view",
+          "statement": "老饕提醒，能够进入高水平职业联赛的人本身就经历了严格筛选。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "45:00-47:05",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "两人把恢复、应对压力和安排时间列为退役后仍可能用上的能力。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "49:39-51:11",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "活在当下回应，没拿冠军的人也能练习拆目标和按反馈调整方法。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "53:12-56:39",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "节目把陪伴家人减少、比赛压力和突发伤病补回讨论，举例说明身体条件改变后如何重排训练和打法。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "据 Podwise 整期转写分段整理，未回听音频。节目转述与数字未经独立核实。模型实验中的错误率不一定适用于个人训练。",
+      "related_episodes": [],
+      "released_at": "2025-08-20",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/689ac42e032793b18af48db1",
+      "summary": "平路骑车的速度掉了，活在当下本想查查怎么练回来。训练还没开始，研究先拐了弯。他发现自己最羡慕运动员的一点，竟然是有人愿意付钱让他们把大部分工作时间花在练习上。\n\n从一枚金牌往回推，今天可以练起跑，练跨栏前的步点，投篮出手几秒就知道偏没偏。普通工作里，谁来帮你把目标拆到这么细？聊到退役和转行，两人也争论起样本问题。能靠几年比赛挣够一辈子生活费的究竟有多少人？没打进顶级联赛的人，又能留下什么？",
+      "relations": []
+    },
+    {
+      "id": "podwise:6464885",
+      "slug": "podwise-6464885",
+      "show_id": "xushi-zhijian",
+      "title": "E092 从蒸汽机到AI：技术如何“设计”了我们的社会",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "06:29-08:05",
+          "speaker": "活在当下",
+          "type": "reported_claim",
+          "statement": "主播特别区分工具能覆盖任务和企业实际裁员，举放射科医生的争论作对照。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "09:15-10:49",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目借波兹曼讲机械时钟，从修道院安排功课讲到按时组织劳动与计算工时。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "12:56-14:30",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "主播把机器、能源和运输的集中与劳动力迁移及统一工时联系起来。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "14:30-16:04",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "节目推演家庭成员不再共同生产后，工资、上学和上下班怎样重排一家人的时间。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "26:32-27:19",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "主播承认把工业革命串到国际格局是高度简化的事后解释。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "28:56-29:47",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "活在当下认为回顾技术史有后人的研究可用，对 AI 则得跟着变化不断修正推测。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "31:46-32:01",
+          "speaker": "活在当下",
+          "type": "reported_claim",
+          "statement": "活在当下转述伊尼斯的媒介观点，把信息传播范围、保存方式和权力分配联系起来。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "32:10-34:39",
+          "speaker": "活在当下",
+          "type": "reported_claim",
+          "statement": "主播以石刻和纸张为例，说明便于长期留存和便于跨地域传播是两个维度。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "38:40-40:15",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "两人从字数、时长和手机方向讨论媒介怎样鼓励某些表达形式。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "41:02-42:41",
+          "speaker": "活在当下",
+          "type": "reported_claim",
+          "statement": "主播借电视说明观看方式和人际互动会改变，即使播放的内容不同。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "47:29-48:18",
+          "speaker": "活在当下",
+          "type": "personal_testimony",
+          "statement": "活在当下用画图和写逐字稿说明，书写会迫使自己理顺前后关系。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "57:15-58:52",
+          "speaker": "活在当下",
+          "type": "personal_testimony",
+          "statement": "活在当下说即使知道样本和方法有局限，自己仍觉得有统计支持的观点更有说服力。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "01:03:38-01:05:16",
+          "speaker": "老饕",
+          "type": "host_view",
+          "statement": "老饕担心当技术参与决定人想做什么，影响会延伸到目标本身。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "01:10:04-01:11:39",
+          "speaker": "活在当下",
+          "type": "personal_testimony",
+          "statement": "活在当下说 AI 缩短了自己查找材料的过程，让注意力更容易留在原问题上。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "01:14:55-01:16:31",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "主播认为执行成本降低后，人可能更需要自己排定目标的优先顺序，并重新思考劳动之外的价值。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "据 Podwise 整期转写分段整理，未回听音频。历史案例与理论均为节目转述。",
+      "related_episodes": [],
+      "released_at": "2025-12-17",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/6940b7b52a383da167533431",
+      "summary": "AI 已经能完成岗位里的一部分任务，距离这个人失去工作还有多远？两人从裁员消息、冰山指数与放射科医生的反例说起。为了说明后果为何难猜，活在当下先讲机械钟如何从安排修道院作息走进工厂，再从蒸汽机推演到家庭、学校和政治秩序。\n\n后半期借伊尼斯、麦克卢汉和波兹曼追问，媒介怎样影响什么能传下去、什么能引人注意、什么会被当成知识。活在当下反思自己对统计数据的倚重，也说用 AI 查资料更能专注。老饕则担心，替人实现愿望的产品也能反过来塑造愿望。",
+      "relations": []
+    },
+    {
+      "id": "podwise:6725892",
+      "slug": "podwise-6725892",
+      "show_id": "xushi-zhijian",
+      "title": "E094 恶人经济学：当作恶比守法更“划算”",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "05:05-07:32",
+          "speaker": "活在当下",
+          "type": "reported_claim",
+          "statement": "活在当下转述中介的故事，租客和房东对检测结果能否说明入住前状况有争议。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "09:08-10:44",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "主播估计取证与追索的开销可能高于押金，合同有约定仍可能难以兑现。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "12:22-13:58",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "当事人接受调查后，即使能澄清，也很难让原来围观的人全部知道结果。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "18:03-19:39",
+          "speaker": "活在当下",
+          "type": "reported_claim",
+          "statement": "主播用查获概率、受罚代价和违规收益介绍犯罪经济学的简化模型。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "22:03-24:30",
+          "speaker": "活在当下",
+          "type": "reported_claim",
+          "statement": "节目假设双方能无成本谈判，借牛吃麦子说明是否修围栏和最后由谁赔钱是两件事。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "37:30-38:22",
+          "speaker": "活在当下",
+          "type": "reported_claim",
+          "statement": "节目转述用新增执法成本与新增威慑效果比较来讨论投入上限的思路。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "42:28-44:05",
+          "speaker": "活在当下",
+          "type": "prediction",
+          "statement": "主播推演全额赔偿可能推高普通冲印价格，较低赔偿可能催生特殊服务。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "44:05-45:44",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "主播指出可以给相反判决也编出总收益增加的故事，需要另外的证据来区分。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "46:32-48:08",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "主播用空气、采光、噪声追问如何确定谈判双方和权利范围。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "48:08-49:45",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "除直接损失外，防范侵害的投入和公共调查、司法的资源也要单列。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "49:45-51:19",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "参与者把守规者的留痕负担、扭曲的市场竞争和对未来履约的怀疑列作另外三类成本。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "53:41-56:04",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "主播承认模仿、信任和未来交易摩擦难以计量，节目没有算出社会总损失。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "01:01:46-01:04:12",
+          "speaker": "老饕",
+          "type": "reported_claim",
+          "statement": "老饕用小说和电视剧里村庄压低生产成本的情节，讨论胜诉能否回应对劳动条件的质疑。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "01:06:34-01:08:12",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "主播质疑以多数意见界定公平是否会牺牲少数人，也担心连多数共识都难以形成。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "据 Podwise 整期转写分段整理，未回听音频。开场说明两位主播没有法学专长。节目中的案件、学说与规范判断分开记录，不作法律依据。",
+      "related_episodes": [],
+      "released_at": "2026-01-07",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/695d1474c1e012a7abafe23d",
+      "summary": "一份租房合同约定了检测不合格可以退租。等人搬进去，双方又为问题出在房子还是新家具上争执。哪怕只为一笔押金，也可能要付出超过押金的举证成本。两人接着谈到公共场合的误认，事后澄清未必能传回原先围观的人群。\n\n从贝克尔、科斯到波斯纳，节目追问用成本解释行为能走多远。一张丢失的底片让问题变得具体。谁能预知今天的赔偿会怎样改变明天的收费和服务？主播列出六类社会成本，承认没算出总额，最后把问题转给听众，谁有权定义公平？",
+      "relations": []
+    },
+    {
+      "id": "podwise:696611",
+      "slug": "podwise-696611",
+      "show_id": "xushi-zhijian",
+      "title": "E021 雪球产品爆仓出圈，但四类杠杆仍是人生秘诀",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "01:13-02:57",
+          "speaker": "参与者",
+          "type": "personal_testimony",
+          "statement": "活在当下回忆自己为弄懂产品参与了一笔投资，金额和入场点位是事后回想。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "04:06-05:45",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者当时期待指数小幅回落，避免过早结束合约也不要触及下方门槛。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "05:45-07:36",
+          "speaker": "参与者",
+          "type": "personal_testimony",
+          "statement": "活在当下回忆持有期只有一天的收盘点位触及下方条件，到期仍损失了部分本金。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "09:47-11:25",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目按举例合约区分未触发、提前敲出、敲入后未敲出以及先敲入再敲出。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "16:12-16:57",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "主播指出自己所举的合约在敲入后仍要看后续路径，与立刻平仓不同。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "20:28-23:13",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者把雇人扩展到组织机器和调用算力，强调协调难度也影响放大效果。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "25:40-27:13",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "应用可以复制给许多用户，服务这些用户所需的服务器和网络仍有增量开支。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "27:58",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "发言者明说这是自己听完纳瓦尔后补充的第四种解释。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "27:58-29:57",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "主播在前三类之外提出思想杠杆，指认同者会进一步调动自己的资源去行动。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "29:15-30:05",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "以跨国公司和长期延续的宗教组织为例，追问成员何以持续协作。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "29:57-33:37",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目转述股东信和论文，从收款与赔付的时间差讨论资金来源和承保成本。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "37:18-38:07",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "两人提醒，动用资源时要问是否理解自己正在承担的风险。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "据 Podwise 整期转写分段整理，未回听音频。节目转述与数字未经独立核实。合约示例与个人经历不构成投资建议。",
+      "related_episodes": [],
+      "released_at": "2024-03-13",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/65ef32a28e6f71a5b7649f96",
+      "summary": "一年里只有一天收盘跌过约定的线，却足以改变这笔投资的结果。活在当下复盘自己购买挂钩中证 500 的雪球产品，从买入前对行情的判断，讲到敲入后等待到期。他用四条价格路径说明，为什么只看年初和年末的指数会漏掉关键一日。\n\n后半段的杠杆换了含义。雇人、调服务器、写一本能反复传播的书、让人认同一个想法，分别放大了什么？节目从纳瓦尔的分类讲到主播的改写，最后把保险浮存金和自己的投资摆在一起，比较资金成本与能否等到最后。",
+      "relations": []
+    },
+    {
+      "id": "podwise:7004090",
+      "slug": "podwise-7004090",
+      "show_id": "xushi-zhijian",
+      "title": "E095 成为有能的自己：能做任何事的能力",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "11:29-13:05",
+          "speaker": "参与者",
+          "type": "personal_testimony",
+          "statement": "一位参与者回忆自己在学生团队里从整理讲稿做到协调多场活动，收入和信心随之增长。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "14:42-16:19",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目转述强化的时间与频率如何影响行为重复。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "17:56-20:18",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "把是否出门的决定留给加班通勤后的人，等于要求他在更疲惫时重新作决定。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "20:18-22:41",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "奖励要在第一次行动之后才能兑现，解释不了没开始的人如何迈出第一步。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "28:25-30:05",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "节目建议用日常必经且容易识别的动作提示下一步，并提前定好具体反应。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "34:02-35:36",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "上了跑步机未必跑，打开文档也可能转去查资料，触发开头并不能保证继续。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "35:36-37:16",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目用动机、能力与提示来拆解一次行为，并从做起来有多难理解能力。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "40:33-42:10",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "先看每天能否重复启动，动作量和训练效果留待下一步考虑。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "43:45-45:21",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者建议按动力一般时能做到的程度定计划，免得只有兴致最高时才做得完。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "50:11-51:00",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "能用的办法多了，人才有改变做法的自由，参与者用学会弹琴举例。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "52:05-53:59",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目转述用更慢、更轻、更小的动作觉察差异的练习。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "54:13-55:00",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目以能否停下、换方向和改变节奏解释动作的可逆性。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "55:50-57:25",
+          "speaker": "参与者",
+          "type": "personal_testimony",
+          "statement": "一位参与者回忆练鼓时越想加速手臂越紧，反而妨碍手腕活动。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "58:13-58:25",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "讨论把写作时转去刷手机解释为可能在回避费力的写作过程。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "01:05:29-01:07:06",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "两人讨论自选的触发规则和无意识的重复动作，分界在于能否变通。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "据 Podwise 整期转写分段整理，未回听音频。转写把对话双方标成同一人，无法可靠区分各段个人经历。书中观点经节目转述。",
+      "related_episodes": [],
+      "released_at": "2026-01-28",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/69785f960c314a9fed82136b",
+      "summary": "一位参与者回忆，上大学时下了好几次决心也没能坚持学习，到了替校友做线上讲座的时候，却能从转发语音一路做到带团队。他曾把差别归结为兴趣和反馈。可下班回到家，人已经躺进沙发，健身后才有的成就感又怎么帮他站起来？\n\n节目先讲如何把一个熟悉的动作接到另一个动作上，再问动作开始后为什么依然费劲。站上跑步机照样能刷手机。打开文档也可以一直查资料。两人从打鼓时手腕发紧聊到写稿时耸肩、反复自我评判，最后回到晚上到底能排下多少事。",
+      "relations": []
+    },
+    {
+      "id": "podwise:7372397",
+      "slug": "podwise-7372397",
+      "show_id": "xushi-zhijian",
+      "title": "E098 我们如何成瘾，又该如何摆脱",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "05:03-06:44",
+          "speaker": "老饕",
+          "type": "reported_claim",
+          "statement": "节目介绍物质依赖时，关注能否控制使用、停止时的反应和明知受损仍继续的情况。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "07:31-09:07",
+          "speaker": "老饕",
+          "type": "reported_claim",
+          "statement": "主播引述另一种解释，追问当事人在逃离什么痛苦，也讨论生理变化与行为的先后。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "30:10-30:57",
+          "speaker": "老饕",
+          "type": "reported_claim",
+          "statement": "主播用寻找目标的冲动解释想要，质疑把多巴胺简单等同于快乐。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "30:44",
+          "speaker": "老饕",
+          "type": "host_view",
+          "statement": "节目把推动人继续寻找目标的冲动称为想要。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "36:10-38:18",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "参与者另外讨论得到目标后的喜欢与满足，试图解释寻求过程为何结束。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "38:10-38:57",
+          "speaker": "老饕",
+          "type": "reported_claim",
+          "statement": "节目用寻求、获得、满足的顺序解释正常情况下冲动如何结束。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "40:32-41:20",
+          "speaker": "老饕",
+          "type": "host_view",
+          "statement": "主播提出接触同一物质的人并非都出现相同结果，还要考察成长经历和环境。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "49:26-50:15",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "活在当下从读过的个人故事里注意到长辈陪伴，也说明没有统计支持。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "53:28-55:06",
+          "speaker": "老饕",
+          "type": "host_view",
+          "statement": "即便已经感受不到多少乐趣，人也可能为了摆脱空虚而重复打开手机。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "56:44-58:21",
+          "speaker": "老饕",
+          "type": "reported_claim",
+          "statement": "节目借《系统之美》说明，快速减轻症状可能挤掉解决原问题的时间和能力。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "01:02:35-01:05:01",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "一人举反复挑选副业的例子，另一人认为起缓解作用的是空想，不能直接归因于完美主义。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "01:05:01-01:05:51",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "活在当下提醒，喜欢独处与因无法建立联系而受困要分开。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "01:08:13-01:09:00",
+          "speaker": "老饕",
+          "type": "host_view",
+          "statement": "主播建议把一次反复当作观察情境和情绪的线索，避免据此否定全部努力。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "01:17:08-01:18:46",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "活在当下提出彻底改变的代价可能超过当事人愿意承受的痛苦。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "01:24:23-01:25:59",
+          "speaker": "老饕",
+          "type": "host_view",
+          "statement": "主播把话题延伸到职业成长和亲密关系，讨论长期投入为何容易输给确定的短期回报。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "据 Podwise 整期转写分段整理，未回听音频。成瘾定义、机制和应对方法均按节目转述。",
+      "related_episodes": [],
+      "released_at": "2026-03-04",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/69a7997fde29766da95642c4",
+      "summary": "为什么有的行为最初为了高兴，后来只为不那么难受？老饕从物质依赖和创伤适应两种解释讲起，回看烟草、酒精与药物怎样通过贸易和工业生产进入日常生活。节目再把想去找、得到后喜欢和不做就难受拆开讨论。\n\n下半段用系统思考中的转嫁负担解释刷手机和空想副业。两人有个分歧，解决了一部分问题就停下来，究竟是回避，还是当事人权衡代价后的选择？这也限制了把所有求快、重复和独处都叫作成瘾的说法。",
+      "relations": []
+    },
+    {
+      "id": "podwise:7594600",
+      "slug": "podwise-7594600",
+      "show_id": "xushi-zhijian",
+      "title": "华夏基金|E100 人生经济学——以复利角度重构底层认知",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "05:52-08:20",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "主播把今天的变化能否改变明天的进步速度当作区分标准。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "08:52-10:36",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "成果变得可见的时刻，容易被误认为成长发生的全部时间。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "18:31",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "活在当下把总量持续增加和结构改变之后增长加速分开。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "19:43-21:28",
+          "speaker": "活在当下",
+          "type": "reported_claim",
+          "statement": "主播借阅读研究说明词汇和背景知识可能影响下一次阅读的难度与意愿。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "21:28-23:57",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "读完能区分事实和叙事、看出机制与条件，才有可能改变下次处理信息的方式。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "29:54-31:37",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "提前进入应试环境能带来早期成绩，也可能把学习动机系在排名和表扬上。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "31:37-32:07",
+          "speaker": "老饕",
+          "type": "reported_claim",
+          "statement": "老饕讲到有同事原本打算不让孩子补课，后来发现孩子自己也承受比较压力。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "38:51-40:54",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "同样犯一次错，有人只承担损失，有人据此修订判断方法。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "40:54-43:05",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "感知、解释、行动、接收反馈、修订并再次应用，才构成节目所说的有效轮次。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "44:05-45:57",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "主播承认单一能力会饱和，把迁移到新问题看作走出平台期的一种办法。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "47:46-50:11",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "把零散现象组织成有条件和因果关系的解释，后续才有结构可调用。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "50:45-53:15",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "执行包括保护目标、分配注意力和在环境改变时切换策略。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "53:15-55:31",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "主播建议检查自己只是熟悉还是理解，错误来自信息、情绪还是模型。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "58:23-1:01:18",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "研究行业时练习辨认叙事与定价的错位，写作时练习组织材料，两者都能换场景检验。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:04:55-1:05:30",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "两人把思考提前到选书环节，先有待解决的问题，再对照书里的方法。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "据 Podwise 整期转写分段整理，未回听音频。华夏基金合作。函数是帮助比较成长路径的类比。",
+      "related_episodes": [],
+      "released_at": "2026-03-25",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/69c2297e521e5c0a80be39f3",
+      "summary": "同样读完一本书，明天再碰到一个陌生问题，会不会更容易看出关键？活在当下借百期回顾，区分三种容易被当成复利的变化，抓住一次大机会、每天多做一点和提早跑在别人前面。老饕则从同事家的补习选择和自己的阅读经历追问，外部评价怎样改变人愿意继续做的事。\n\n节目用 CAT 模型区分起点、每轮增益和有效轮数，再把认知系统拆成表征、执行、监控、更新和迁移。单项技能会遇到平台期，真正值得检验的是上一次犯错、写作或投资留下的方法，在下一件不同的事上还能否起作用。",
+      "relations": []
+    },
+    {
+      "id": "podwise:7814406",
+      "slug": "podwise-7814406",
+      "show_id": "xushi-zhijian",
+      "title": "红色火箭|E104 2030年的世界：起初，人们以为只是失业",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "03:16-07:03",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "主播把提高效率、低成本复用人的方法和探索新规律区分开。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "10:19-11:53",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "主播明确说这是带有科幻色彩的个人推演，连明天都难预测。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "11:53-13:42",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "能调工具、进系统并完成流程，才让模型建议变成可以交付的劳动。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "16:14-20:18",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "主播以摩擦、力度和机器人跌倒为例，解释实体工作所需数据和失败代价的不同。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "22:54-25:03",
+          "speaker": "活在当下",
+          "type": "reported_claim",
+          "statement": "主播转述不同渠道任务自动化程度有差异，并区分理论暴露与实际使用。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "27:31-28:02",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "数据、责任划分和组织流程也会限制技术落地的速度。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "29:59-31:05",
+          "speaker": "活在当下",
+          "type": "prediction",
+          "statement": "主播猜测收缩会先表现为少招人和入门岗位减少。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "31:40-32:59",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "企业要避免业务中断，即使技术可用也可能先留人员冗余。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "36:41-38:49",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "汽车留下许多需要人重新学习的工作，Agent也可能接手新需求里的检索、草拟和分析。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "42:23-44:30",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "人受时间分配限制，方法一旦可以并行调用，扩张未必依赖逐人培训。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "47:55-50:11",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "两边岗位数相同，年龄、技能门槛和人员流向仍需核对。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "50:11-52:11",
+          "speaker": "活在当下",
+          "type": "prediction",
+          "statement": "即使机器人还做不了家政，顾客减少开支也会影响家政工作。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "52:11-54:05",
+          "speaker": "活在当下",
+          "type": "prediction",
+          "statement": "对未来工资的信心减弱，可能先影响房贷和教育等长期承诺。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:02:12-1:04:17",
+          "speaker": "活在当下",
+          "type": "prediction",
+          "statement": "主播沿家庭资产负债表、财政再到分配依据推演，最后追问人的社会位置。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:04:17-1:06:20",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "主播承认人愿意观看真人竞技等偏好可能创造新需求，动摇前面的推演。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:10:22-1:11:22",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "即便收入不再依赖职业，实践和创造仍然能给人意义。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "据 Podwise 整期转写分段整理，未回听音频。华夏基金赞助。2030 年是思想实验设定，不能据此给出失业时间表。",
+      "related_episodes": [],
+      "released_at": "2026-04-22",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/69e715651e94ae6921c7410c",
+      "summary": "企业没有集中裁员，却不再招新人，算不算已经受到了冲击？活在当下从自己的文章讲起，把辅助工作、复制方法和发现规律分开，再问 Agent 接到新任务时，企业还有没有必要先招聘和培养一批人。\n\n节目设想，岗位入口收窄可能先改变家庭对未来收入的信心，继而影响餐饮、旅游、住房和财政。老饕和活在当下也讨论反例，从机房建设、体育和艺术到生产成本大降。最后两人把问题拉回个人，如果工作换不来原来的收入与身份，还能从哪些实践里感到自己有价值？",
+      "relations": []
+    },
+    {
+      "id": "podwise:8076743",
+      "slug": "podwise-8076743",
+      "show_id": "xushi-zhijian",
+      "title": "红色火箭|E109 SpaceX IPO：当火箭公司开始卖AI",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "04:43-06:29",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目按航天、通信和AI拆分业务，把模型、社交平台和算力集群都放入第三块。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "12:46-15:26",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "加回折旧和股权激励等费用后指标更好看，股东能拿到的钱仍要另算。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "15:26-16:53",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目称星舰投入压低航天部门利润，当前盈利主要靠通信。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "17:30-19:03",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "一户可共用一条线，一人也可同时开家庭和漫游两条线。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "19:03-20:20",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "主播把低价扩张解释为用更多订阅分摊卫星、终端和地面站成本。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "23:49-25:37",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "星链越像公共基础设施，各国越在意战时使用和数据流向。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "25:37-26:28",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "主播分列AI部门的经营亏损与资本开支。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "27:41-28:40",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "星链先用自家运力部署网络，给低价发射找到了第一批任务。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "32:36-33:55",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "主播按远期目标反推周转速度，把检查、加注、测试列为复飞条件。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "37:50-39:43",
+          "speaker": "活在当下",
+          "type": "reported_claim",
+          "statement": "主播说GPU最大功率之和既不能代表实际用电，也没有计入冷却。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "41:17-43:05",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "主播提到容量爬坡期的低收费及提前终止条款。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "46:09-47:05",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "缺少空气对流，设备仍需排热，还要考虑辐射损伤和星间传输。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "50:33-52:24",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "集中决策能支持长期试验，也放大个人判断和关联交易风险。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "57:39-59:23",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "全球都要吃饭，单家餐厅能服务多少人仍取决于供给和竞争。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:03:56-1:04:40",
+          "speaker": "参与者",
+          "type": "prediction",
+          "statement": "AI投入若长期超过通信业务可提供的现金，融资可能先于技术兑现出问题。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "据 Podwise 整期转写分段整理，未回听音频。华夏基金赞助。录制时的上市进度、公司披露和主播测算分开看。",
+      "related_episodes": [],
+      "released_at": "2026-05-27",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/6a15cd2213abca41857a09d3",
+      "summary": "上次拆 SpaceX 得自己估用户数，这次两人拿节目所称的招股书重算。猎鹰接单，星舰做研发，星链卖连接，合并进来的 AI 部门既能对外出租算力，也要持续买设备。三个部门的现金需求很不一样。\n\n星舰做成太空货运干线之后，谁来填满货舱？节目用轨道算力的设想倒推发射频率，又从地面的算力租约一路问到太空散热、卫星报废、股东投票权和融资中断。结尾请 Grok 自己点评这份未来菜单。",
+      "relations": []
+    },
+    {
+      "id": "podwise:8513041",
+      "slug": "podwise-8513041",
+      "show_id": "xushi-zhijian",
+      "title": "E115 冷气背后的文明：从皇室用冰到空调时代",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "02:23-02:47",
+          "speaker": "老饕",
+          "type": "host_view",
+          "statement": "过去人随天气换位置，现在希望一按遥控器就能改变室内环境。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "03:41-03:58",
+          "speaker": "活在当下",
+          "type": "personal_testimony",
+          "statement": "回忆老家院里有树，觉得儿时夏天更凉，也承认年龄和居住环境都可能影响记忆。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "06:00-07:05",
+          "speaker": "老饕",
+          "type": "reported_claim",
+          "statement": "古代要提前多凿冰抵消融化损耗，再按场合分配，入秋还要清理储冰空间。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "07:31-08:47",
+          "speaker": "老饕",
+          "type": "host_view",
+          "statement": "他把盛夏取冰理解成一次公开展示，让人看到政权可以跨季节组织劳力和分配资源。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "09:32-10:21",
+          "speaker": "老饕",
+          "type": "reported_claim",
+          "statement": "节目借宋代街市的冰饮说明，凉爽可以按份出售给城市消费者。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "11:13-11:30",
+          "speaker": "老饕",
+          "type": "host_view",
+          "statement": "园林里的水面、树荫、亭廊和窗洞共同改变人的体感。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "12:12-13:07",
+          "speaker": "老饕",
+          "type": "reported_claim",
+          "statement": "避暑山庄的季节性居住安排也服务于会见王公与使节。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "14:54-15:43",
+          "speaker": "老饕",
+          "type": "reported_claim",
+          "statement": "图德第一船冰到港后仍有不少剩余，当地却缺冰库，顾客也不熟悉用法。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "16:07-17:00",
+          "speaker": "老饕",
+          "type": "reported_claim",
+          "statement": "切出规则冰块方便堆叠、计量，还有助于控制运输中的融化损失。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "17:00-17:47",
+          "speaker": "老饕",
+          "type": "reported_claim",
+          "statement": "空舱和隔热材料压低运储成本，目的地还得建冰库、向餐厅示范用法。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "19:53-20:36",
+          "speaker": "老饕",
+          "type": "reported_claim",
+          "statement": "医生戈里尝试自己制冰，希望摆脱天然冰供应不稳的限制。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "22:01-22:39",
+          "speaker": "老饕",
+          "type": "reported_claim",
+          "statement": "印刷厂需要控制纸张伸缩带来的套印误差，由此引出开利的温湿度控制系统。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "23:05-23:31",
+          "speaker": "老饕",
+          "type": "host_view",
+          "statement": "说服工厂要算损耗，商店看客流，影院则关心夏季票房。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "27:00-28:09",
+          "speaker": "老饕",
+          "type": "reported_claim",
+          "statement": "节目用观众收起扇子描述影院的示范作用，后来又把这笔账延伸到百货商店。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "29:00-30:14",
+          "speaker": "老饕",
+          "type": "reported_claim",
+          "statement": "他把住宅层高、门廊用途的变化与设备降价、电力供应和消费经验放在一起解释。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "30:14-31:04",
+          "speaker": "老饕",
+          "type": "host_view",
+          "statement": "室内温度降下来时，热量排到了室外，设备运行还需要用电。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "31:56-32:48",
+          "speaker": "老饕",
+          "type": "reported_claim",
+          "statement": "节目借能源史比较农作物、木材与化石燃料积累能量所用的时间。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "36:05-36:57",
+          "speaker": "老饕",
+          "type": "host_view",
+          "statement": "医院、工厂和数据中心能持续运转后，后续建设又以这种连续性为前提，需要持续维护。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "40:07-41:24",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "担心越习惯一种舒适环境，越难选择需要不同适应能力的活动。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "41:36-42:20",
+          "speaker": "老饕",
+          "type": "host_view",
+          "statement": "商业上容易成交的即时好处，和长期更有利于人的选择可能分开。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "42:46-45:23",
+          "speaker": "活在当下",
+          "type": "host_view",
+          "statement": "他用园林与都江堰举例，提出比较建造时的投入、日常维护和持续供能。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "47:16-48:07",
+          "speaker": "老饕",
+          "type": "host_view",
+          "statement": "医院和食品保存需要可靠的低温，评价额外能耗时也要计入这些收益。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "已通读 Podwise 整期转写，未回听。冰贸易史、空调推广案例和能耗数据均为节目转述。",
+      "related_episodes": [],
+      "released_at": "2026-07-23",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/6a61be55a3fec224d5a21471",
+      "summary": "图德把天然冰运过海，船到了，冰还在，生意却失败了。老饕从古人凿冰、藏冰和分冰的制度讲起，借这次失败拆开一杯冰饮背后的条件。冰得切得规整、运得便宜、上岸后有地方存，还得有人愿意往杯子里加。后来空调走出印刷厂，电影院让观众第一次在买票时顺便体验了凉爽。\n\n当人们按空调常开的前提造房子，停电意味着什么？老饕从能源史讲到医院、食品保存和数据中心。活在当下拿园林和都江堰作对照，追问能否在设计时多花功夫，少依赖日后的持续供能。两人也谈到模拟日照、被动运动等设想，争论随时能买到的舒适会不会反过来缩小人的适应范围。",
+      "relations": []
+    },
+    {
+      "id": "podwise:9155050",
+      "slug": "podwise-9155050",
+      "show_id": "next-token",
+      "title": "#006 AI 逆向挡不住，Grok Bot、Muse 用上头：干活还是过家家？",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "02:50-04:16",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者称自己定义按键映射等功能，模型用约一小时做出驱动，次日自己调整界面。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "06:49-07:08",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者称曾考察剪辑软件的降噪功能，后来发现已有其他工具能满足需要。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "10:23",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者称找不到可用的界面入口，向助手提问后收到能直接打开设置的链接。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "12:03-12:21",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "试用者说自己没找到注册页面，最后通过对话选了邮箱名。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "13:02-13:17",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者原本怀疑账号有异常，检查后发现自己的新项目默认调用了另一款模型。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "25:07-25:29",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者分别提到投屏断开、声画缺失和家人播放状态错位。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "28:45-29:16",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "说到学校取消体测的邮件时，讲述者明确补充是 Dots 提醒了自己，Grok Bot 没提醒。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "29:32-29:58",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者称直接交出录屏后得到的成片缺少平时使用的包装。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "31:08-31:27",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "制作者描述确认分镜后，分别由子任务剪片、做封面，成品回到手机。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "35:17-36:24",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者描述让多个 Agent 把每日热榜做成播客，分工方案看似完整，但执行效果差、消耗大。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "36:41-37:44",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "一位参与者说还没用过产品就被要求定义专用 Bot，当时不知道该建什么。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "45:08-46:10",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者说先在本地确认分类，再让助手操作阅读应用，另有人质疑整理带来多少效率收益。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "47:25-48:08",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "讨论从提示词安装多个 Skill、再由 Skill 调用提示词的维护困难，有人建议定期清理。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "49:33-51:14",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "有人把作品当成吸引关注的入口，也有人追问众多尝试者中能有几人成功。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "56:20-56:53",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者说自己尝试在 Antigravity 做宣传片，长时间等待后仍没有看到进展。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:00:48-1:01:34",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "有人借过去的记忆找回项目，另一位却记不住事情分别在哪个助手里聊过。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:02:08-1:03:17",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者介绍用不同工具处理生活、自媒体和开发，复用以往积累的组件。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:07:20-1:07:54",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "圆桌以相似风格的日报为例，认为普遍能做出的质量很快失去区分度。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "已通读 Podwise Transcript 下的整期发言，未回听。说话人、产品案例和数字未经独立核实。",
+      "related_episodes": [],
+      "released_at": "2026-10-19",
+      "listen_url": null,
+      "summary": "有人为自己常用的鼠标补了一个 macOS 驱动。沿着「AI 逆向挡不住」这个话题，圆桌讨论了本地功能、云端服务和使用授权之间的差别。\n\nGrok Bot、Muse 到底帮人办了哪些事？剪视频的人会先看分镜，再让不同 Bot 接力。做热榜播客的人却发现，一群角色聊得头头是道，成品仍然不好用。片尾还录下了几个人同时抢手机的过程。",
+      "relations": []
+    },
+    {
+      "id": "podwise:936740",
+      "slug": "podwise-936740",
+      "show_id": "xushi-zhijian",
+      "title": "E023 水贝黄金、渠道革命和效果逻辑创业思维",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "05:44-09:48",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目把前店后厂的供应条件与后来批发商直接面向个人销售联系起来。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "09:48-10:43",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "主播介绍一种先按金价和工费成交、再委托加工交付的交易安排。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "12:49-13:49",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者认为代购节省了普通买家的差旅和现场筛选成本。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "13:49-16:48",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "两人讨论渠道缩短后由谁承担质量纠纷，并并列品牌创新和利润受挤压两种判断。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "18:54-19:40",
+          "speaker": "参与者",
+          "type": "prediction",
+          "statement": "参与者推测当金价和工费更透明，珠宝店会更有动力开发能被认出的设计。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "20:49-22:46",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目介绍水贝周边的送检条件，用来解释远程成交如何建立信任。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "23:48-25:18",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "节目描述先识别机会、调查市场、取得资源再执行的路径。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "26:11-29:19",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目从手头资源、可承担的损失和合作关系，讲到利用意外与专注可控行动。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "26:12",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者以手中资源和可承受损失解释另一种做法，先问失败会付出什么。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "29:19-32:09",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "节目设想先找搭档试录，再根据听众反应换方向，也承认尚未遇到需要借危机转型的情境。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "33:57-35:52",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者承认关键因果关系足够清楚时仍可先规划，困难在于事前辨认它。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "据 Podwise 整期转写分段整理，未回听音频。节目转述与数字未经独立核实。",
+      "related_episodes": [],
+      "released_at": "2024-03-27",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/66024a8d1519139e4f9e7e14",
+      "summary": "过去在柜台后面给金店供货的人，拿起手机就能把首饰卖给外地顾客。节目从深圳水贝的集市、前店后厂和珠宝产业集聚讲到直播零售。代购替买家跑柜台，检测机构帮忙解决成色疑虑。出了问题，谁来接下原先由金店承担的售后？\n\n说到现在入行还来不来得及，两人把话题转向创业方法。先找市场再配资源是一条路，拿手里的条件试一次也是一条路。他们用自己办播客的过程逐项检验效果逻辑，还指出有的原则自己尚未用上。",
+      "relations": []
+    },
+    {
+      "id": "xiaoyuzhou:66bb0e3433591c27bebc4bc8",
+      "slug": "xiaoyuzhou-66bb0e3433591c27bebc4bc8",
+      "show_id": "xushi-zhijian",
+      "title": "E041 办卡了解一下？预付式消费的前世今生",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "00:55-02:40",
+          "speaker": "参与者",
+          "type": "personal_testimony",
+          "statement": "一位参与者说身边有店家停业后仍留着联系方式，家人还在商场看到了提醒家长退款的告示。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "04:18-05:10",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "参与者按可用金额、期限或次数区分预付方式，重点讨论购物卡和服务消费。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "08:18-09:50",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "两人设想可兑商品比发出去的券少时，顾客可能在等待退款与换走滞销品之间为难。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "12:54-14:24",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目转述商场促销报道，一对夫妇拿到礼券，却要再掏一笔现金才能把礼券用完。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "20:08-21:38",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "节目提出余额小、追索代价高，碰到门店易主又得弄清谁认这笔旧账。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "24:04-25:40",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目转述日本制度的例子，分别讨论未消费余额的保障和经营权转手后责任的承接。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "27:13-27:58",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者指出设置保证金还得安排收取、保管和动用方式，每一项都需要有人执行。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "31:08-32:40",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者把持续的优惠、专属空间和身份认同都列为顾客办卡时可能期待的回报。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "33:27-34:14",
+          "speaker": "参与者",
+          "type": "personal_testimony",
+          "statement": "一位参与者说，和朋友聚会当场就能用掉大部分充值额时，他才愿意考虑办卡。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "35:57",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者以个人愿意接受的充值优惠举例，把提前付款与履约风险放在一起算。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "36:03",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "同一人随即反问，承诺过大的优惠是否反而值得警惕。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "36:44-38:21",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "两人讨论把员工与组织的关系类比顾客与商家时，顾客并不一定能分享商家成长带来的收益。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "据 Qwen3-ASR 整期转写分段整理，未回听音频。转写未区分发言人。节目转述与数字未经独立核实。节目涉及当时的征求意见稿，不作法律依据。",
+      "related_episodes": [],
+      "released_at": "2024-08-14",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/66bb0e3433591c27bebc4bc8",
+      "summary": "商场电梯口贴了张告示，楼上几家儿童培训机构欠租，卡里还有钱的家长赶紧去退。店家留了电话，钱就能要回来吗？节目顺着这笔没用完的余额，回看从高尔夫会员卡、商场代币券到理发店储值卡的变化。\n\n聊到自己办不办卡，两人的算法很不一样。一个想知道人为什么办了健身年卡却没去，回头还怪自己不够自律。另一个拿起计算器，想算出提前交钱该换多少折扣，算完又嫌肯给这份折扣的店有点可疑。",
+      "relations": []
+    },
+    {
+      "id": "xiaoyuzhou:66dfcfe5ee04007d8873981c",
+      "slug": "xiaoyuzhou-66dfcfe5ee04007d8873981c",
+      "show_id": "xushi-zhijian",
+      "title": "E044 从街头到巷尾：网红街区的人文关怀与商业创新",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "02:38-04:20",
+          "speaker": "参与者",
+          "type": "personal_testimony",
+          "statement": "一位参与者跟着朋友逛过咖啡店、小工厂、美术馆和办公区，回家后才开始琢磨对方征求的经营建议。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "06:03-07:36",
+          "speaker": "参与者",
+          "type": "personal_testimony",
+          "statement": "参观者说店里的手工皂、摆件和露台烟灰缸都能见到咖啡加工留下的材料。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "09:09-10:43",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "两人把限定商品和随展览变化的布置看作专程到店的理由，也提到换装成本。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "13:06-13:56",
+          "speaker": "参与者",
+          "type": "personal_testimony",
+          "statement": "一位参与者说自己想挑画时才发现，不少作品还挂在墙上，却已经有了买家。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "17:56-18:45",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "店家能借用游客对一座城已有的印象，选什么生意也会受到这种期待的约束。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "20:13",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者比较窄巷直接走到对面与宽路需要绕行的体验。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "21:01",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "讨论把两边店铺能否互相带动客流与街区的步行连通性联系起来。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "22:44-24:17",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "节目借《美国大城市的死与生》讨论密集路口如何增加路线选择，又举南锣鼓巷和长安街作对照。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "26:45-27:33",
+          "speaker": "参与者",
+          "type": "reported_claim",
+          "statement": "参与者讲述附近居民投诉后，朋友减少夜间活动，保留安静喝酒聊天的空间，更多尝试展览。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "29:52-31:24",
+          "speaker": "参与者",
+          "type": "personal_testimony",
+          "statement": "一位参与者回忆家乡菜市场里冻鱼可以劈开卖，卖活鱼的摊位却要给水槽加热。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "33:44-35:25",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "两人从活动安排在工作日、美术馆里开瑜伽课，推测经营者也在招呼常住的市民。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "41:46-43:20",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "节目认为单店难以容纳足够丰富的偶遇，整座主题公园又昂贵，街区介于两者之间。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "47:17-48:54",
+          "speaker": "参与者",
+          "type": "participant_view",
+          "statement": "参与者主张客流增长一旦妨碍邻居生活，经营者就要考虑放弃一部分扩张机会。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "据 Qwen3-ASR 整期转写分段整理，未回听音频。转写未区分发言人。节目转述与数字未经独立核实。",
+      "related_episodes": [],
+      "released_at": "2024-09-11",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/66dfcfe5ee04007d8873981c",
+      "summary": "七夕去天津看烟花，朋友领着逛了逛自己在五大道经营的几栋小楼。烘过的咖啡豆成了饮品，剩下的咖啡渣进了手工皂，连露台上的烟灰缸里也铺了一层。朋友问有何建议，来客当时满脑子只惦记晚上的海鲜，回去后却为这几栋楼做了一期节目。\n\n两人沿着游客会走的路，从店里走到街上，再走到附近住户的窗前。隔街的店走过去要多久？邻居嫌晚上吵，活动还办不办？工作日的美术馆里，谁会来上一堂瑜伽课？这些细节决定了游客散去后，街上还有谁愿意来。",
+      "relations": []
+    },
+    {
+      "id": "xiaoyuzhou:6af0b82eb4a4e20202f6bda7",
+      "slug": "xiaoyuzhou-6af0b82eb4a4e20202f6bda7",
+      "show_id": "next-token",
+      "title": "#009 DSH 大肥鱼日活 154 万，AI 游戏软件的网文化",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "04:36-06:29",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者称刷到带有用户上下文的评论，也承认难分辨哪些是人写的。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "07:04-07:45",
+          "speaker": "unknown",
+          "type": "reported_claim",
+          "statement": "参与者转述 DSH 日活 154 万，随后谈及其他产品的付费用户和月活。统计口径混杂，无法直接比较。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "09:19-09:43",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者说两边都用 Electron 和 TypeScript，委托 Codex 迁移比较顺利。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "10:53-11:26",
+          "speaker": "unknown",
+          "type": "prediction",
+          "statement": "有人设想公司可以在通用框架上预装行业插件，像发行 Linux 一样交付工作台。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "15:26-16:50",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "有人建议先让工具进入常用 Agent 的插件商店，提高被调用的机会。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "17:16-18:24",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "有人把渲染框架比作可复用的积木，也有人追问免费调用怎样赚钱。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "23:05-23:33",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者拿换肤和桌宠举例，讨论企业用户不关注的插件为何能给另一群人带来情绪价值。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "24:15-25:20",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "有人嫌审核慢而放弃开发，也有人指出开放发布会增加筛选和安装成本。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "32:05-33:21",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "圆桌把路由器的作用解释为接手人在各项目中寻找合适会话的工作。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "34:57-35:40",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "Cola 一方说能把临时任务的结果收回主会话，多会话之间的协调仍有不足。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "36:24-38:43",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "有人用 Notion 存成果，也有人说把多个工具的对话和产出汇回自己的库。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "41:41-42:37",
+          "speaker": "unknown",
+          "type": "reported_claim",
+          "statement": "圆桌转述数学成绩提升案例，又指出输出长度和关闭思考的对照会影响解释。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "51:09-53:02",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者把社区对数据中心的反应与当地居民承担成本、能否分享收益联系起来。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "58:11-58:45",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者指出功能测试通过仍然回答不了游戏好不好玩。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "59:46-1:00:51",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者认为同质供给增加后，按过去标准做出可玩产品仍难推广，举出网页即玩配合社交传播的路径。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:01:11-1:01:49",
+          "speaker": "unknown",
+          "type": "reported_claim",
+          "statement": "参与者依据模型调研类比网文平台，提出开放发布仍可以限制推荐，并联想到短剧投流。平台规则未核。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:02:33-1:03:27",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者区分供自己、同事使用的小工具和能持续卖给外部客户的产品，把前者大量增加类比为网文供给扩张。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:06:44-1:07:18",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者称团队修改两周后，还是选择了模型最初给出的交互。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:08:47-1:09:24",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "制作者说模型提出三个版本供盲听，自己把音频发给听友选择。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:09:33-1:10:08",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者称制作时间轴时，助手自行找到了电脑里的音频并开始转写，令他不安。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "已通读 SubCast 整期转写，未回听。说话人、产品案例和数字未经独立核实。",
+      "related_episodes": [],
+      "released_at": "2026-11-09",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/6af0b82eb4a4e20202f6bda7",
+      "summary": "DeepSeek Harness 的「大肥鱼」为什么能在开发者圈外流行？有人从桌宠、换肤和二创里看到了答案。标题的 154 万日活来自节目转述，现场拿来比较的还有累计付费用户和月活。\n\n说到 AI 游戏和软件的「网文化」，圆桌认为制作门槛降了，推荐仍然稀缺。另一条线索是自用工具。为一张脸调美颜、为一次录音消回声，可能比做一个能卖给所有人的产品更容易验收。",
+      "relations": [
+        {
+          "id": "audience-reference-point",
+          "evidence": [
+            "23:05-23:33"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xiaoyuzhou:6af9e512fe62f8f52c4ba6fb",
+      "slug": "xiaoyuzhou-6af9e512fe62f8f52c4ba6fb",
+      "show_id": "next-token",
+      "title": "#010 黄仁勋辞职，Fable 杀死比赛，语言即世界",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "04:19-04:28",
+          "speaker": "unknown",
+          "type": "reported_claim",
+          "statement": "圆桌开场提到黄仁勋辞职的消息，未核实。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "09:28-10:34",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者称自己不熟悉游戏布景，模型给出的场景和开场运镜却一次通过。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "10:52-11:40",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "同一项目里，作者反馈打击感不对，模型查阅资料后有所改善，仍有差距。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "13:36-13:58",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者称 Skill 里存有平台限制，游戏从一百多兆压到八兆，在手机上看差别很小。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "20:20-20:40",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者谈的是自己看到的作品审美，也承认身边可能缺少专业艺术从业者。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "21:43-22:35",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "创作者描述了鼠标、水墨、游鱼和龙相互影响的互动效果。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "25:03-25:52",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "一位参与者原先满意的网站，经朋友列出问题再交给模型修改后，自己也觉得好看多了。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "31:56-32:41",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者以价值归零形容同质供给，也区分了自用与对外销售。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "34:57-35:12",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "游戏首发自带流量，玩家还会向原作者要后续关卡。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "37:05-37:16",
+          "speaker": "unknown",
+          "type": "reported_claim",
+          "statement": "圆桌转述开源项目吸引贡献者的经历，复制代码不容易复制协作关系。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "40:55-41:27",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者用 HTML 游戏和机器人控制来解释「语言即世界」。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "43:03-43:19",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "圆桌看重代码动效便于修改和复用。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "49:09-49:27",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者沿用旧 Skill 改录音设备的界面，对新模型交出的方案不满意。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "49:31-49:55",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "有人提议清理旧 Skill，也有人指出新模型省掉的上下文可能是其他模型所需的。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "51:25-51:58",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "讨论把 Skill 当作分发模板、保存偏好和留存查证资料的办法。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "54:31-55:14",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者称 Carbon 在接到参考海外产品的要求后，自行浏览多个站点寻找设计参照。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "56:01-56:46",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "一位参与者说有序列表的格式问题修好了，另一位提到社区对代码能力评价不一。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:03:14-1:03:48",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "圆桌把多次解决小事后用户愿意扩大委托的过程称为信任飞轮。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:04:42-1:05:03",
+          "speaker": "unknown",
+          "type": "reported_claim",
+          "statement": "据转述，助理根据演唱会行程预告嘉宾并提前给出相关视频。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:06:45-1:07:07",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者想找场馆内的活动，助理却推荐了外面的餐厅。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:07:53-1:08:21",
+          "speaker": "unknown",
+          "type": "reported_claim",
+          "statement": "圆桌转述同行者让各自的助理把行程点标在一张地图上。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:11:13-1:11:30",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "圆桌提醒，用户可能忽视备忘录授权涉及的敏感内容。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:16:52-1:17:12",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者主张在任务需要时再索取日历和邮箱等权限。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:19:32-1:20:10",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "圆桌用服饰商品图说明商家在意局部修改时其他细节是否保留。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:28:46-1:29:12",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "节目制作者介绍官网逐字稿按行链接到 B 站和 YouTube 对应时刻。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:29:54-1:30:30",
+          "speaker": "unknown",
+          "type": "reported_claim",
+          "statement": "节目组谈到计划分享检索历史内容并附视频链接的 Skill。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "已通读 SubCast 整期转写，未回听。标题沿用原题。人事消息、模型表现、产品案例与数字未独立核实。",
+      "related_episodes": [],
+      "released_at": "2026-11-16",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/6af9e512fe62f8f52c4ba6fb",
+      "summary": "圆桌用一个动作游戏拆开了几种能力。场景和运镜一次就让作者满意，打击感却要反复调。等到别人也能复刻第一关，玩家找谁要下一关，又成了另一个问题。\n\n后半段把同样的追问带到日常工具里。换模型后，旧提示可能碍事，平台对包体大小的要求依然有效。助理替人办成小事后，用户可能愿意多给权限，也可能忽略授权会暴露什么。结尾，节目组介绍了如何从搜索结果跳回视频里说那句话的地方。",
+      "relations": []
+    },
+    {
+      "id": "xiaoyuzhou:6b00a07b77e5b18a33306fa8",
+      "slug": "xiaoyuzhou-6b00a07b77e5b18a33306fa8",
+      "show_id": "next-token",
+      "title": "#011 Gemini 4 王者归来，GPT 6.2 全网群嘲，WorkBuddy 日活千万",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "04:12-05:02",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者看到社交平台上对 GPT 6.2 的集中批评，自己试用后却觉得尚可，认为发布前的预期影响了评价。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "05:23-06:16",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "有人喜欢 Sol 快速模式处理碎片剪辑时的响应，对另一个档位做出的页面却不满意。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "11:46-12:03",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者指出发布时的高基准分数和用户实际体验可能相差很大。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "12:44-12:59",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "多个模型都能用一句话做出演示后，有人认为只凭一周试用很难判出好坏。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "15:26-17:27",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "一位试用者用松树和中式建筑的单张参考图测试 Astra，称成品可以旋转查看，并区分了物体细节和场景氛围。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "24:52-25:07",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "圆桌认为，读起来像套话的原因之一是反复把同一种句式用在不合适的地方。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "25:32-26:16",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "有人让不同模型读完 Blink 项目后给评价，喜欢其中一份对工程克制和边界的描述，旁人也问这是否只是夸得好听。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "27:58-28:45",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者认为，复现快速变化的动效时，仅靠前后帧推断可能漏掉中间的运动细节。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "36:33-38:18",
+          "speaker": "unknown",
+          "type": "reported_claim",
+          "statement": "圆桌转述 DeepSeek 长会话和用量的变化，并争论普通用户能否顺利转向需要自行配置的工具。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "40:40-40:52",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "讨论者假设大量用户只来领券，用以说明日活不能单独证明忠诚度。节目没有给出领券人数统计。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "43:57-44:16",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "有人建议在自己正在做的项目里记录使用全过程，让读者看见模型的长处与不足。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "47:33-48:32",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者回忆，模型把高光入口放到已有双语字幕旁，用户可以从候选卡片进入预览，再导出片段。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "50:04-51:11",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "讨论中有人提到自动授权后仍频繁弹窗，另有人描述会话中断后需要手动找回旧上下文。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "53:50-54:54",
+          "speaker": "unknown",
+          "type": "reported_claim",
+          "statement": "参与者转述腾讯披露的 WorkBuddy 日活达到千万，随后追问这些用户能否形成习惯并带来收入。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "56:20-56:57",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者说小微的聊天界面让人以为能接着上次谈，自己却找不到此前的对话，也没有得到衔接上文的回答。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "58:35-59:02",
+          "speaker": "unknown",
+          "type": "reported_claim",
+          "statement": "圆桌说明所谈 Muse 规模来自第三方估算，其他渠道可能没有计入。节目中的上调推算没有实测依据。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:02:04-1:02:24",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "有人把三款电钢琴交给助手调研，助手按不需要的功能另荐一款，讲述者说最终买了推荐款。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:06:07-1:06:35",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者说从 Muse 浏览器插件打开聊天时能沿用之前的上下文，还能让助手阅读页面、协助填表。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:07:24-1:07:42",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "有人认为，助手先帮上忙，用户才更愿意补充信息。若初次体验不佳，助手以后能用到的背景也会更少。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:11:13-1:11:49",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "一位参与者在家中不同位置放置温湿度计，发现加湿器自带传感器的读数与房间其他位置差别很大。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:15:12-1:15:44",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者用安排见面地点举例，认为助手可以减少拉群后反复提醒每个人的麻烦。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:20:25-1:21:19",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者认为 WorkBuddy 给混元提供了现成的试用入口，用户做日常任务时可以顺便比较速度与价格。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:28:04-1:28:58",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "买入平板后，有人请 Muse 结合已有的工作和生活习惯寻找用途，得到远程连接电脑和外接显示器的建议。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "已通读 SubCast 转写，未回听。用户规模、产品版本和财报均为节目转述，领券人数是假设。试用表现未经独立复现。",
+      "related_episodes": [],
+      "released_at": "2026-11-22",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/6b00a07b77e5b18a33306fa8",
+      "summary": "标题说 GPT 6.2「全网群嘲」，圆桌上却有人很喜欢 Sol 的快速模式。剪碎片视频时，他看重响应速度。另一位试用者拿一张松树和古建筑的图片做参考，更关心转到背面以后，枝干和屋檐还能不能看。把任务说清楚，几个人看似矛盾的评价就容易理解了。\n\n谈到 Gemini 4，最具体的例子来自一款已经有人在用的播客软件。开发者只提了几句话，模型把「高光」入口放在原来的双语字幕旁，选中卡片就能预览和导出。有人赞赏它读懂了项目，也有人遇到工具半途报错，新会话接不上旧进度。\n\nWorkBuddy 的「千万日活」在节目里有两种读法。有人追问其中多少人会反复用它做事，也有人看重它能让用户顺手试到新模型。到了个人助手，大家谈起挑电钢琴、在浏览器里接着聊和安排见面。用户愿意告诉助手多少自己的事，取决于它上回帮了什么忙。",
+      "relations": []
+    },
+    {
+      "id": "xiaoyuzhou:6b0c596e4f8498e1dc599fad",
+      "slug": "xiaoyuzhou-6b0c596e4f8498e1dc599fad",
+      "show_id": "next-token",
+      "title": "#012 黎曼猜想与文明升维；从 MAGI 到字节小豆，中国 AI 的供应链优势",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "11:21-11:46",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者认为，模型更新很快，医学实验和数学成果转化仍有各自的周期。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "14:25-14:52",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者回忆维护旧项目时精简交接文档，把 AGENTS.md 缩到一页，称这次工作没受影响。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "17:06-17:38",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "有人请模型继续改进 Mac 软件海报工具，模型添加了勾选应用并生成 Homebrew 安装脚本的功能。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "23:29-27:46",
+          "speaker": "unknown",
+          "type": "reported_claim",
+          "statement": "圆桌借关于黎曼猜想的未核消息讨论形式化验证和人类理解的距离，并把汇集跨领域知识称作「文明升维」。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "28:56-30:26",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者借《赡养上帝》追问，如果系统的使用者逐渐丧失理解和维修能力，出故障时谁能接手？",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "41:37-41:47",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "一位参与者称，两款编程表现相近的模型在同一游戏中的最高分相差约三倍。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "42:39-43:28",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者说，使用 DeepSeek 的 Agent 先在自由模式练了三局，后来又在判断无法突破此前最高分时提前结束一局。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "44:53-45:10",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "有人担心高分策略可以复制。另一方说打榜每天换种子，同一天可以反复挑战。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "55:15-57:38",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者对比了只在聊天框输出结果和在长任务进行中仍能随时询问进度的使用体验。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:02:00-1:02:27",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者认为 MAGI-2 在复杂打斗、人物表演上还有不足，但长提示词方便 Agent 描述镜头。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:03:52-1:04:14",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "讲述者修过插件后，通过 MCP 和 CLI 测试 MAGI-2，让 Agent 取回生成结果再自行修改。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:07:29-1:08:43",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "圆桌把国内视频模型、创作者、分发和消费场景比作供应链，以 LibTV 帮助 MAGI-2 触达用户、并发迅速吃紧为例。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:12:20-1:14:03",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者建议给创作者额度或分成，并单独签订数据协议，取得有代表性的创作案例。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:17:47-1:18:11",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "有人用字节小豆查去天津的车票时收到杭盖乐队的演出推荐，将其归因于抖音偏好。实际数据来源未核。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:20:38-1:21:43",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "另一位参与者说小豆最初推荐的机场和时段不合适，补充航站楼与直飞偏好后才得到合用的方案。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:23:47-1:23:57",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "同一家庭里，一人给小豆开位置权限而未开健康权限，另一人的选择恰好相反。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:25:38-1:26:17",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者回忆，助手从收藏过的探店视频中整理出餐馆和推荐菜，方便比对哪家离自己最近。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:34:59-1:35:10",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "聊到黑五软件折扣时，参与者提出自己实现功能，或用 Mole 等开源工具替代清理软件。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "已通读本期 SubCast 转写，未回听音频。发言按参与者记录，科学进展、产品表现和市场消息未独立核实。",
+      "related_episodes": [],
+      "released_at": "2026-11-30",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/6b0c596e4f8498e1dc599fad",
+      "summary": "模型更新很快，医学实验、产业应用和人的工作习惯能跟上吗？谈到黎曼猜想，有人把 AI 汇集多领域知识的能力称作「文明升维」。也有人追问，如果人能验证结果，却越来越难理解推导，下一代还能接着做研究吗？节目关于证明进展的说法未经核实。\n\n参与者还拿两件事试模型。一件是做出有连贯镜头的 3D 演示，另一件是让 Agent 玩游戏，看它会不会先练习、何时放弃一局。冲到最高分和按要求打完每一局，可能得出不同的评价。\n\n后半场聊中国 AI 的供应链优势。按圆桌的说法，MAGI-2 接入 LibTV，能直接接触已有的创作者和他们的制作流程。字节小豆把内容收藏、位置和本地服务连起来，能帮人从看过的探店视频里找餐馆，订机票时却未必知道用户愿意去哪个机场。两段讨论最后都落到了数据上。创作者愿意拿什么案例换取分成？用户愿意给助手开哪些权限？",
+      "relations": []
+    },
+    {
+      "id": "xiaoyuzhou:6b0fdc498b841ef58e50e6d9",
+      "slug": "xiaoyuzhou-6b0fdc498b841ef58e50e6d9",
+      "show_id": "next-token",
+      "title": "年终总结2：AI 奇点已过？Agent、中美模型与人类的下一步 | S10E38",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "01:00-01:17",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者介绍自己与 Cola、Bilink 的创业经历，讨论有产品供给方的视角。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "01:48-02:34",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "主理人说剪辑、处理和发布都有 AI 帮忙，自己原先不敢想能每周做一期。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "02:37-03:46",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "嘉宾自述用助手处理投诉邮件，保险公司同意退款后仍要求本人签字和领取支票。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "06:05-07:00",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "嘉宾反思同样的工具也让竞争者提速，自己能做出来还不足以证明拥有稀缺能力。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "09:52-10:33",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "有人质疑普通人是否需要助手，另一方用订票、订酒店和协调日程所耗的时间回应。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "10:50-11:25",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "有人把直接付费与逐步建立委托关系分开，用点餐和订票举例。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "11:31-11:56",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者用口味、出发机场和航班偏好说明多次委托可能积累的上下文。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "14:00-14:54",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "试用者说 Muse 从旧邮件推测自己与节目有关，开始主动推荐选题。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "15:02-15:38",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "另一位参与者说身边的负面经历让自己暂时没有授权邮箱和 Slack。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "16:19-16:46",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者说自己按助手找到的场次前往现场，才发现信息有误。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "16:57-18:00",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "一位参与者用相近的订票需求比较两个助手，发现报价币种和数据覆盖有差异。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "21:55-22:25",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "嘉宾用持续在线、能够主动联系用户两点描述想要的个人助手。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "24:11-25:05",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "一位参与者说自己照着提示部署，排查复制和配置问题后第二天才装好。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "27:32-28:00",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "嘉宾说自己让 Grok Bot 跟踪版本，看到后续更新里多了旅行、航班和购物服务。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "28:13-29:00",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "被追问依据时，嘉宾把已经跨过拐点的判断称为信仰。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "33:00-34:29",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "嘉宾从代码绘图和做演示文稿推想通用模型将覆盖更多创作任务。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "37:02-38:44",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "嘉宾认为能用的模型如果大幅降价，原有的交易方式也可能改变。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "40:49-41:43",
+          "speaker": "unknown",
+          "type": "reported_claim",
+          "statement": "嘉宾讨论 DeepSeek Harness 在不同群体里的传播，明确把日活数字称作估计。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "43:30-44:53",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "嘉宾自述在常规任务、审美要求、本地知识和订阅余量之间做取舍。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "45:33-46:12",
+          "speaker": "unknown",
+          "type": "prediction",
+          "statement": "一方预计两种资源的约束会使进展暂时放缓。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "47:33-49:00",
+          "speaker": "unknown",
+          "type": "prediction",
+          "statement": "另一方认为效率进步可能缓解资源约束，质疑按当前价格外推未来价值。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "50:07-50:47",
+          "speaker": "unknown",
+          "type": "reported_claim",
+          "statement": "嘉宾转述一家公司做出自用工具后想对外销售的故事，追问潜在客户为什么不自己做。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "51:37-52:48",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "嘉宾设想软件成为接触客户的途径，用户可能为后续服务和使用量付费。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "55:00-56:55",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "主理人把每周帮听众回顾上周动态看成一项持续服务，随后讨论过程与结果。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:00:44-1:01:23",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "有人期待 AI 增加个人可以支配的时间，另一方追问现有分配方式能否让普通人也受益。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "已通读 SubCast 整期转写，未回听。说话人、产品案例和数字未经独立核实。",
+      "related_episodes": [],
+      "released_at": "2026-12-02",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/6b0fdc498b841ef58e50e6d9",
+      "summary": "《科技早知道》邀请 Next Token 的两位主理人回顾这一年。AI 帮忙剪片和发布，让周更视频播客变得可行。可换到订票、约饭，有人愿意交出更多上下文，有人连邮箱都还没接。省下时间、愿意委托、愿意付费，在现场得到的是不同答案。\n\n谈到模型发展，嘉宾把「已经跨过奇点」称作自己的信仰。对于算力会不会长期短缺，现场也有相反的推断。节目的最后，大家谈到做软件还能卖什么，以及工作省下来的时间能否变成普通人可以支配的时间。",
+      "relations": []
+    },
+    {
+      "id": "xiaoyuzhou:6b15ae988b841ef58e578cb6",
+      "slug": "xiaoyuzhou-6b15ae988b841ef58e578cb6",
+      "show_id": "next-token",
+      "title": "#013 平台向 Agent 要增量，硬件靠 AI 补生态，再聊 Instinct",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "01:11-01:32",
+          "speaker": "unknown",
+          "type": "reported_claim",
+          "statement": "片头补充说明称，录制次日抖音 CLI 的大部分权限被收回，DeepSeek 也撤回了相关表述。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "04:05-04:33",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者说录制当天在开放平台看到工具说明并试用，提到评论、发视频和搜索等功能，社交功能仍有限制。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "08:41-09:14",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "有人认为传统用户和访问时间增长有限，平台开放接口是想吸引新增的 Agent 流量。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "11:28-12:11",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "圆桌用抖音 CLI 举例，区分说明工具用法的 Skill 和能在服务端执行鉴权的连接器。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "13:17-14:03",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "一位创作者迟迟没发布剪辑 Skill，担心投入的经验难以获得回报，讨论中有人提出保留服务端执行的做法。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "20:39-21:30",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者提醒开发者区分直接调用模型和调用已有 Agent，不同工具对接入方式的支持有差异。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "30:09-30:41",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "有人回忆剪播客时，预期约二十分钟的任务有时跑了两三个小时，期间难以分辨任务在推进还是在等待。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "33:12-33:36",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "开发截图应用时，参与者怀疑响应慢要换语言，助手判断是具体缺陷并给出修复。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "33:56-34:32",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "一位参与者把规划、执行和审查交给三个模型，理由包括规划时用量小，执行后仍需检查错误。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "44:46-45:23",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "一位参与者说，看到模型在自己不会制作但懂得欣赏的游戏领域交出成品，开始怀疑个人品味能带来多少优势。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "48:43-49:04",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "一位开发者介绍接入语音识别、语音合成、搜索和文字识别时共用一把 API Key 的体验。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "51:45-52:20",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者把四人播客片段交给 Seed Audio 做英文配音，觉得情绪和音色很贴近原片，口型没有对齐。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "54:09-54:44",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "有人用静态图、代码特效和生成的声音做广播漫剧，省去直接生成整段视频的步骤。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:02:30-1:02:48",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "有人试着把一段英文技术访谈翻成中文，发现显卡和算法的专有名词仍然妨碍理解。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:06:56-1:08:13",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者认可部分 3D 演示的效果，也有人更在意普通工作要等多久，质疑用演示代表日常任务。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:16:48-1:17:42",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者回忆 PICO 试戴较轻，还体验了他人用 Unity 做的手势交互演示。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:20:11-1:20:48",
+          "speaker": "unknown",
+          "type": "reported_claim",
+          "statement": "参与者转述朋友使用 PICO CLI 给自己生成应用的经历，并提出硬件发售时就提供开发入口的想法。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:21:03-1:21:30",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "有人认为，早期用户自己做应用能缓解新硬件发售时缺少软件的难题。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:24:52-1:25:11",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "有人提议让各自的 Instinct 在同一张网页上同步工作，对方当时并不认同这种协作方式。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:27:54-1:28:42",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "几人比对约录制时收到的消息，发现助手转述了地址提示，收信一侧还结合既往对话补了地图。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:29:01-1:29:31",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者愿意交出异步确认时间等目标明确的事务，想保留和朋友闲聊的乐趣。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:34:27-1:35:16",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "有人认为游戏生产加快后，平台要处理的难题会更多落在筛选与分发上。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:44:42-1:45:08",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者说把 MyGo 的仓库地址交给助手后，很快做出了一个小应用，未展示对复杂项目的验证。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "已通读 SubCast 转写，未回听。片头更正与正片一并保留，平台权限、开源政策和产品表现未独立核实。",
+      "related_episodes": [],
+      "released_at": "2026-12-07",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/6b15ae988b841ef58e578cb6",
+      "summary": "录制当天，参与者还在兴奋地聊用抖音 CLI 搜视频、查评论和分析账号数据。片头却补了一条更正，称次日大部分权限就收回了，DeepSeek 也撤回了有关开源策略的表述。平台想从 Agent 那里得到新流量，开发者得考虑这些权限能维持多久。\n\n开放工具还有另一种用途。新头显刚上市，应用少，PICO 用户已经在试着用 AI 给自己做应用。圆桌还分享了拆开规划、执行与审查的编程习惯，以及给四人播客配英文对白、用静态图和音效做广播漫剧的经历。\n\n聊到 Instinct，几位主理人拿约录制的消息一对，才发现一句带着火气的「不是去过吗？」到了另一端，变成了提醒对方可以再问地址，收信人还拿到了地图。把时间地点敲定，能省去反复翻群聊的功夫。朋友在群里闲聊，乐趣就在来回说话本身。",
+      "relations": [
+        {
+          "id": "platform-entry-and-control",
+          "evidence": [
+            "01:11-01:32",
+            "08:41-09:14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xiaoyuzhou:6b1ec5ec8b841ef58e632236",
+      "slug": "xiaoyuzhou-6b1ec5ec8b841ef58e632236",
+      "show_id": "next-token",
+      "title": "#014 视频模型迎来大降价，AI 助理明年必有一战",
+      "published_at": null,
+      "featured": false,
+      "topics": [],
+      "related_posts": [],
+      "recommendation": "",
+      "thoughts": "",
+      "evidence": [
+        {
+          "timestamp": "04:49",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "一位参与者回忆，以前如果没有持续的短剧制作需求，很难说服自己给视频生成充那么多钱。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "07:41-08:20",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "试用 MAGI 时，一位参与者发现抽象形容词有时适得其反，转而描述画面、景别和运镜。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "08:51-09:35",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者先把火柴人打怪的动画录成视频，再加四张参考图控制人物、场景和爆炸效果，文字指令只剩几行。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "13:00-13:31",
+          "speaker": "unknown",
+          "type": "reported_claim",
+          "statement": "圆桌转述 Higgsfield 团队寻找热门内容、复现效果并组织分发的做法，未核实内部流程。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "14:32-14:49",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "一位参与者回忆，曾花约 800 元生成不到 20 条视频，估计其中只有 3 条能用。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "16:14-17:13",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "有人建议把 Agent 调用、查看结果、反馈和再编辑的过程纳入视频模型评测。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "19:35-20:33",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者比较了拆分和重组画面元素的便利性，以及沿用旧提示词得到的画面美感，两项标准未必指向同一个工具。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "28:30-29:02",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "有人觉得现有工具足以画图标，另一人举出闹钟曲线突出的例子，后来指定使用 Lucide 图标库。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "33:12-33:45",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "有人提出把设计经验或精选素材做成需要授权的服务，供企业按次调用。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "35:08-36:29",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者认为，客户可能愿意为专业人士筛选结果、把能力集中在一个具体问题上而付费。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "39:36-40:11",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者试着让本地模型实时转写广播，再把英文翻成中文，区别于直接翻译已有字幕。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "43:10-43:19",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "有人说精简提示词给出了删去约三万行代码的改动，当时仍在测试，尚未决定采用。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "46:18-47:05",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者说夜间任务用尽额度后自动切换模型，接手者改动了先前的工作。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "48:43-49:21",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "优化网站时，有人发现首页多了介绍内容，另一人发现新增页面留错邮箱，直到邮件寄给同事才知道。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "50:47-51:37",
+          "speaker": "unknown",
+          "type": "reported_claim",
+          "statement": "参与者转述把缓存放在 SSD 后，依靠批量读取和提前预测所需数据来减少等待的思路。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "56:15-56:40",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "一位带过团队的参与者让新研发先去运维和技术支持各两周，另一位回忆转岗后先做客服。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "58:40-59:31",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "参与者希望用本地模型处理简单任务，先替换敏感信息，降低写作时把私人资料带到公开网页的风险。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:08:05-1:08:53",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "有人收到一封 Gmail 邮件后被三个助手同时提醒，圆桌因此讨论跨助手的记忆协调。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:09:47-1:10:15",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "参与者提醒 Instinct 腾讯会议有命令行工具后，助手安装工具并请用户授权，之后可以使用。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:14:27",
+          "speaker": "unknown",
+          "type": "prediction",
+          "statement": "有人预测 2027 年个人助手会成为竞争重点。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:15:23-1:16:38",
+          "speaker": "unknown",
+          "type": "personal_testimony",
+          "statement": "有人使用小豆时需在多个飞书组织和个人身份之间选择，选错后要重新登录并输入邀请码。",
+          "status": "unverified"
+        },
+        {
+          "timestamp": "1:31:06-1:31:49",
+          "speaker": "unknown",
+          "type": "participant_view",
+          "statement": "有人设想让助手组合跟练片段，另有人提议练完再看动作反馈，以免实时提醒分散注意力。",
+          "status": "unverified"
+        }
+      ],
+      "verification": "unverified",
+      "verification_note": "已通读 SubCast 转写，未回听。用量与效果来自个人试用，价格、厂商动向和性能数字未独立核实，2027 年的判断属于预测。",
+      "related_episodes": [],
+      "released_at": "2026-12-14",
+      "listen_url": "https://www.xiaoyuzhoufm.com/episode/6b1ec5ec8b841ef58e632236",
+      "summary": "花了约 800 元，生成不到 20 条视频，最后觉得能用的可能只有 3 条。这个自述把视频降价的意义讲得很具体。多试几次变得负担得起，但要做出想要的动作，有人先写了段火柴人动画，录下来，再配四张图给模型参考。圆桌由此聊到设计师还能卖什么。有人看重替客户做选择的能力，也有人提醒，客户自己得先有一门能赚钱的生意。\n\n中段从实时字幕、代码精简和个人网站改版聊到推理成本。有人让模型优化网站评分，意外多出一页，连联系邮箱都写错了。另一些讨论落在团队怎么协作，以及本地小模型适合接手哪些工作。\n\n几位参与者看好 2027 年的个人助手。可当一封邮件引来三个助手同时提醒，用户更需要它们共用记忆、分清谁该行动。一个助手在提示后装好腾讯会议工具，等用户授权才办成事。另一个在登录时就让人从十几个组织里选账号。两段经历说出了这场竞争中最容易卡住的一步。",
+      "relations": []
+    }
+  ]
+}

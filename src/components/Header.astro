@@ -1,212 +1,171 @@
 ---
-import Hr from "./Hr.astro";
-import IconX from "@/assets/icons/IconX.svg";
 import IconMoon from "@/assets/icons/IconMoon.svg";
 import IconSearch from "@/assets/icons/IconSearch.svg";
-import IconRss from "@/assets/icons/IconRss.svg";
-import IconArchive from "@/assets/icons/IconArchive.svg";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
-import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
-import LinkButton from "./LinkButton.astro";
+import CommandPalette from "./CommandPalette.astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
+import { listeningCopy } from "@/data/listeningCopy";
 import { SITE } from "@/config";
+import { getLanguagePaths } from "@/i18n/paths";
 import { getLangFromUrl, t } from "@/i18n/utils";
 
 const { pathname } = Astro.url;
 const lang = getLangFromUrl(pathname);
-const logo = SITE.logo;
-
-// Remove trailing slash from current pathname if exists
-const currentPath =
-  pathname.endsWith("/") && pathname !== "/" ? pathname.slice(0, -1) : pathname;
-
-// Get path without language prefix for language switcher
-const pathWithoutLang = currentPath.replace(new RegExp(`^/${lang}`), '') || '/';
-
-const isActive = (path: string) => {
-  const currentPathArray = currentPath.split("/").filter(p => p.trim());
-  const pathArray = path.split("/").filter(p => p.trim());
-
-  return currentPath === path || currentPathArray[1] === pathArray[1];
-};
+const [, , currentSection] = pathname.split("/");
+const activePage = Astro.props.activeNav ?? currentSection;
+const languagePaths = await getLanguagePaths(pathname);
+const links = [
+  { path: "posts", label: t(lang, "nav.posts") },
+  { path: "projects", label: t(lang, "nav.projects") },
+  { path: "listening", label: listeningCopy[lang].nav },
+  { path: "uses", label: t(lang, "nav.uses") },
+  { path: "about", label: t(lang, "nav.about") },
+];
 
 export interface Props {
-  activeNav?: "home" | "posts" | "tags" | "about" | "archives" | "search";
+  activeNav?: string;
 }
-
-const { activeNav } = Astro.props;
 ---
 
-<header>
+<header class="site-header">
   <a
     id="skip-to-content"
     href="#main-content"
-    class="absolute start-16 -top-full z-50 bg-background px-3 py-2 text-accent backdrop-blur-lg transition-all focus:top-4"
+    class="bg-background text-accent absolute start-4 -top-full z-50 px-3 py-2 focus:top-4"
   >
-    {t(lang, 'nav.skip_to_content')}
+    {t(lang, "nav.skip_to_content")}
   </a>
-  <div
-    id="nav-container"
-    class="mx-auto flex max-w-app flex-col items-center justify-between sm:flex-row"
-  >
-    <div
-      id="top-nav-wrap"
-      class="relative flex w-full items-baseline justify-between bg-background p-4 sm:items-center sm:py-6"
+  <div class="site-header-inner">
+    <a
+      class="terminal-brand"
+      href={lang === "zh" ? "/" : "/en/"}
+      aria-label="YANG"
     >
+      yang<span>@</span>ly85<span>:~$</span>
+    </a>
+    <nav aria-label={t(lang, "nav.main_navigation")}>
+      {
+        links.map(({ path, label }) => (
+          <a
+            href={`/${lang}/${path}/`}
+            aria-current={activePage === path ? "true" : undefined}
+          >
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="site-controls">
       <a
-        href={`/${lang}/`}
-        class="absolute inline-flex items-center gap-2 py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"
+        href={`/${lang}/search/`}
+        class="site-control"
+        aria-label={t(lang, "nav.search")}
+        title={t(lang, "nav.search")}
       >
-        {
-          logo?.src && (
-            <img
-              src={logo.src}
-              alt={logo.alt ?? ""}
-              width={logo.width ?? 28}
-              height={logo.height ?? 28}
-              class="site-logo size-7 shrink-0 sm:size-8"
-              decoding="async"
-              aria-hidden="true"
-            />
-          )
-        }
-        <span>{SITE.i18n[lang].title}</span>
+        <IconSearch class="size-4" />
       </a>
-      <nav
-        id="nav-menu"
-        class="flex w-full flex-col items-center sm:ms-2 sm:flex-row sm:justify-end sm:space-x-4 sm:py-0"
-      >
-        <button
-          id="menu-btn"
-          class="focus-outline self-end p-2 sm:hidden"
-          aria-label={t(lang, 'nav.open_menu')}
-          aria-expanded="false"
-          aria-controls="menu-items"
-        >
-          <IconX id="close-icon" class="hidden" />
-          <IconMenuDeep id="menu-icon" />
-        </button>
-        <ul
-          id="menu-items"
-          class:list={[
-            "mt-4 grid w-44 grid-cols-2 place-content-center gap-2",
-            "[&>li>a]:block [&>li>a]:px-4 [&>li>a]:py-3 [&>li>a]:text-center [&>li>a]:font-medium [&>li>a]:hover:text-accent sm:[&>li>a]:px-2 sm:[&>li>a]:py-1",
-            "hidden",
-            "sm:mt-0 sm:flex sm:w-auto sm:gap-x-5 sm:gap-y-0",
-          ]}
-        >
-          <li class="col-span-2">
-            <a href={`/${lang}/posts`} class:list={{ "active-nav": activeNav === "posts" || isActive(`/${lang}/posts`) }}>
-              {t(lang, 'nav.posts')}
-            </a>
-          </li>
-          <li class="col-span-2">
-            <a href={`/${lang}/tags`} class:list={{ "active-nav": activeNav === "tags" || isActive(`/${lang}/tags`) }}>
-              {t(lang, 'nav.tags')}
-            </a>
-          </li>
-          <li class="col-span-2">
-            <a href={`/${lang}/about`} class:list={{ "active-nav": activeNav === "about" || isActive(`/${lang}/about`) }}>
-              {t(lang, 'nav.about')}
-            </a>
-          </li>
-          {
-            SITE.showArchives && (
-              <li class="col-span-2">
-                <LinkButton
-                  href={`/${lang}/archives`}
-                  class:list={[
-                    "focus-outline flex justify-center p-3 sm:p-1",
-                    {
-                      "active-nav [&>svg]:stroke-accent": activeNav === "archives" || isActive(`/${lang}/archives`),
-                    },
-                  ]}
-                  ariaLabel={t(lang, 'nav.archives')}
-                  title={t(lang, 'nav.archives')}
-                >
-                  <IconArchive class="hidden sm:inline-block" />
-                  <span class="sm:sr-only">{t(lang, 'nav.archives')}</span>
-                </LinkButton>
-              </li>
-            )
-          }
-          <li class="col-span-1 flex items-center justify-center">
-            <LinkButton
-              href={`/${lang}/rss.xml`}
-              class:list={[
-                "focus-outline flex p-3 sm:p-1",
-                { "[&>svg]:stroke-accent": isActive(`/${lang}/rss.xml`) },
-              ]}
-              ariaLabel={t(lang, 'rss.title')}
-              title={t(lang, 'rss.title')}
-            >
-              <IconRss />
-              <span class="sr-only">{t(lang, 'rss.title')}</span>
-            </LinkButton>
-          </li>
-          <li class="col-span-1 flex items-center justify-center">
-            <LinkButton
-              href={`/${lang}/search`}
-              class:list={[
-                "focus-outline flex p-3 sm:p-1",
-                { "[&>svg]:stroke-accent": activeNav === "search" || isActive(`/${lang}/search`) },
-              ]}
-              ariaLabel={t(lang, 'nav.search')}
-              title={t(lang, 'nav.search')}
-            >
-              <IconSearch />
-              <span class="sr-only">{t(lang, 'nav.search')}</span>
-            </LinkButton>
-          </li>
-          {
-            SITE.lightAndDarkMode && (
-              <li class="col-span-1 flex items-center justify-center">
-                <button
-                  id="theme-btn"
-                  class="focus-outline relative size-12 p-4 sm:size-8 hover:[&>svg]:stroke-accent"
-                  title={t(lang, 'nav.toggle_theme')}
-                  aria-label="auto"
-                  aria-live="polite"
-                >
-                  <IconMoon class="absolute top-[50%] left-[50%] -translate-[50%] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-                  <IconSunHigh class="absolute top-[50%] left-[50%] -translate-[50%] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
-                </button>
-              </li>
-            )
-          }
-          <li class="col-span-1 flex items-center justify-center">
-            <LanguageSwitcher currentLang={lang} currentPath={pathWithoutLang} />
-          </li>
-        </ul>
-      </nav>
+      {
+        SITE.lightAndDarkMode && (
+          <button
+            id="theme-btn"
+            class="site-control"
+            title={t(lang, "nav.toggle_theme")}
+            aria-label={t(lang, "nav.toggle_theme")}
+          >
+            <IconMoon class="size-4 dark:hidden" />
+            <IconSunHigh class="hidden size-4 dark:block" />
+          </button>
+        )
+      }
+      <CommandPalette {lang} {links} {languagePaths} />
+      <LanguageSwitcher currentLang={lang} {languagePaths} />
     </div>
   </div>
-  <Hr />
 </header>
 
-<script>
-  function toggleNav() {
-    const menuBtn = document.querySelector("#menu-btn") as HTMLElement | null;
-    const menuItems = document.querySelector("#menu-items") as HTMLElement | null;
-    const menuIcon = document.querySelector("#menu-icon") as HTMLElement | null;
-    const closeIcon = document.querySelector("#close-icon") as HTMLElement | null;
-
-    if (!menuBtn || !menuItems || !menuIcon || !closeIcon) return;
-
-    menuBtn.addEventListener("click", () => {
-      const openMenu = menuBtn.getAttribute("aria-expanded") === "true";
-
-      menuBtn.setAttribute("aria-expanded", openMenu ? "false" : "true");
-      menuBtn.setAttribute("aria-label", openMenu ? menuBtn.dataset.openLabel || "Open Menu" : menuBtn.dataset.closeLabel || "Close Menu");
-
-      menuItems.classList.toggle("hidden");
-      menuIcon.classList.toggle("hidden");
-      closeIcon.classList.toggle("hidden");
-    });
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
   }
-
-  toggleNav();
-
-  // Runs on view transitions navigation
-  document.addEventListener("astro:after-swap", toggleNav);
-</script>
+  .site-header-inner {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 0.75rem 1rem;
+  }
+  .terminal-brand,
+  nav {
+    font-family: var(--font-mono);
+  }
+  .terminal-brand {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .terminal-brand span,
+  nav a:hover,
+  nav a[aria-current] {
+    color: var(--accent);
+  }
+  nav {
+    display: flex;
+    justify-content: end;
+    gap: clamp(0.55rem, 2vw, 1rem);
+    font-size: 0.875rem;
+  }
+  nav a {
+    padding-block: 0.35rem;
+  }
+  nav a[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+  }
+  .site-controls {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+  }
+  .site-control {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+  }
+  .site-control:hover {
+    color: var(--accent);
+  }
+  @media (min-width: 60rem) {
+    .site-header-inner {
+      padding-inline: 2rem;
+    }
+  }
+  @media (max-width: 23rem) {
+    nav {
+      font-size: 0.77rem;
+    }
+    .terminal-brand {
+      font-size: 0.875rem;
+    }
+    .site-controls :global(#lang-btn svg) {
+      display: none;
+    }
+  }
+  @media (max-width: 48rem) {
+    .site-header-inner {
+      grid-template-columns: 1fr auto;
+      gap: 0.35rem 0.5rem;
+    }
+    nav {
+      grid-area: 2 / 1 / auto / -1;
+      justify-content: start;
+      gap: clamp(0.65rem, 3vw, 1.25rem);
+      flex-wrap: wrap;
+    }
+  }
+</style>

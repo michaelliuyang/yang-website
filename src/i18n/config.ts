@@ -5,18 +5,18 @@
 
 export const languages = {
   zh: {
-    code: 'zh',
-    name: '中文',
-    dir: 'ltr',
+    code: "zh",
+    name: "中文",
+    dir: "ltr",
   },
   en: {
-    code: 'en',
-    name: 'English',
-    dir: 'ltr',
+    code: "en",
+    name: "English",
+    dir: "ltr",
   },
 } as const;
 
-export const defaultLang = 'zh' as const;
+export const defaultLang = "zh" as const;
 
 export type Lang = keyof typeof languages;
 
@@ -24,11 +24,11 @@ export type Lang = keyof typeof languages;
  * i18n 路由配置
  */
 export const i18nConfig = {
-  strategy: 'prefix' as const, // 所有语言都使用路径前缀
-  defaultLang: 'zh' as const,
-  locales: ['zh', 'en'] as const,
+  strategy: "prefix" as const, // 所有语言都使用路径前缀
+  defaultLang: "zh" as const,
+  locales: ["zh", "en"] as const,
   routing: {
-    fallback: '/zh/', // 根路径重定向目标
+    fallback: "/zh/", // 根路径重定向目标
   },
 };
 

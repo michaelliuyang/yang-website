@@ -82,13 +82,13 @@ As AI takes on more execution work, human value will continue to concentrate on 
 In the AI coding era, engineers are moving through three clear transitions:
 
 1. From code producer to closed-loop designer  
-Core shift: from "how to write" to "what should be written and what should not."
+   Core shift: from "how to write" to "what should be written and what should not."
 
 2. From task executor to solution designer  
-Core shift: from "doing it manually" to "defining rules so AI can execute reliably."
+   Core shift: from "doing it manually" to "defining rules so AI can execute reliably."
 
 3. From feature implementer to quality gatekeeper  
-Core shift: from "done is enough" to "defining what good actually means."
+   Core shift: from "done is enough" to "defining what good actually means."
 
 This is not a downgrade. It is a return to the essence of engineering: programmers are not typists; they are problem solvers for complex systems.
 

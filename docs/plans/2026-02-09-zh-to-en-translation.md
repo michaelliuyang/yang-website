@@ -11,6 +11,7 @@
 ### Task 1: Translate `my-2022.md`
 
 **Files:**
+
 - Create: `src/data/blog/en/my-2022.md`
 - Read: `src/data/blog/zh/my-2022.md`
 
@@ -29,6 +30,7 @@ Run: `rg -n "^---|^#|^##|^###" src/data/blog/en/my-2022.md`
 **Step 4: Commit**
 
 Run:
+
 ```bash
 git add src/data/blog/en/my-2022.md
 git commit -m "feat: add en translation for my-2022"
@@ -37,6 +39,7 @@ git commit -m "feat: add en translation for my-2022"
 ### Task 2: Translate `my-subscription-services.md`
 
 **Files:**
+
 - Create: `src/data/blog/en/my-subscription-services.md`
 - Read: `src/data/blog/zh/my-subscription-services.md`
 
@@ -55,6 +58,7 @@ Run: `rg -n "^---|^#|^##|^###" src/data/blog/en/my-subscription-services.md`
 **Step 4: Commit**
 
 Run:
+
 ```bash
 git add src/data/blog/en/my-subscription-services.md
 git commit -m "feat: add en translation for my-subscription-services"
@@ -63,6 +67,7 @@ git commit -m "feat: add en translation for my-subscription-services"
 ### Task 3: Translate `as-leader-how-to-manage-agile.md`
 
 **Files:**
+
 - Create: `src/data/blog/en/as-leader-how-to-manage-agile.md`
 - Read: `src/data/blog/zh/as-leader-how-to-manage-agile.md`
 
@@ -81,6 +86,7 @@ Run: `rg -n "^---|^#|^##|^###" src/data/blog/en/as-leader-how-to-manage-agile.md
 **Step 4: Commit**
 
 Run:
+
 ```bash
 git add src/data/blog/en/as-leader-how-to-manage-agile.md
 git commit -m "feat: add en translation for as-leader-how-to-manage-agile"
@@ -89,6 +95,7 @@ git commit -m "feat: add en translation for as-leader-how-to-manage-agile"
 ### Task 4: Translate `ai-copilot.md`
 
 **Files:**
+
 - Create: `src/data/blog/en/ai-copilot.md`
 - Read: `src/data/blog/zh/ai-copilot.md`
 
@@ -107,6 +114,7 @@ Run: `rg -n "^---|^#|^##|^###" src/data/blog/en/ai-copilot.md`
 **Step 4: Commit**
 
 Run:
+
 ```bash
 git add src/data/blog/en/ai-copilot.md
 git commit -m "feat: add en translation for ai-copilot"
@@ -115,6 +123,7 @@ git commit -m "feat: add en translation for ai-copilot"
 ### Task 5: Translate `my-2023.md`
 
 **Files:**
+
 - Create: `src/data/blog/en/my-2023.md`
 - Read: `src/data/blog/zh/my-2023.md`
 
@@ -133,6 +142,7 @@ Run: `rg -n "^---|^#|^##|^###" src/data/blog/en/my-2023.md`
 **Step 4: Commit**
 
 Run:
+
 ```bash
 git add src/data/blog/en/my-2023.md
 git commit -m "feat: add en translation for my-2023"
@@ -141,6 +151,7 @@ git commit -m "feat: add en translation for my-2023"
 ### Task 6: Translate `zootopia-2-harmony-cost.md`
 
 **Files:**
+
 - Create: `src/data/blog/en/zootopia-2-harmony-cost.md`
 - Read: `src/data/blog/zh/zootopia-2-harmony-cost.md`
 
@@ -159,6 +170,7 @@ Run: `rg -n "^---|^#|^##|^###" src/data/blog/en/zootopia-2-harmony-cost.md`
 **Step 4: Commit**
 
 Run:
+
 ```bash
 git add src/data/blog/en/zootopia-2-harmony-cost.md
 git commit -m "feat: add en translation for zootopia-2-harmony-cost"
@@ -167,6 +179,7 @@ git commit -m "feat: add en translation for zootopia-2-harmony-cost"
 ### Task 7: Translate `how-to-support-service-from-cloud-computing.md`
 
 **Files:**
+
 - Create: `src/data/blog/en/how-to-support-service-from-cloud-computing.md`
 - Read: `src/data/blog/zh/how-to-support-service-from-cloud-computing.md`
 
@@ -185,6 +198,7 @@ Run: `rg -n "^---|^#|^##|^###" src/data/blog/en/how-to-support-service-from-clou
 **Step 4: Commit**
 
 Run:
+
 ```bash
 git add src/data/blog/en/how-to-support-service-from-cloud-computing.md
 git commit -m "feat: add en translation for how-to-support-service-from-cloud-computing"
@@ -193,6 +207,7 @@ git commit -m "feat: add en translation for how-to-support-service-from-cloud-co
 ### Task 8: Translate `ai-what-changed.md`
 
 **Files:**
+
 - Create: `src/data/blog/en/ai-what-changed.md`
 - Read: `src/data/blog/zh/ai-what-changed.md`
 
@@ -211,6 +226,7 @@ Run: `rg -n "^---|^#|^##|^###" src/data/blog/en/ai-what-changed.md`
 **Step 4: Commit**
 
 Run:
+
 ```bash
 git add src/data/blog/en/ai-what-changed.md
 git commit -m "feat: add en translation for ai-what-changed"
@@ -219,6 +235,7 @@ git commit -m "feat: add en translation for ai-what-changed"
 ### Task 9: Translate `free-diagramming-tools-for-engineers.md`
 
 **Files:**
+
 - Create: `src/data/blog/en/free-diagramming-tools-for-engineers.md`
 - Read: `src/data/blog/zh/free-diagramming-tools-for-engineers.md`
 
@@ -237,6 +254,7 @@ Run: `rg -n "^---|^#|^##|^###" src/data/blog/en/free-diagramming-tools-for-engin
 **Step 4: Commit**
 
 Run:
+
 ```bash
 git add src/data/blog/en/free-diagramming-tools-for-engineers.md
 git commit -m "feat: add en translation for free-diagramming-tools-for-engineers"
@@ -245,6 +263,7 @@ git commit -m "feat: add en translation for free-diagramming-tools-for-engineers
 ### Task 10: Translate `plan-poker.md`
 
 **Files:**
+
 - Create: `src/data/blog/en/plan-poker.md`
 - Read: `src/data/blog/zh/plan-poker.md`
 
@@ -263,6 +282,7 @@ Run: `rg -n "^---|^#|^##|^###" src/data/blog/en/plan-poker.md`
 **Step 4: Commit**
 
 Run:
+
 ```bash
 git add src/data/blog/en/plan-poker.md
 git commit -m "feat: add en translation for plan-poker"
@@ -271,6 +291,7 @@ git commit -m "feat: add en translation for plan-poker"
 ### Task 11: Translate `my-2024.md`
 
 **Files:**
+
 - Create: `src/data/blog/en/my-2024.md`
 - Read: `src/data/blog/zh/my-2024.md`
 
@@ -289,6 +310,7 @@ Run: `rg -n "^---|^#|^##|^###" src/data/blog/en/my-2024.md`
 **Step 4: Commit**
 
 Run:
+
 ```bash
 git add src/data/blog/en/my-2024.md
 git commit -m "feat: add en translation for my-2024"
@@ -297,6 +319,7 @@ git commit -m "feat: add en translation for my-2024"
 ### Task 12: Translate `how-to-handle-online-defects.md`
 
 **Files:**
+
 - Create: `src/data/blog/en/how-to-handle-online-defects.md`
 - Read: `src/data/blog/zh/how-to-handle-online-defects.md`
 
@@ -315,6 +338,7 @@ Run: `rg -n "^---|^#|^##|^###" src/data/blog/en/how-to-handle-online-defects.md`
 **Step 4: Commit**
 
 Run:
+
 ```bash
 git add src/data/blog/en/how-to-handle-online-defects.md
 git commit -m "feat: add en translation for how-to-handle-online-defects"
@@ -323,6 +347,7 @@ git commit -m "feat: add en translation for how-to-handle-online-defects"
 ### Task 13: Translate `how-to-understand-userstory.md`
 
 **Files:**
+
 - Create: `src/data/blog/en/how-to-understand-userstory.md`
 - Read: `src/data/blog/zh/how-to-understand-userstory.md`
 
@@ -341,6 +366,7 @@ Run: `rg -n "^---|^#|^##|^###" src/data/blog/en/how-to-understand-userstory.md`
 **Step 4: Commit**
 
 Run:
+
 ```bash
 git add src/data/blog/en/how-to-understand-userstory.md
 git commit -m "feat: add en translation for how-to-understand-userstory"
@@ -349,6 +375,7 @@ git commit -m "feat: add en translation for how-to-understand-userstory"
 ### Task 14: Translate `aigc-share.md`
 
 **Files:**
+
 - Create: `src/data/blog/en/aigc-share.md`
 - Read: `src/data/blog/zh/aigc-share.md`
 
@@ -367,6 +394,7 @@ Run: `rg -n "^---|^#|^##|^###" src/data/blog/en/aigc-share.md`
 **Step 4: Commit**
 
 Run:
+
 ```bash
 git add src/data/blog/en/aigc-share.md
 git commit -m "feat: add en translation for aigc-share"
@@ -375,6 +403,7 @@ git commit -m "feat: add en translation for aigc-share"
 ### Task 15: Translate `my-2025.md`
 
 **Files:**
+
 - Create: `src/data/blog/en/my-2025.md`
 - Read: `src/data/blog/zh/my-2025.md`
 
@@ -393,6 +422,7 @@ Run: `rg -n "^---|^#|^##|^###" src/data/blog/en/my-2025.md`
 **Step 4: Commit**
 
 Run:
+
 ```bash
 git add src/data/blog/en/my-2025.md
 git commit -m "feat: add en translation for my-2025"
@@ -401,6 +431,7 @@ git commit -m "feat: add en translation for my-2025"
 ### Task 16: Translate `what-is-tariff.md`
 
 **Files:**
+
 - Create: `src/data/blog/en/what-is-tariff.md`
 - Read: `src/data/blog/zh/what-is-tariff.md`
 
@@ -419,6 +450,7 @@ Run: `rg -n "^---|^#|^##|^###" src/data/blog/en/what-is-tariff.md`
 **Step 4: Commit**
 
 Run:
+
 ```bash
 git add src/data/blog/en/what-is-tariff.md
 git commit -m "feat: add en translation for what-is-tariff"
@@ -427,6 +459,7 @@ git commit -m "feat: add en translation for what-is-tariff"
 ### Task 17: Final consistency pass
 
 **Files:**
+
 - Read: `src/data/blog/en/*.md`
 
 **Step 1: Check for missing frontmatter fields**
@@ -440,6 +473,7 @@ Run: `rg -n "^tags:" -n src/data/blog/en/*.md`
 **Step 3: Commit any small fixes (if needed)**
 
 Run:
+
 ```bash
 git add src/data/blog/en/*.md
 git commit -m "chore: polish en translations"

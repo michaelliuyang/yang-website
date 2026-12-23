@@ -15,7 +15,9 @@ export const getStaticPaths = (async ({ paginate }) => {
   const paths = [];
 
   for (const lang of i18nConfig.locales) {
-    const posts = await getSortedPosts(lang as Lang);
+    const posts = (await getSortedPosts(lang as Lang)).sort(
+      (a, b) => b.data.pubDatetime.getTime() - a.data.pubDatetime.getTime(),
+    );
 
     const paginatedPosts = paginate(posts, {
       pageSize: SITE.postPerPage,
@@ -32,17 +34,53 @@ const { lang } = Astro.params;
 const { page } = Astro.props;
 
 const pageTitle = SITE.i18n[lang as Lang].title;
+const yearFormat = new Intl.DateTimeFormat("en", {
+  year: "numeric",
+  timeZone: SITE.timezone,
+});
+const postsByYear = new Map<string, typeof page.data>();
+for (const post of page.data) {
+  const year = yearFormat.format(post.data.pubDatetime);
+  const group = postsByYear.get(year) ?? [];
+  group.push(post);
+  postsByYear.set(year, group);
+}
 ---
 
-<Layout title={`${t(lang as Lang, 'nav.posts')} | ${pageTitle}`}>
+<Layout title={`${t(lang as Lang, "nav.posts")} | ${pageTitle}`}>
   <Header activeNav="posts" />
   <Main
-    pageTitle={t(lang as Lang, 'nav.posts')}
-    pageDesc={t(lang as Lang, 'pages.posts.description')}
+    pageTitle={t(lang as Lang, "nav.posts")}
+    pageDesc={t(lang as Lang, "pages.posts.description")}
   >
-    <ul>
-      {page.data.map((post) => <Card {...post} lang={lang as Lang} />)}
-    </ul>
+    <div class="mb-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+      <a href={`/${lang}/tags/`} class="text-accent hover:underline"
+        >{t(lang as Lang, "nav.tags")}</a
+      >
+      {
+        SITE.showArchives && (
+          <a href={`/${lang}/archives/`} class="text-accent hover:underline">
+            {t(lang as Lang, "nav.archives")}
+          </a>
+        )
+      }
+      <a href={`/${lang}/search/`} class="text-accent hover:underline"
+        >{t(lang as Lang, "nav.search")}</a
+      >
+      <a href={`/${lang}/rss.xml`} class="text-accent hover:underline">RSS</a>
+    </div>
+    {
+      [...postsByYear].map(([year, posts]) => (
+        <div class="mt-8 border-t pt-3">
+          <h2 class="font-mono text-sm font-semibold text-secondary">{year}</h2>
+          <ul>
+            {posts.map((post) => (
+              <Card {...post} lang={lang as Lang} variant="h3" />
+            ))}
+          </ul>
+        </div>
+      ))
+    }
   </Main>
 
   <Pagination {page} />

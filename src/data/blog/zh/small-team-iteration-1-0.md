@@ -11,6 +11,7 @@ tags:
   - 研发效能
 description: You can’t manage what you don’t measure. &#
 ---
+
 > You can’t manage what you don’t measure. – Peter Drucker\
 > 你如果无法度量它，就无法管理它。
 
@@ -49,7 +50,7 @@ description: You can’t manage what you don’t measure. &#
 
 「 需求评审 ➡️ 设计评审 ➡️ 研发实现 ➡️ 测试 ➡️ 验收 ➡️ 发布 ➡️ 后评估 」
 
-为了让产品和研发过程可视化，更加可控，信息互通，我们采用***4个看板***模型进行敏捷管理实践，看板名称和功能如下：
+为了让产品和研发过程可视化，更加可控，信息互通，我们采用**_4个看板_**模型进行敏捷管理实践，看板名称和功能如下：
 
 > 公开需求看板（Kanban Board）
 
@@ -98,7 +99,7 @@ description: You can’t manage what you don’t measure. &#
 - 内部（基于产品规划 / 其他）
 - 用户使用体验
 
-客户成功同学、销售同学或者其他干系人，都可以在这个看板内，提交公开需求，产品同学会过滤、调研，转化为产品需求，到产品需求池内，下面是***公开需求看板***，卡片的内容主要包含了：需求描述、公开需求来源、报告人、经办人
+客户成功同学、销售同学或者其他干系人，都可以在这个看板内，提交公开需求，产品同学会过滤、调研，转化为产品需求，到产品需求池内，下面是**_公开需求看板_**，卡片的内容主要包含了：需求描述、公开需求来源、报告人、经办人
 
 <figure class="wp-block-image size-large">
 <img src="https://r2.ly85.dev/small-team-iteration-1-05.jpg" title="公开需求看板" decoding="async" alt="公开需求看板" />
@@ -121,14 +122,12 @@ description: You can’t manage what you don’t measure. &#
 古语云：师出有名，需求的提出也是如此，为了让研发同学知道需求的重要和紧急程度，需求等级划分是特别需要的一件事情。
 
 - 产品需求等级划分
-
   - P0：紧急任务，必须穷尽所能，最短时间完成；可以调人支援，可以停止其他项目，需要加班
   - P1：非常重要任务，有Deadline，并且不可以Delay；如遇到P0，那么就需要加班保证P1的Deadline
   - P2：重要、有影响力的任务，有Deadline，如遇到P0和P1，可以顺延（应该是大部分任务）
   - P3：锦上添花的正常任务，优先级最低
 
 - 技术需求等级划分
-
   - T0：重大性能和漏洞，需要加班加点进行修复
   - T1：扩展性和性能风险问题，一般是单独任务进行修复
   - T2：设计或者一般性能缺陷，一般是随着迭代进行相关改进
@@ -157,7 +156,7 @@ PM和研发同学，通过PRD的方式进行沟通和交流，研发同学最终
 
 > 技术需求管理（需求看板）
 
-类似数据结构的变更、技术架构的改进，比如：更换配置中心为Apollo，这类需要简称技术需求，其数据显示和看板功能，和产品需求基本一致，也显示在***需求看板***内，看板如下：
+类似数据结构的变更、技术架构的改进，比如：更换配置中心为Apollo，这类需要简称技术需求，其数据显示和看板功能，和产品需求基本一致，也显示在**_需求看板_**内，看板如下：
 
 <figure class="wp-block-image size-large">
 <img src="https://r2.ly85.dev/small-team-iteration-1-08.jpg" title="技术需求看板" decoding="async" alt="技术需求看板" />
@@ -177,13 +176,13 @@ PM和研发同学，通过PRD的方式进行沟通和交流，研发同学最终
 - 产品需求
 - 技术需求
 
-对于此类任务管理，我们使用的看板是***任务效能看板***。在开始之前，我们需要在Backlog内，拖动需要进行迭代的技术需求或产品需求，如下图：
+对于此类任务管理，我们使用的看板是**_任务效能看板_**。在开始之前，我们需要在Backlog内，拖动需要进行迭代的技术需求或产品需求，如下图：
 
 <figure class="wp-block-image size-large">
 <img src="https://r2.ly85.dev/small-team-iteration-1-09.jpg" title="Backlog" decoding="async" alt="Backlog" />
 </figure>
 
-然后，以产品需求和技术需求为父任务，在***需求看板***内，创建子任务，界面如下：
+然后，以产品需求和技术需求为父任务，在**_需求看板_**内，创建子任务，界面如下：
 
 <figure class="wp-block-image size-large">
 <img src="https://r2.ly85.dev/small-team-iteration-1-10.jpg" title="创建子任务" decoding="async" alt="创建子任务" />
@@ -209,7 +208,7 @@ RD & QA & FE，在每天下班前，填写其任务的工作量即可达到任�
 
 # 测试BUG管理（BUG看板）
 
-在Sprint中产生的BUG都会显示在***BUG看板***中，工作流主要是打开 ➡️ 处理中 ➡️ 已解决 ➡️ 已关闭，如下图：
+在Sprint中产生的BUG都会显示在**_BUG看板_**中，工作流主要是打开 ➡️ 处理中 ➡️ 已解决 ➡️ 已关闭，如下图：
 
 <figure class="wp-block-image size-large">
 <img src="https://r2.ly85.dev/small-team-iteration-1-13.jpg" title="BUG看板" decoding="async" alt="BUG看板" />

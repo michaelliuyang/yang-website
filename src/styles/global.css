@@ -5,21 +5,23 @@
 
 :root,
 html[data-theme="light"] {
-  --background: #fdfdfd;
+  --background: #f6f6f4;
   --foreground: #282728;
-  --accent: #006cac;
+  --accent: #14723a;
+  --secondary: #535956;
   --muted: #e6e6e6;
-  --border: #ece9e9;
+  --border: #dcdcd8;
   --logo-bg: transparent;
   --logo-border: transparent;
 }
 
 html[data-theme="dark"] {
-  --background: #212737;
-  --foreground: #eaedf3;
-  --accent: #ff6b01;
-  --muted: #343f60;
-  --border: #ab4b08;
+  --background: #0d0e0f;
+  --foreground: #e6e6e3;
+  --accent: #4ade80;
+  --secondary: #a4aaa6;
+  --muted: #272b2a;
+  --border: #373b39;
   --logo-bg: #f7f8fb;
   --logo-border: #e1e5ee;
 }
@@ -28,6 +30,7 @@ html[data-theme="dark"] {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
+  --color-secondary: var(--secondary);
   --color-muted: var(--muted);
   --color-border: var(--border);
 }
@@ -42,7 +45,7 @@ html[data-theme="dark"] {
     @apply overflow-y-scroll scroll-smooth;
   }
   body {
-    @apply flex min-h-svh flex-col bg-background font-mono text-foreground selection:bg-accent/75 selection:text-background;
+    @apply flex min-h-svh flex-col bg-background font-sans text-foreground selection:bg-accent/75 selection:text-background;
   }
   a,
   button {
@@ -76,4 +79,28 @@ html[data-theme="dark"] {
 /* Anything that has been anchored to should have extra scroll margin */
 :target {
   scroll-margin-block: 1rem;
+}
+
+.personal-page {
+  width: 100%;
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 6vw, 3.5rem) 1rem 2rem;
+}
+
+.personal-page h1 {
+  font-size: clamp(1.9rem, 5vw, 2.5rem);
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.personal-page h1 span {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 400;
+}
+
+.personal-intro {
+  margin-block: 0.75rem 1.5rem;
+  color: var(--secondary);
 }

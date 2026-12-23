@@ -49,11 +49,10 @@ Bito AI是一个通用AI助手，开发者可以向它提出任何技术问题�
 ### 使用
 
 - Youtube视频
-
   - [https://www\.youtube\.com/@bitoai/featured](https://www.youtube.com/@bitoai/featured)
   - [https://www\.youtube\.com/watch?v=q42hqwT\-jsg](https://www.youtube.com/watch?v=q42hqwT-jsg)
-- 文档介绍
 
+- 文档介绍
   - [https://docs\.bito\.ai/getting\-started/bito\-ai\-examples](https://docs.bito.ai/getting-started/bito-ai-examples)
 
 ## Github Copilot（官网：Copilot）
@@ -68,7 +67,6 @@ GitHub Copilot为开发者提供了非常有价值的代码自动完成与生成
 
 - [IDEA插件](https://plugins.jetbrains.com/plugin/17718-github-copilot)
 - VS Code插件
-
   - [Copilot](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot)
   - [Copilot Labs（对话助手）](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-labs)
 

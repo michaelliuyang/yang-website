@@ -1,0 +1,43 @@
+---
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import { SITE } from "@/config";
+import { personal } from "@/data/personal";
+import { i18nConfig } from "@/i18n/config";
+import { t } from "@/i18n/utils";
+import Layout from "@/layouts/Layout.astro";
+
+export function getStaticPaths() {
+  return i18nConfig.locales.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const project = personal[lang].projects;
+const title = t(lang, "nav.projects");
+---
+
+<Layout
+  title={`${title} | ${SITE.i18n[lang].title}`}
+  description={project.intro}
+>
+  <Header />
+  <main id="main-content" class="personal-page">
+    <h1><span aria-hidden="true">~/</span>{title}</h1>
+    <p class="personal-intro">{project.intro}</p>
+    <article class="border-y py-5" aria-labelledby="project-title">
+      <div
+        class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"
+      >
+        <h2 id="project-title" class="text-lg font-semibold">
+          {project.title}
+        </h2>
+        <span
+          class="text-secondary rounded border px-2 py-0.5 font-mono text-xs"
+          >{project.status}</span
+        >
+      </div>
+      <p class="text-secondary mt-2">{project.description}</p>
+    </article>
+  </main>
+  <Footer />
+</Layout>

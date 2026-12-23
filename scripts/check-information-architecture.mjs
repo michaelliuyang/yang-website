@@ -5,58 +5,21 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 const blogDir = path.join(rootDir, "src", "data", "blog");
-const aboutZhPath = path.join(rootDir, "src", "data", "about", "zh.md");
-const aboutEnPath = path.join(rootDir, "src", "data", "about", "en.md");
 const constantsPath = path.join(rootDir, "src", "constants.ts");
 
-const canonicalTagsByLang = {
-  zh: new Set([
-    "AI",
-    "AI Coding",
-    "Agent",
-    "研发管理",
-    "工程规范",
-    "研发效能",
-    "SaaS",
-    "知识管理",
-    "个人总结",
-    "思考",
-  ]),
-  en: new Set([
-    "AI",
-    "AI Coding",
-    "Agent",
-    "Engineering Management",
-    "Engineering Standards",
-    "Engineering Productivity",
-    "SaaS",
-    "Knowledge Management",
-    "Personal Review",
-    "Thinking",
-  ]),
+const tagNames = JSON.parse(
+  fs.readFileSync(path.join(rootDir, "src/data/tagNames.json"), "utf8"),
+);
+const aboutHeadings = {
+  zh: ["最近在做什么", "我长期思考的问题", "工作之外", "从这里开始", "找到我"],
+  en: [
+    "What I’m working on",
+    "Questions I keep coming back to",
+    "Outside work",
+    "Start here",
+    "Find me",
+  ],
 };
-
-const requiredAboutSnippets = [
-  "我是 YANG，教育 SaaS 产品研发负责人。长期关注复杂业务系统、研发协作、AI Coding 和个人知识系统。",
-  "我写作的重点不是工具教程，而是：AI 如何进入真实工作流，如何改变研发体系，以及个人如何把经验沉淀成可复用资产。",
-  "## 我能帮你理解或解决什么问题",
-  "## 你可以从这里开始",
-  "### 如果你关心 AI Coding",
-  "### 如果你是研发负责人",
-  "### 如果你关心个人系统",
-  "### 如果你只是想了解我",
-];
-
-const requiredAboutEnSnippets = [
-  "I'm YANG, Head of R&D for an education SaaS product. I focus on complex business systems, engineering collaboration, AI Coding, and personal knowledge systems.",
-  "My writing is not centered on tool tutorials. It is about how AI enters real workflows, how it changes engineering systems, and how individuals can turn experience into reusable assets.",
-  "## What I Can Help You Understand or Solve",
-  "## Start Here",
-  "### If You Care About AI Coding",
-  "### If You Lead Engineering Teams",
-  "### If You Care About Personal Systems",
-  "### If You Just Want to Know Me",
-];
 
 function readFrontmatter(filePath) {
   const content = fs.readFileSync(filePath, "utf8");
@@ -100,7 +63,32 @@ function parseTags(frontmatter) {
 }
 
 const errors = [];
-for (const [lang, canonicalTags] of Object.entries(canonicalTagsByLang)) {
+for (const [lang, headings] of Object.entries(aboutHeadings)) {
+  const canonicalTags = new Set(tagNames.map((pair) => pair[lang]));
+  if (canonicalTags.has(undefined) || canonicalTags.size !== tagNames.length) {
+    errors.push("Missing or duplicate tag translation for " + lang);
+  }
+  const aboutPath = "src/data/about/" + lang + ".md";
+  const about = fs.readFileSync(path.join(rootDir, aboutPath), "utf8");
+  const sections = about.split(/^## /m).slice(1);
+  for (const heading of headings) {
+    const section = sections.find((text) => text.startsWith(heading + "\n"));
+    if (!section?.slice(heading.length).trim()) {
+      errors.push(aboutPath + ": missing or empty section " + heading);
+    }
+  }
+  for (const route of [
+    "projects",
+    "listening",
+    "uses",
+    "coffee-bean",
+    "posts",
+  ]) {
+    if (!about.includes("](/" + lang + "/" + route + "/")) {
+      errors.push(aboutPath + ": missing localized link to " + route);
+    }
+  }
+
   const langBlogDir = path.join(blogDir, lang);
   const blogFiles = fs
     .readdirSync(langBlogDir)
@@ -113,33 +101,19 @@ for (const [lang, canonicalTags] of Object.entries(canonicalTagsByLang)) {
     const tags = parseTags(frontmatter);
 
     if (tags.length === 0) {
-      errors.push(`src/data/blog/${lang}/${fileName}: tags should not be empty`);
+      errors.push(
+        `src/data/blog/${lang}/${fileName}: tags should not be empty`,
+      );
       continue;
     }
 
     for (const tag of tags) {
       if (!canonicalTags.has(tag)) {
         errors.push(
-          `src/data/blog/${lang}/${fileName}: non-canonical tag "${tag}"`
+          `src/data/blog/${lang}/${fileName}: non-canonical tag "${tag}"`,
         );
       }
     }
-  }
-}
-
-const aboutZh = fs.readFileSync(aboutZhPath, "utf8");
-
-for (const snippet of requiredAboutSnippets) {
-  if (!aboutZh.includes(snippet)) {
-    errors.push(`src/data/about/zh.md: missing snippet "${snippet}"`);
-  }
-}
-
-const aboutEn = fs.readFileSync(aboutEnPath, "utf8");
-
-for (const snippet of requiredAboutEnSnippets) {
-  if (!aboutEn.includes(snippet)) {
-    errors.push(`src/data/about/en.md: missing snippet "${snippet}"`);
   }
 }
 

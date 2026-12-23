@@ -1,0 +1,230 @@
+---
+import { Image } from "astro:assets";
+import portrait from "@/assets/coffee-bean/portrait.webp";
+import nap from "@/assets/coffee-bean/nap.webp";
+import smile from "@/assets/coffee-bean/smile.webp";
+import door from "@/assets/coffee-bean/door.webp";
+import paw from "@/assets/coffee-bean/paw.webp";
+import sun from "@/assets/coffee-bean/sun.webp";
+import type { Lang } from "@/i18n/config";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const zh = lang === "zh";
+const album = zh ? "咖啡豆的日常" : "Everyday moments";
+const photos = [
+  {
+    image: portrait,
+    date: "2023.12",
+    zh: "趴在垫子上，一脸认真地看着我",
+    en: "A very serious look from the cushion",
+  },
+  {
+    image: nap,
+    date: "2023.07",
+    zh: "副驾上的小瞌睡虫",
+    en: "Asleep in the passenger seat",
+  },
+  {
+    image: smile,
+    date: "2024.02",
+    zh: "笑得眼睛都眯起来了",
+    en: "A big grin with his eyes squeezed shut",
+  },
+  {
+    image: door,
+    date: "2025.04",
+    zh: "站在门口，仰着头看我",
+    en: "Looking up at me by the door",
+  },
+  {
+    image: paw,
+    date: "2025.09",
+    zh: "一只爪子搭上了桌沿",
+    en: "One paw on the edge of the table",
+  },
+  {
+    image: sun,
+    date: "2026.01",
+    zh: "和小球一起晒太阳",
+    en: "A patch of sunshine and a little ball",
+  },
+];
+---
+
+<coffee-album class="block border-y">
+  <div
+    class="story grid items-center gap-5 py-7 sm:grid-cols-[1fr_36%] sm:gap-8"
+  >
+    <slot />
+    <a href={portrait.src} data-date={photos[0].date} aria-haspopup="dialog">
+      <Image src={portrait} width={600} loading="eager" alt={photos[0][lang]} />
+    </a>
+  </div>
+  <section class="max-w-none border-t px-0 py-6">
+    <div class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+      <h2 class="text-lg font-semibold">
+        <span class="text-accent font-mono" aria-hidden="true">## </span>{album}
+      </h2>
+      <span class="text-secondary font-mono text-xs">2023 — 2026</span>
+    </div>
+    <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+      {
+        photos.slice(1).map((photo, i) => (
+          <a
+            href={photo.image.src}
+            data-date={photo.date}
+            aria-haspopup="dialog"
+            class:list={[i === 0 && "nap col-span-2 sm:row-span-2"]}
+          >
+            <Image
+              src={photo.image}
+              width={i === 0 ? 720 : 400}
+              alt={photo[lang]}
+            />
+          </a>
+        ))
+      }
+    </div>
+  </section>
+  <dialog aria-label={album}>
+    <div class="flex items-center justify-between font-mono text-sm">
+      <span data-position></span>
+      <form method="dialog">
+        <button aria-label={zh ? "关闭" : "Close"} class="text-3xl">×</button>
+      </form>
+    </div>
+    <img alt="" />
+    <div class="mt-2 flex items-center justify-between gap-2">
+      <button data-prev aria-label={zh ? "上一张" : "Previous photo"}>←</button>
+      <p aria-live="polite" class="text-center text-sm"></p>
+      <button data-next aria-label={zh ? "下一张" : "Next photo"}>→</button>
+    </div>
+  </dialog>
+</coffee-album>
+
+<script>
+  class CoffeeAlbum extends HTMLElement {
+    connectedCallback() {
+      const links = [
+        ...this.querySelectorAll<HTMLAnchorElement>("a[data-date]"),
+      ];
+      const dialog = this.querySelector("dialog")!;
+      const image = dialog.querySelector("img")!;
+      const label = dialog.querySelector("[data-position]")!;
+      const caption = dialog.querySelector("p")!;
+      let index = 0;
+      function show(i: number) {
+        index = (i + links.length) % links.length;
+        const link = links[index];
+        image.src = link.href;
+        image.alt = link.querySelector("img")!.alt;
+        label.textContent = `${link.dataset.date} · ${index + 1} / ${links.length}`;
+        caption.textContent = image.alt;
+      }
+      links.forEach((link, i) => {
+        link.onclick = (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+            return;
+          event.preventDefault();
+          show(i);
+          dialog.showModal();
+        };
+      });
+      dialog.querySelector<HTMLButtonElement>("[data-prev]")!.onclick = () =>
+        show(index - 1);
+      dialog.querySelector<HTMLButtonElement>("[data-next]")!.onclick = () =>
+        show(index + 1);
+      dialog.onkeydown = (event) => {
+        if (event.key === "ArrowLeft") show(index - 1);
+        if (event.key === "ArrowRight") show(index + 1);
+      };
+      dialog.onclick = (event) => {
+        if (event.target === dialog) dialog.close();
+      };
+      let startX = 0;
+      image.ontouchstart = (event) => {
+        startX = event.touches[0].clientX;
+      };
+      image.ontouchend = (event) => {
+        const dx = event.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+      };
+    }
+  }
+  customElements.define("coffee-album", CoffeeAlbum);
+</script>
+
+<style>
+  a {
+    position: relative;
+    display: block;
+    cursor: zoom-in;
+    border-radius: 0.6rem;
+    overflow: hidden;
+    background: var(--muted);
+    aspect-ratio: 1;
+  }
+  a:hover {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  a img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .story a {
+    aspect-ratio: 4 / 5;
+  }
+  .nap img {
+    object-position: center 57%;
+  }
+  @media (max-width: 39.99rem) {
+    .story a {
+      aspect-ratio: 1;
+    }
+    .story img {
+      object-position: center 25%;
+    }
+    .nap {
+      aspect-ratio: 4 / 3;
+    }
+    .nap img {
+      object-position: center 65%;
+    }
+  }
+  dialog {
+    margin: auto;
+    background: transparent;
+    color: white;
+    width: min(92vw, 61dvh);
+    max-height: 96dvh;
+  }
+  dialog::backdrop {
+    background: rgb(5 7 6 / 94%);
+  }
+  dialog img {
+    width: 100%;
+    max-height: calc(96dvh - 7.5rem);
+    object-fit: contain;
+    border-radius: 0.45rem;
+    touch-action: pan-y pinch-zoom;
+  }
+  button {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 1.5rem;
+    border-radius: 50%;
+  }
+  button:hover {
+    background: #ffffff20;
+  }
+  :global(html:has(coffee-album dialog[open])) {
+    overflow: hidden;
+  }
+</style>
