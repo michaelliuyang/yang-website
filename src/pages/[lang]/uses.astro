@@ -3,7 +3,14 @@ import Toolbox from "@/assets/images/toolbox.svg";
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
 import { SITE } from "@/config";
-import { agents, connected, everyday, cli } from "@/data/tools";
+import {
+  agents,
+  development,
+  knowledge,
+  everyday,
+  terminal,
+  cli,
+} from "@/data/tools";
 import { i18nConfig } from "@/i18n/config";
 import { t } from "@/i18n/utils";
 import Layout from "@/layouts/Layout.astro";
@@ -16,63 +23,31 @@ const { lang } = Astro.params;
 const title = t(lang, "nav.uses");
 const text = {
   zh: {
-    intro: "在 Mac 上写代码、整理听记、起草文章，我常用这些工具。",
+    intro: "我和 AI Agent 一起用的工具。",
+    development: "设计与开发",
+    knowledge: "知识与写作",
     external: "在新标签页打开",
-    agents: "AI Agent",
-    connected: "Agent 可调用",
     daily: "日常工具",
-    article: "我对 AI Coding 的思考",
-    post: "ai-coding-engneer-core-competitiveness",
-    workflow: "播客工作流",
-    listening: "声迹听记",
   },
   en: {
-    intro:
-      "The Mac tools I use to write code, take podcast notes and draft articles.",
+    intro: "How I work with AI agents on my Mac.",
+    development: "Design and development",
+    knowledge: "Notes and writing",
     external: "Opens in a new tab",
-    agents: "AI agents",
-    connected: "Tools my agents can use",
     daily: "Everyday apps",
-    article: "My take on AI coding",
-    post: "ai-coding-core-competitiveness",
-    workflow: "Podcast workflow",
-    listening: "Soundmarks",
   },
 }[lang];
 
 const groups = [
-  {
-    id: "agents",
-    title: text.agents,
-    tools: agents,
-    size: 64,
-    grid: "gap-3 sm:grid-cols-2",
-  },
-  {
-    id: "connected",
-    title: text.connected,
-    tools: connected,
-    size: 48,
-    grid: "gap-x-6 gap-y-5 sm:grid-cols-2",
-  },
-  {
-    id: "daily",
-    title: text.daily,
-    tools: everyday,
-    size: 52,
-    grid: "grid-cols-2 gap-x-2 gap-y-6 text-center sm:grid-cols-4",
-  },
-  {
-    id: "cli",
-    title: "CLI",
-    tools: cli,
-    size: 0,
-    grid: "terminal gap-4 rounded-lg p-5 sm:grid-cols-3",
-  },
+  { kind: "agents", title: "AI Agents", tools: agents },
+  { kind: "apps", title: text.development, tools: development },
+  { kind: "apps", title: text.knowledge, tools: knowledge },
+  { kind: "daily", title: text.daily, tools: everyday },
+  { kind: "terminal", title: "CLI", tools: cli },
 ];
 ---
 
-<Layout title={`${title} | ${SITE.i18n[lang].title}`} description={text.intro}>
+<Layout title={title + " | " + SITE.i18n[lang].title} description={text.intro}>
   <Header />
   <main id="main-content" class="personal-page">
     <div class="mb-6 flex items-center justify-between gap-4">
@@ -85,19 +60,30 @@ const groups = [
 
     {
       groups.map((group) => (
-        <section>
-          <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
-            <h2>{group.title}</h2>
-            {group.id === "agents" && (
-              <a
-                class="text-accent text-sm"
-                href={`/${lang}/posts/${text.post}/`}
-              >
-                {text.article} →
-              </a>
-            )}
-          </div>
-          <ul class:list={["grid", group.id, group.grid]}>
+        <section class={group.kind}>
+          <h2 class:list={[group.kind === "agents" && "sr-only"]}>
+            {group.title}
+          </h2>
+          {group.kind === "terminal" && (
+            <a
+              class="tool shell"
+              id={terminal.id}
+              href={terminal.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                class="icon"
+                src="/assets/tools/kaku.png"
+                alt=""
+                width="32"
+                height="32"
+              />
+              {terminal.name} <span aria-hidden="true">↗</span>
+              <span class="sr-only"> ({text.external})</span>
+            </a>
+          )}
+          <ul>
             {group.tools.map((tool) => (
               <li id={tool.id}>
                 <a
@@ -106,17 +92,18 @@ const groups = [
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {group.size > 0 && (
+                  {group.kind !== "terminal" && (
                     <img
-                      src={`/assets/tools/${tool.id}.png`}
+                      class="icon"
+                      src={"/assets/tools/" + tool.id + ".png"}
                       alt=""
-                      width={group.size}
-                      height={group.size}
+                      width={group.kind === "agents" ? 68 : 56}
+                      height={group.kind === "agents" ? 68 : 56}
                     />
                   )}
                   <div>
                     <h3>
-                      {group.id === "cli" && (
+                      {group.kind === "terminal" && (
                         <span aria-hidden="true" class="text-green-400">
                           ${" "}
                         </span>
@@ -135,19 +122,6 @@ const groups = [
               </li>
             ))}
           </ul>
-          {group.id === "connected" && (
-            <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-dashed pt-4 text-sm">
-              <span class="text-secondary">{text.workflow}</span>
-              <div class="flow flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span>SubCast</span>
-                <span>Codex</span>
-                <span>Obsidian</span>
-                <a href={`/${lang}/listening/`} class="text-accent font-medium">
-                  {text.listening}
-                </a>
-              </div>
-            </div>
-          )}
         </section>
       ))
     }
@@ -158,122 +132,167 @@ const groups = [
 <style>
   section {
     padding: 1.5rem 0;
+  }
+  section:not(.agents) + section {
     border-top: 1px solid var(--border);
   }
   h2 {
     font-size: 1.1rem;
     font-weight: 650;
   }
-  h2::before {
-    content: "## ";
-    font-family: var(--font-mono);
+  h2:not(.sr-only)::before {
+    content: "##";
+    font: 600 1rem var(--font-mono);
     color: var(--accent);
+    margin-right: 0.65rem;
   }
-  h3 {
-    font-weight: 600;
+  .agents {
+    padding: 1.125rem 0;
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--accent) 5%, transparent);
   }
-  li p {
-    margin-top: 0.15rem;
-    font-size: 0.875rem;
-    line-height: 1.6;
-    color: var(--secondary);
+  .agents ul {
+    gap: 0;
+  }
+  .agents li + li {
+    border-left: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border));
+  }
+  .agents .tool {
+    padding: 0 0.5rem;
+  }
+  .agents h3 {
+    font-size: 1.2rem;
+  }
+  .agents .tool p {
+    color: var(--accent);
+    font-weight: 500;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 0.75rem;
+    text-align: center;
+  }
+  section:not(.agents) ul {
+    margin-top: 1.25rem;
   }
   .tool {
     display: block;
-    height: 100%;
     border-radius: 0.5rem;
     outline-offset: 4px;
     --highlight: var(--accent);
   }
-  .agents .tool,
-  .connected .tool {
-    display: flex;
-    gap: 0.75rem;
-    align-items: flex-start;
+  li .tool {
+    height: 100%;
   }
-  .agents .tool {
-    align-items: center;
-    padding: 0.75rem;
-    border: 1px solid var(--border);
+  li .icon {
+    margin: 0 auto 0.3rem;
   }
-  .agents h3 {
-    font-size: 1.125rem;
-  }
-  .daily img {
-    margin: 0 auto 0.25rem;
-  }
-  .daily h3 {
-    font-size: 0.875rem;
-  }
-  .terminal .tool {
-    --highlight: #4ade80;
-  }
-  .terminal h3 {
-    font-family: var(--font-mono);
-  }
-  .tool img {
-    flex-shrink: 0;
-  }
-  .tool h3 {
-    display: inline-block;
+  h3 {
     position: relative;
+    display: inline-block;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .tool p {
+    margin-top: 0.15rem;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--secondary);
   }
   .out {
     position: absolute;
-    margin-inline-start: 0.22rem;
-    color: var(--highlight);
-    font-size: 0.9em;
+    margin-inline-start: 0.18rem;
+    font-size: 0.85em;
     font-weight: 500;
+    opacity: 0;
   }
-  .tool:is(:hover, :focus-visible, :active) h3 {
+  .tool:is(:hover, :focus-visible, :active) {
     color: var(--highlight);
+  }
+  .tool:is(:hover, :focus-visible) .out {
+    opacity: 1;
   }
   .tool:focus-visible {
     outline-color: var(--highlight);
   }
-  @media (hover: hover) and (pointer: fine) {
-    .tool:not(:hover, :focus-visible) .out {
-      opacity: 0;
-    }
-  }
   @media (prefers-reduced-motion: no-preference) {
-    .tool img {
+    .tool .icon {
       transition: transform 160ms ease-out;
     }
-    .tool:is(:hover, :focus-visible) img {
+    .tool:is(:hover, :focus-visible) .icon {
       transform: scale(1.07);
     }
-    .out {
-      transition: opacity 160ms ease-out;
-    }
   }
-  /* This icon has no built-in macOS padding. */
-  #cuadriver img {
-    width: 2.5rem;
-    height: 2.5rem;
-    margin: 0.25rem;
-    border-radius: 23%;
-  }
-  li:target {
-    border-radius: 0.5rem;
+  :target {
     outline: 1px dashed var(--accent);
-    outline-offset: 0.3rem;
-  }
-  a:not(.tool):hover {
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
-  }
-  .flow span::after {
-    content: "→";
-    color: var(--accent);
-    margin-left: 0.5rem;
+    outline-offset: 0.25rem;
+    scroll-margin-top: 2rem;
   }
   .terminal {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 0.5rem;
+    align-items: center;
+  }
+  .shell {
+    display: flex;
+    gap: 0.3rem;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .terminal ul {
+    grid-column: 1 / -1;
     background: #191d1b;
     color: #f6f6f4;
     border: 1px solid #353c37;
+    padding: 1.25rem;
+    text-align: left;
+    border-radius: 0.6rem;
   }
-  .terminal p {
+  .terminal li .tool {
+    --highlight: #4ade80;
+  }
+  .terminal h3 {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+  }
+  .terminal .tool p {
     color: #c1c9c3;
+  }
+  @media (min-width: 42rem) {
+    .agents .tool {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      padding-inline: 2rem 1rem;
+      text-align: left;
+    }
+    .agents .icon {
+      margin: 0;
+      flex-shrink: 0;
+    }
+    .agents .tool p {
+      font-size: 0.9375rem;
+    }
+    .apps ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .daily ul {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .terminal ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 41.99rem) {
+    .agents .tool p {
+      font-size: clamp(0.75rem, 3.5vw, 0.875rem);
+    }
+    .daily li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
   }
 </style>

@@ -23,47 +23,72 @@ const obsidian = {
 export const recentTools = [codex, obsidian, subcast];
 
 export const agents = [
-  codex,
+  { ...codex, zh: "主力 Agent", en: "Main agent" },
   {
     id: "orca",
     href: "https://github.com/stablyai/orca",
     name: "Orca",
-    zh: "把需要在几个应用间来回切换的日常任务交给它。",
-    en: "I hand off everyday tasks that would otherwise have me switching between apps.",
+    zh: "跨项目、跨工程 Coding",
+    en: "Coding across projects and repos",
   },
 ];
-export const connected = [
-  subcast,
-  obsidian,
+
+export const development = [
+  {
+    id: "opendesign",
+    name: "OpenDesign",
+    href: "https://open-design.ai/official/",
+    zh: "网站和产品设计",
+    en: "Web and product design",
+  },
   {
     id: "linear",
-    href: "https://linear.app/download",
     name: "Linear",
-    zh: "跟进任务，更新进度。",
-    en: "Track tasks and update their status.",
+    href: "https://linear.app/download",
+    zh: "跟进需求和任务",
+    en: "Track issues and tasks",
   },
   {
     id: "dbx",
-    href: "https://dbxio.com/",
     name: "DBX",
-    zh: "查数据，核对结果。",
-    en: "Query data and check the results.",
+    href: "https://dbxio.com/",
+    zh: "查询数据",
+    en: "Query databases",
   },
   {
     id: "ego-lite",
-    href: "https://github.com/citrolabs/ego-lite",
     name: "ego lite",
-    zh: "让 Agent 在浏览器里操作网页。",
-    en: "Let an agent work in the browser.",
-  },
-  {
-    id: "cuadriver",
-    href: "https://github.com/trycua/cua#cua-driver",
-    name: "CuaDriver",
-    zh: "让 Agent 操作 Mac 桌面应用。",
-    en: "Let an agent control Mac apps.",
+    href: "https://github.com/citrolabs/ego-lite",
+    zh: "浏览器自动化",
+    en: "Browser automation",
   },
 ];
+
+export const knowledge = [
+  { ...obsidian, zh: "整理笔记", en: "Organize notes" },
+  { ...subcast, zh: "播客转写", en: "Transcribe podcasts" },
+  {
+    id: "captae",
+    name: "Captae",
+    href: "https://github.com/sol1560/Captae",
+    zh: "搜字幕找视频片段",
+    en: "Find clips by subtitle",
+  },
+  {
+    id: "miaoyan",
+    href: "https://github.com/tw93/MiaoYan",
+    name: "妙言",
+    zh: "起草文章",
+    en: "Draft articles",
+  },
+];
+
+export const terminal = {
+  id: "kaku",
+  href: "https://github.com/tw93/Kaku",
+  name: "Kaku",
+};
+
 export const everyday = [
   {
     id: "magpie",
@@ -76,22 +101,8 @@ export const everyday = [
     id: "muse",
     href: "https://ai.meta.com/muse/download",
     name: "Muse",
-    zh: "日常 AI 助手",
-    en: "Everyday AI assistant",
-  },
-  {
-    id: "cursor",
-    href: "https://cursor.com/download",
-    name: "Cursor",
-    zh: "读代码、改代码",
-    en: "Read and edit code",
-  },
-  {
-    id: "kaku",
-    href: "https://github.com/tw93/Kaku",
-    name: "Kaku",
-    zh: "在终端跑命令",
-    en: "Run shell commands",
+    zh: "Personal Agent",
+    en: "Personal Agent",
   },
   {
     id: "raycast",
@@ -99,13 +110,6 @@ export const everyday = [
     name: "Raycast",
     zh: "键盘启动应用",
     en: "Launch apps by keyboard",
-  },
-  {
-    id: "miaoyan",
-    href: "https://github.com/tw93/MiaoYan",
-    name: "妙言",
-    zh: "起草文章",
-    en: "Draft articles",
   },
   {
     id: "cleanshot",
@@ -122,26 +126,48 @@ export const everyday = [
     en: "Manage passwords",
   },
 ];
+
 export const cli = [
   {
     id: "mole",
     href: "https://github.com/tw93/Mole#quick-start",
-    name: "Mole",
-    zh: "清理系统",
-    en: "Clean up my Mac",
+    name: "mo",
+    zh: "用 Mole 清理系统",
+    en: "Clean up my Mac with Mole",
   },
   {
     id: "zlib",
     href: "https://github.com/heartleo/zlib#install",
-    name: "Zlib",
+    name: "zlib",
     zh: "搜索图书",
     en: "Find books",
   },
   {
     id: "lark-cli",
     href: "https://github.com/larksuite/cli#installation--quick-start",
-    name: "Lark CLI",
-    zh: "在终端处理飞书协作",
-    en: "Work in Lark from the terminal",
+    name: "lark-cli",
+    zh: "整理飞书文档",
+    en: "Organize Lark docs",
+  },
+  {
+    id: "dws",
+    href: "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli",
+    name: "dws",
+    zh: "查钉钉文档和日程",
+    en: "Find DingTalk docs and events",
+  },
+  {
+    id: "cap-cli",
+    href: "https://capwise.qiaomu.ai/",
+    name: "cap-cli",
+    zh: "用 Capwise 录屏",
+    en: "Record and export with Capwise",
+  },
+  {
+    id: "gh",
+    href: "https://cli.github.com/",
+    name: "gh",
+    zh: "查 GitHub PR 状态",
+    en: "Check GitHub PRs and CI results",
   },
 ];
