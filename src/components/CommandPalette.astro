@@ -8,10 +8,10 @@ import getSortedPosts from "@/utils/getSortedPosts";
 interface Props {
   lang: Lang;
   links: { path: string; label: string }[];
-  pathWithoutLang: string;
+  languagePaths: Partial<Record<Lang, string>>;
 }
 
-const { lang, links, pathWithoutLang } = Astro.props;
+const { lang, links, languagePaths } = Astro.props;
 const zh = lang === "zh";
 const title = zh ? "命令面板" : "Command palette";
 const prompt = zh
@@ -66,7 +66,9 @@ const posts = await getSortedPosts(lang);
         )
       }
       <li>
-        <a href={getLocalizedPath(pathWithoutLang, alternateLang)}
+        <a
+          href={languagePaths[alternateLang] ??
+            getLocalizedPath("/", alternateLang)}
           >{zh ? "Switch to English" : "切换到中文"}</a
         >
       </li>

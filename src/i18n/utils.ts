@@ -76,18 +76,6 @@ export function getLocalizedPath(path: string, lang: Lang): string {
 }
 
 /**
- * 从当前路径切换到另一种语言
- * @param currentPath 当前完整路径
- * @param targetLang 目标语言
- * @returns 新的本地化路径
- */
-export function switchLanguagePath(currentPath: string, targetLang: Lang): string {
-  const currentLang = getLangFromUrl(currentPath);
-  const pathWithoutLang = currentPath.replace(`/${currentLang}`, '');
-  return getLocalizedPath(pathWithoutLang, targetLang);
-}
-
-/**
  * 检测浏览器首选语言
  * @param acceptLanguage Accept-Language header 的值
  * @returns 检测到的语言代码

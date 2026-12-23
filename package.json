@@ -4,7 +4,7 @@
   "version": "5.5.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && pnpm run build:search && pnpm run copy:search",
+    "build": "astro check && astro build && pnpm run links:check && pnpm run build:search && pnpm run copy:search",
     "build:search": "pnpm run build:search:zh && pnpm run build:search:en",
     "build:search:zh": "pagefind --site dist --glob \"zh/**/*.html\" --output-path dist/pagefind/zh",
     "build:search:en": "pagefind --site dist --glob \"en/**/*.html\" --output-path dist/pagefind/en",
@@ -15,6 +15,8 @@
     "format:check": "prettier --check .",
     "format": "prettier --write .",
     "lint": "eslint .",
+    "links:check": "node scripts/check-links.mjs",
+    "content:check": "node scripts/check-information-architecture.mjs",
     "i18n:check": "node scripts/check-i18n.mjs"
   },
   "dependencies": {

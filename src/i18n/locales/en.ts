@@ -95,6 +95,7 @@ export default {
       placeholder: 'Search articles...',
       dev_warning: 'DEV mode Warning! Search functionality is only available in production build. Run',
       dev_command: 'pnpm run build',
+      error: 'Search could not load. Refresh the page and try again.',
     },
     404: {
       title: 'Page Not Found',
