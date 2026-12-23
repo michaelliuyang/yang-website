@@ -35,11 +35,11 @@ Below is the iteration workflow we optimized in early 2023.
 
 ## Principles We Follow
 
-***People's initiative at the core: deliver higher-value products efficiently and with quality, and help team members become the best version of themselves.***
+**_People's initiative at the core: deliver higher-value products efficiently and with quality, and help team members become the best version of themselves._**
 
 ## Framework We Use
 
-***Scrum + Kanban***
+**_Scrum + Kanban_**
 
 The goal of Agile is to help us discover how bad things are as early as possible, and start managing the situation early.
 
@@ -51,14 +51,14 @@ The goal of Agile is to help us discover how bad things are as early as possible
 
 ![Team roles](https://r2.ly85.dev/Manage-agile-04.png)
 
-| Role | Responsibility |
-| --- | --- |
-| Scrum Master | Agile coach, drives iterations; currently handled by QA |
-| PM | Product manager, produces and explains the PRD |
-| RD | Backend engineer, responsible for backend implementation |
-| FE | Frontend engineer, responsible for frontend implementation |
-| QA | Test engineer, responsible for iteration quality |
-| UI | UI designer, responsible for interaction and visual design |
+| Role         | Responsibility                                             |
+| ------------ | ---------------------------------------------------------- |
+| Scrum Master | Agile coach, drives iterations; currently handled by QA    |
+| PM           | Product manager, produces and explains the PRD             |
+| RD           | Backend engineer, responsible for backend implementation   |
+| FE           | Frontend engineer, responsible for frontend implementation |
+| QA           | Test engineer, responsible for iteration quality           |
+| UI           | UI designer, responsible for interaction and visual design |
 
 ## Detailed Breakdown
 
@@ -236,8 +236,8 @@ The goal of Agile is to help us discover how bad things are as early as possible
 
 ## Tools and Platforms
 
-|   | Tool or Platform |
-| --- | --- |
-| Project management platform | [https://www.teambition.com/](https://www.teambition.com/) |
-| Communication tool | DingTalk |
-| Test case management platform | [https://metersphere.io](https://metersphere.io) |
+|                               | Tool or Platform                                           |
+| ----------------------------- | ---------------------------------------------------------- |
+| Project management platform   | [https://www.teambition.com/](https://www.teambition.com/) |
+| Communication tool            | DingTalk                                                   |
+| Test case management platform | [https://metersphere.io](https://metersphere.io)           |

@@ -1,0 +1,106 @@
+---
+import AwakeDog from "@/assets/images/coffee-bean.svg";
+import CoffeeAlbum from "@/components/CoffeeAlbum.astro";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import { SITE } from "@/config";
+import * as en from "@/data/coffee-bean/en.md";
+import * as zh from "@/data/coffee-bean/zh.md";
+import { personal } from "@/data/personal";
+import { i18nConfig } from "@/i18n/config";
+import Layout from "@/layouts/Layout.astro";
+
+export function getStaticPaths() {
+  return i18nConfig.locales.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const { Content, frontmatter } = { zh, en }[lang];
+const title = personal[lang].coffeeBean;
+const home = lang === "zh" ? "/" : "/en/";
+---
+
+<Layout
+  title={`${title} | ${SITE.i18n[lang].title}`}
+  description={frontmatter.description}
+>
+  <Header />
+  <main id="main-content" class="personal-page">
+    <a href={home} class="text-secondary hover:text-accent font-mono text-sm">
+      ← {lang === "zh" ? "回到首页" : "Back home"}
+    </a>
+    <div class="cover">
+      <div>
+        <p class="text-secondary mb-3 font-mono text-sm">
+          <span class="text-accent">~/</span>coffee-bean
+        </p>
+        <h1>{title}</h1>
+        <p class="text-secondary mt-3">{frontmatter.description}</p>
+      </div>
+      <AwakeDog aria-hidden="true" class="w-44 sm:w-1/3" />
+    </div>
+    <CoffeeAlbum {lang}>
+      <article class="app-prose max-w-none text-[1.0625rem] leading-loose">
+        <Content />
+      </article>
+    </CoffeeAlbum>
+    <div
+      class="text-secondary mt-5 flex items-center justify-between font-mono text-sm"
+    >
+      <span
+        >YANG <span class="text-accent">×</span>
+        {lang === "zh" ? "咖啡豆" : "Coffee Bean"}</span
+      >
+      <a href={home} class="hover:text-accent">
+        {lang === "zh" ? "回到电脑旁" : "Back to the desk"}
+        <span class="text-accent">→</span>
+      </a>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .cover {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 2rem;
+  }
+  @media (max-width: 40rem) {
+    .cover {
+      flex-direction: column;
+      align-items: start;
+      padding-block: 1.5rem;
+    }
+    .cover :global(svg) {
+      align-self: center;
+    }
+  }
+  article {
+    counter-reset: story;
+  }
+  article :global(time) {
+    color: var(--secondary);
+    font: 0.84rem var(--font-mono);
+  }
+  article :global(time)::before {
+    counter-increment: story;
+    content: counter(story, decimal-leading-zero) "  /  ";
+    color: var(--accent);
+  }
+  article :global(h2) {
+    margin-top: 0.5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cover :global(.heart) {
+      animation: float-heart 2.5s steps(3) infinite;
+    }
+  }
+  @keyframes float-heart {
+    50% {
+      transform: translateY(-2px);
+    }
+  }
+</style>

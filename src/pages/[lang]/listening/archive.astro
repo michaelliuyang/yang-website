@@ -1,0 +1,24 @@
+---
+import { i18nConfig } from "@/i18n/config";
+import ListeningPage from "@/layouts/ListeningPage.astro";
+import ListeningEpisodes from "@/components/ListeningEpisodes.astro";
+import { episodes } from "@/data/listening";
+import { listeningCopy } from "@/data/listeningCopy";
+
+export function getStaticPaths() {
+  if (!episodes.length) return [];
+  return i18nConfig.locales.map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params;
+const text = listeningCopy[lang];
+---
+
+<ListeningPage
+  {lang}
+  detail
+  title={`${text.all} · ${text.name}`}
+  description={text.intro}
+>
+  <h1 class="mb-6">{text.all}</h1>
+  <ListeningEpisodes {lang} items={episodes} searchable />
+</ListeningPage>

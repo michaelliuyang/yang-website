@@ -22,28 +22,22 @@ interface Social {
 
 export const SOCIALS: Social[] = [
   {
-    name: "GitHub",
-    href: "https://github.com/michaelliuyang",
-    linkTitle: `${SITE.title} on GitHub`,
-    icon: IconGitHub,
-  },
-  {
     name: "X",
     href: "https://x.com/LiuyangChina",
     linkTitle: `${SITE.title} on X`,
     icon: IconBrandX,
   },
   {
+    name: "Xiaohongshu",
+    href: "https://www.xiaohongshu.com/user/profile/586a476582ec397ccdedabfd",
+    linkTitle: `${SITE.title} on Xiaohongshu`,
+    icon: IconXiaohongshu,
+  },
+  {
     name: "Telegram",
     href: "https://t.me/skywalkeryang",
     linkTitle: `${SITE.title} on Telegram`,
     icon: IconTelegram,
-  },
-  {
-    name: "LinkedIn",
-    href: "https://www.linkedin.com/in/yang-liu-44b3889b/",
-    linkTitle: `${SITE.title} on LinkedIn`,
-    icon: IconLinkedin,
   },
   {
     name: "WeChat",
@@ -54,16 +48,22 @@ export const SOCIALS: Social[] = [
     qrAlt: `${SITE.title} WeChat QR`,
   },
   {
-    name: "Xiaohongshu",
-    href: "https://www.xiaohongshu.com/user/profile/586a476582ec397ccdedabfd",
-    linkTitle: `${SITE.title} on Xiaohongshu`,
-    icon: IconXiaohongshu,
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/yang-liu-44b3889b/",
+    linkTitle: `${SITE.title} on LinkedIn`,
+    icon: IconLinkedin,
   },
   {
     name: "Mail",
     href: "mailto:michaelliu99@sina.com",
     linkTitle: `Send an email to ${SITE.title}`,
     icon: IconMail,
+  },
+  {
+    name: "GitHub",
+    href: "https://github.com/michaelliuyang",
+    linkTitle: `${SITE.title} on GitHub`,
+    icon: IconGitHub,
   },
 ] as const;
 

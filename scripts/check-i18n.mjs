@@ -48,7 +48,7 @@ const locales = Object.fromEntries(
     const localeKey = path.basename(file, ".ts");
     const localePath = path.join(localesDir, file);
     return [localeKey, loadLocale(localePath)];
-  })
+  }),
 );
 
 const zhKeys = new Set(collectKeys(locales.zh));

@@ -17,7 +17,7 @@ export async function getStaticPaths() {
     const posts = await getSortedPosts(lang as Lang);
     const postsWithoutOgImage = posts.filter(({ data }) => !data.ogImage);
 
-    const langPaths = postsWithoutOgImage.map(post => ({
+    const langPaths = postsWithoutOgImage.map((post) => ({
       params: {
         lang,
         slug: getPath(post.id, post.filePath, false),
@@ -39,7 +39,10 @@ export const GET: APIRoute = async ({ props }) => {
     });
   }
 
-  const { post } = props as { post: CollectionEntry<"blog-zh" | "blog-en">; lang: Lang };
+  const { post } = props as {
+    post: CollectionEntry<"blog-zh" | "blog-en">;
+    lang: Lang;
+  };
   const buffer = await generateOgImageForPost(post);
   return new Response(new Uint8Array(buffer), {
     headers: { "Content-Type": "image/png" },

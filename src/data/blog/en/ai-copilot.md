@@ -49,11 +49,10 @@ Bito AI is a general-purpose assistant. Developers can ask technical questions, 
 ### Usage
 
 - YouTube videos
-
   - [https://www.youtube.com/@bitoai/featured](https://www.youtube.com/@bitoai/featured)
   - [https://www.youtube.com/watch?v=q42hqwT-jsg](https://www.youtube.com/watch?v=q42hqwT-jsg)
-- Documentation
 
+- Documentation
   - [https://docs.bito.ai/getting-started/bito-ai-examples](https://docs.bito.ai/getting-started/bito-ai-examples)
 
 ## GitHub Copilot (official site: Copilot)
@@ -68,7 +67,6 @@ GitHub Copilot provides highly valuable code completion and generation. It can g
 
 - [IDEA plugin](https://plugins.jetbrains.com/plugin/17718-github-copilot)
 - VS Code plugins
-
   - [Copilot](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot)
   - [Copilot Labs (chat assistant)](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-labs)
 

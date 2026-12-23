@@ -2,8 +2,8 @@
  * UI 翻译字典统一导出
  */
 
-import zh from './locales/zh';
-import en from './locales/en';
+import zh from "./locales/zh";
+import en from "./locales/en";
 
 export const ui = {
   zh,

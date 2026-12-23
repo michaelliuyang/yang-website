@@ -1,0 +1,137 @@
+---
+import { i18nConfig } from "@/i18n/config";
+import ListeningPage from "@/layouts/ListeningPage.astro";
+import ListeningEpisodes from "@/components/ListeningEpisodes.astro";
+import { shows, episodes, coverFor } from "@/data/listening";
+import { listeningCopy } from "@/data/listeningCopy";
+
+export function getStaticPaths() {
+  return shows
+    .filter((s) => s.profile_public)
+    .flatMap((show) =>
+      i18nConfig.locales.map((lang) => ({
+        params: { lang, slug: show.slug },
+        props: { show },
+      })),
+    );
+}
+const { lang } = Astro.params;
+const { show } = Astro.props;
+const text = listeningCopy[lang];
+const items = episodes
+  .filter((e) => e.show_id === show.id)
+  .sort((a, b) => b.released_at.localeCompare(a.released_at));
+const picksById = new Map(show.picks.map((pick) => [pick.episode_id, pick]));
+const recommended = items.filter((e) => picksById.has(e.id));
+const remaining = items.filter((e) => !picksById.has(e.id));
+const facts = [show.schedule, show.duration, show.duration_sample].filter(
+  Boolean,
+);
+---
+
+<ListeningPage
+  {lang}
+  detail
+  title={show.name}
+  description={show.intro || show.name}
+>
+  <div class="flex items-center gap-5">
+    {
+      coverFor(show) && (
+        <img
+          class="w-20 shrink-0 rounded-lg sm:w-28"
+          src={coverFor(show)}
+          alt=""
+        />
+      )
+    }
+    <div>
+      <h1>{show.name}</h1>
+      {
+        show.creators && show.creators.length > 0 && (
+          <p class="mt-2 font-medium">{show.creators.join(" · ")}</p>
+        )
+      }
+      <div class="meta mt-2">{facts.join(" · ")}</div>
+    </div>
+  </div>
+  {show.intro && <p class="mt-5">{show.intro}</p>}
+  {
+    show.style && (
+      <p class="text-secondary mt-3">
+        <strong>{text.style}</strong> · {show.style}
+      </p>
+    )
+  }
+  {
+    show.audience && (
+      <p class="text-secondary mt-2">
+        <strong>{text.audience}</strong> · {show.audience}
+      </p>
+    )
+  }
+  {
+    show.homepage && (
+      <a href={show.homepage} class="source-link" rel="noreferrer">
+        {show.platform || text.homepage} ↗
+      </a>
+    )
+  }
+  {
+    recommended.length > 0 && (
+      <section>
+        <h2>{text.picks}</h2>
+        <ul>
+          {recommended.map((episode) => {
+            const pick = picksById.get(episode.id)!;
+            const href = `/${lang}/listening/episodes/${episode.slug}/`;
+            return (
+              <li class="border-b border-dashed py-5 first:pt-0 last:border-0 last:pb-0">
+                <span class="text-accent text-sm font-medium">
+                  {pick.topic}
+                </span>
+                <h3 class="mt-1 text-lg font-semibold">
+                  <a href={href}>{episode.title}</a>
+                </h3>
+                <p class="text-secondary mt-1">{pick.reason}</p>
+                <div class="text-accent mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+                  {episode.listen_url && (
+                    <a
+                      class="hover:underline"
+                      href={episode.listen_url}
+                      rel="noreferrer"
+                    >
+                      {text.original} ↗
+                    </a>
+                  )}
+                  <a class="hover:underline" href={href}>
+                    {text.read} →
+                  </a>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )
+  }
+  {
+    remaining.length > 0 && (
+      <section>
+        {recommended.length ? (
+          <details>
+            <summary class="hover:text-accent cursor-pointer font-medium">
+              {text.otherEpisodes(remaining.length)}
+            </summary>
+            <ListeningEpisodes {lang} items={remaining} showName={false} />
+          </details>
+        ) : (
+          <>
+            <h2>{text.episodes}</h2>
+            <ListeningEpisodes {lang} items={remaining} showName={false} />
+          </>
+        )}
+      </section>
+    )
+  }
+</ListeningPage>

@@ -16,12 +16,12 @@ export default defineConfig({
   site: SITE.website,
   integrations: [
     sitemap({
-      filter: page => SITE.showArchives || !page.endsWith("/archives"),
+      filter: (page) => SITE.showArchives || !page.endsWith("/archives"),
       i18n: {
-        defaultLocale: 'zh',
+        defaultLocale: "zh",
         locales: {
-          zh: 'zh',
-          en: 'en',
+          zh: "zh",
+          en: "en",
         },
       },
     }),

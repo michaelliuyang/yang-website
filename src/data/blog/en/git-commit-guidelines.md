@@ -10,6 +10,7 @@ tags:
   - Engineering Standards
 description: Why commit conventions matter, an Angular GitHub example, and how to enforce the workflow with Commitizen, Husky, commitlint, and standard-version.
 ---
+
 # Why We Need It
 
 - Reduce review cost by making changes and impact obvious.
@@ -147,7 +148,7 @@ npm install husky --save-dev
 "husky": {
     "hooks": {
       "commit-msg": "commitlint -E HUSKY_GIT_PARAMS"
-    } 
+    }
 }
 
 # Create commitlint.config.js in the repo root

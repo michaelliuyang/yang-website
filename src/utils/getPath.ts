@@ -12,15 +12,15 @@ import { slugifyStr } from "./slugify";
 export function getPath(
   id: string,
   filePath: string | undefined,
-  includeBase = true
+  includeBase = true,
 ) {
   const pathSegments = filePath
     ?.replace(BLOG_PATH, "")
     .split("/")
-    .filter(path => path !== "") // remove empty string in the segments ["", "other-path"] <- empty string will be removed
-    .filter(path => !path.startsWith("_")) // exclude directories start with underscore "_"
+    .filter((path) => path !== "") // remove empty string in the segments ["", "other-path"] <- empty string will be removed
+    .filter((path) => !path.startsWith("_")) // exclude directories start with underscore "_"
     .slice(0, -1) // remove the last segment_ file name_ since it's unnecessary
-    .map(segment => slugifyStr(segment)); // slugify each segment path
+    .map((segment) => slugifyStr(segment)); // slugify each segment path
 
   // Making sure `id` does not contain the directory
   const blogIdSegments = id.split("/");
@@ -28,7 +28,10 @@ export function getPath(
 
   const localeSet = new Set(i18nConfig.locales);
   const normalizedSegments = pathSegments?.filter((segment, index) => {
-    if (index === 0 && localeSet.has(segment as (typeof i18nConfig.locales)[number])) {
+    if (
+      index === 0 &&
+      localeSet.has(segment as (typeof i18nConfig.locales)[number])
+    ) {
       return false;
     }
 

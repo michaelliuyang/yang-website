@@ -29,11 +29,11 @@ For example, if you buy a pair of sneakers from abroad, when the goods enter Chi
 
 ### **2. What are its three main functions?**
 
-| **Function** | **Explanation** |
-| --- | --- |
-| **Fiscal revenue** | A key source of revenue for early states; still important for developing countries |
-| **Trade protection** | Raises foreign goods prices to protect domestic industries |
-| **Political bargaining tool** | Used to threaten or sanction other countries, e.g., the Trump-era "trade war" |
+| **Function**                  | **Explanation**                                                                    |
+| ----------------------------- | ---------------------------------------------------------------------------------- |
+| **Fiscal revenue**            | A key source of revenue for early states; still important for developing countries |
+| **Trade protection**          | Raises foreign goods prices to protect domestic industries                         |
+| **Political bargaining tool** | Used to threaten or sanction other countries, e.g., the Trump-era "trade war"      |
 
 In modern economies, tariffs are no longer just "taxes" but **comprehensive national policy tools** with strong strategic attributes.
 
@@ -55,11 +55,11 @@ In modern economies, tariffs are no longer just "taxes" but **comprehensive nati
 
 US law gives the president many unilateral tools to raise tariffs:
 
-| **Legal provision** | **Allows tariffs on the grounds of...** |
-| --- | --- |
-| **Section 301** | Retaliatory tariffs against trading partners |
-| **Section 232** | "National security" tariffs (e.g., steel, aluminum) |
-| **IEEPA** | In emergencies, tariffs, asset freezes, embargoes (used against fentanyl) |
+| **Legal provision** | **Allows tariffs on the grounds of...**                                   |
+| ------------------- | ------------------------------------------------------------------------- |
+| **Section 301**     | Retaliatory tariffs against trading partners                              |
+| **Section 232**     | "National security" tariffs (e.g., steel, aluminum)                       |
+| **IEEPA**           | In emergencies, tariffs, asset freezes, embargoes (used against fentanyl) |
 
 ## **3. A New Tariff Storm: Is It Just "Trump Showmanship"?**
 
@@ -75,11 +75,11 @@ These statements are partly campaign theatrics, but they also reflect that the U
 
 ### **Surface-level reasons (official narrative)**
 
-| **Reason** | **Example** |
-| --- | --- |
+| **Reason**                     | **Example**                                                   |
+| ------------------------------ | ------------------------------------------------------------- |
 | **Trade deficit is too large** | China exports far more to the US than the US exports to China |
-| **Protect manufacturing jobs** | Promote "manufacturing reshoring" |
-| **National security** | Sensitive areas like chips, rare earths, fentanyl |
+| **Protect manufacturing jobs** | Promote "manufacturing reshoring"                             |
+| **National security**          | Sensitive areas like chips, rare earths, fentanyl             |
 
 ### **Deeper layer: the US "triple dilemma"**
 
@@ -103,11 +103,11 @@ These statements are partly campaign theatrics, but they also reflect that the U
 
 ## **5. Do Tariffs Work? Highly Contested**
 
-| **Pro arguments** | **Con arguments** |
-| --- | --- |
+| **Pro arguments**                       | **Con arguments**                                                    |
+| --------------------------------------- | -------------------------------------------------------------------- |
 | Short-term protection for manufacturing | Distorts price mechanisms and reduces resource allocation efficiency |
-| Increase government revenue | Burdens companies and consumers |
-| A bargaining tool | Disrupts global supply chain cooperation |
+| Increase government revenue             | Burdens companies and consumers                                      |
+| A bargaining tool                       | Disrupts global supply chain cooperation                             |
 
 According to a 2021 report from the US Congressional Budget Office (CBO), **93% of the tariff cost in the last trade war was borne by US firms and consumers**, not Chinese exporters.
 
@@ -137,10 +137,10 @@ No matter who becomes president in the future, **tariffs will only be used more 
 
 ### **Tariff terms**
 
-| **Term** | **Simple explanation** |
-| --- | --- |
-| **Tariff** | A tax on imported goods |
-| **Baseline tariff** | The default rate |
+| **Term**              | **Simple explanation**                                 |
+| --------------------- | ------------------------------------------------------ |
+| **Tariff**            | A tax on imported goods                                |
+| **Baseline tariff**   | The default rate                                       |
 | **Reciprocal tariff** | A matching response to another country's tariff policy |
 
 ### **What is SWIFT?**

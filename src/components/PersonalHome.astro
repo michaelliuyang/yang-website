@@ -1,0 +1,399 @@
+---
+import { recent as recentNotes, showFor } from "@/data/listening";
+import { listeningCopy } from "@/data/listeningCopy";
+import Desk from "@/assets/images/coffee-bean-desk.svg";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import Layout from "@/layouts/Layout.astro";
+import { SITE } from "@/config";
+import { buildLog } from "@/data/buildLog";
+import { recentTools } from "@/data/tools";
+import { personal } from "@/data/personal";
+import type { Lang } from "@/i18n/config";
+import { getLocalizedPath, t } from "@/i18n/utils";
+import { getPath } from "@/utils/getPath";
+import getSortedPosts from "@/utils/getSortedPosts";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const content = personal[lang];
+const listening = listeningCopy[lang];
+const logEntries = [...buildLog].sort((a, b) => b.date.localeCompare(a.date));
+const [start, emphasis, end] = content.greeting;
+const posts = await getSortedPosts(lang);
+const featured = posts.filter(({ data }) => data.featured);
+const recent = posts
+  .filter(({ data }) => !data.featured)
+  .slice(0, SITE.postPerIndex);
+const highlights = [...featured, ...recent];
+---
+
+<Layout title={SITE.i18n[lang].title} description={content.intro}>
+  <Header />
+  <main id="main-content" class="home">
+    <div class="hero">
+      <div>
+        <p class="text-secondary font-mono text-sm" aria-hidden="true">
+          <span class="text-accent">$</span> whoami
+        </p>
+        <h1>
+          {start}<em>{emphasis}</em>{end}<span class="cursor" aria-hidden="true"
+          ></span>
+        </h1>
+        <p class="intro">{content.intro}</p>
+      </div>
+      <a class="coffee-bean" href={`/${lang}/coffee-bean/`}>
+        <Desk aria-hidden="true" class="w-full" />
+        {content.coffeeBean}
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <section class="building">
+      <div class="section-heading">
+        <h2>{content.building}</h2>
+        <a href={`/${lang}/projects/`}>{t(lang, "nav.projects")} →</a>
+      </div>
+      <div class="project">
+        <div>
+          <a
+            class="item-title text-balance"
+            href={`/${lang}/projects/#project-title`}
+          >
+            {content.projects.title}
+          </a>
+          <span class="status">{content.projects.status}</span>
+        </div>
+        <p>{content.projects.description}</p>
+      </div>
+    </section>
+
+    <section class="writing">
+      <div class="section-heading">
+        <h2>{content.writing}</h2>
+        <a href={`/${lang}/posts/`}>{t(lang, "home.all_posts")} →</a>
+      </div>
+      <ul>
+        {
+          highlights.map(({ id, data, filePath }) => {
+            const date = data.pubDatetime.toISOString().slice(0, 10);
+            return (
+              <li>
+                <a
+                  class="post"
+                  href={getLocalizedPath(getPath(id, filePath), lang)}
+                >
+                  <span>
+                    {data.featured && (
+                      <span
+                        class="text-accent"
+                        aria-label={t(lang, "home.featured")}
+                      >
+                        ★{" "}
+                      </span>
+                    )}
+                    {data.title}
+                  </span>
+                  <time datetime={date}>{date}</time>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+
+    {
+      recentNotes.length > 0 && (
+        <section class="listening">
+          <div class="section-heading">
+            <h2>{listening.recent}</h2>
+            <a href={`/${lang}/listening/archive/`}>{listening.all} →</a>
+          </div>
+          <ul>
+            {recentNotes.map((note) => (
+              <li>
+                <a
+                  class="block border-b border-dashed py-2"
+                  href={`/${lang}/listening/episodes/${note.slug}/`}
+                >
+                  <div class="text-secondary flex justify-between gap-2 text-xs">
+                    <span>{showFor(note).name}</span>
+                    <time datetime={note.published_at!}>
+                      {note.published_at}
+                    </time>
+                  </div>
+                  <div class="mt-1 text-sm">{note.title}</div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <section class="using">
+      <div class="section-heading">
+        <h2>{content.using}</h2>
+        <a href={`/${lang}/uses/`}>{t(lang, "nav.uses")} →</a>
+      </div>
+      <ul class="tool-list">
+        {
+          recentTools.map((tool) => (
+            <li>
+              <a
+                href={`/${lang}/uses/#${tool.id}`}
+                class="flex items-center gap-3"
+              >
+                <img
+                  src={`/assets/tools/${tool.id}.png`}
+                  width="40"
+                  height="40"
+                  alt=""
+                  class="shrink-0"
+                />
+                <span>
+                  <strong class="block">{tool.name}</strong>
+                  <span class="text-secondary">{tool[lang]}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="buildLog">
+      <div class="section-heading"><h2>{content.buildLog}</h2></div>
+      <ol class="log" role="list">
+        {
+          logEntries.map(({ date, notes }) => {
+            const note = notes[lang];
+            return (
+              <li>
+                <time datetime={date}>{date}</time>
+                {note.href ? (
+                  <a href={note.href}>{note.text}</a>
+                ) : (
+                  <span>{note.text}</span>
+                )}
+              </li>
+            );
+          })
+        }
+      </ol>
+    </section>
+  </main>
+  <Footer wide />
+</Layout>
+
+<style>
+  .home {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 0 1rem 2rem;
+  }
+  .hero {
+    display: grid;
+    align-items: center;
+    gap: 1rem;
+    padding-block: clamp(2rem, 4vw, 3rem) 2rem;
+  }
+  .coffee-bean {
+    justify-self: center;
+    width: min(72%, 16rem);
+    text-align: center;
+    font: 0.8rem/1.6 var(--font-mono);
+    color: var(--secondary);
+  }
+  .coffee-bean:is(:hover, :focus-visible) {
+    color: var(--accent);
+  }
+  @media (min-width: 48rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      column-gap: clamp(2rem, 5vw, 4.5rem);
+    }
+    .coffee-bean {
+      width: 100%;
+      text-align: right;
+    }
+  }
+  h1 {
+    margin-top: 1rem;
+    font-size: clamp(1.9rem, 6.5vw, 3.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    font-weight: 800;
+  }
+  em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .cursor {
+    display: inline-block;
+    width: 0.42em;
+    height: 0.85em;
+    margin-inline-start: 0.14em;
+    background: var(--accent);
+    vertical-align: -0.05em;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .coffee-bean :global(.zzz) {
+      animation: dream 3s steps(4) infinite;
+    }
+    .cursor {
+      animation: cursor-blink 1.1s steps(1) infinite;
+    }
+  }
+  @keyframes dream {
+    50% {
+      opacity: 0.55;
+      transform: translateY(-2px);
+    }
+  }
+  @keyframes cursor-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  .intro {
+    max-width: 38rem;
+    margin-top: 1rem;
+    color: var(--secondary);
+    line-height: 1.8;
+  }
+  section {
+    max-width: none;
+    margin-inline: 0;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
+  }
+  .section-heading h2 {
+    font-weight: 650;
+    font-size: 1rem;
+  }
+  .section-heading h2::before {
+    content: "## ";
+    color: var(--accent);
+    font-family: var(--font-mono);
+  }
+  .section-heading a,
+  time,
+  .status {
+    color: var(--secondary);
+    font: 0.78rem var(--font-mono);
+  }
+  a:hover {
+    color: var(--accent);
+  }
+  .project {
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+  }
+  .project > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+  }
+  .project p {
+    margin-top: 0.35rem;
+    color: var(--secondary);
+    font-size: 0.9rem;
+  }
+  .item-title {
+    font-weight: 660;
+  }
+  .status {
+    white-space: nowrap;
+  }
+  .post {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    border-bottom: 1px dashed var(--border);
+    padding-block: 0.6rem;
+  }
+  time {
+    white-space: nowrap;
+  }
+  .tool-list li {
+    padding-block: 0.6rem;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.9rem;
+  }
+  .log {
+    padding: 0.75rem 1rem;
+    background: var(--muted);
+    border-radius: 0.4rem;
+    font-size: 0.85rem;
+  }
+  .log li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    align-items: baseline;
+  }
+  .log li + li {
+    margin-top: 0.65rem;
+    border-top: 1px dashed var(--border);
+    padding-top: 0.65rem;
+  }
+  .log a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  @media (min-width: 60rem) {
+    .home {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      grid-template-areas:
+        "hero hero"
+        "writing building"
+        "writing listening"
+        "writing using"
+        "writing log";
+      column-gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: start;
+      padding-inline: 2rem;
+    }
+    .hero {
+      grid-area: hero;
+    }
+    .writing {
+      grid-area: writing;
+    }
+    .building {
+      grid-area: building;
+    }
+    .listening {
+      grid-area: listening;
+    }
+    .using {
+      grid-area: using;
+    }
+    .buildLog {
+      grid-area: log;
+    }
+  }
+  @media (max-width: 36rem) {
+    .post {
+      flex-direction: column;
+    }
+  }
+</style>

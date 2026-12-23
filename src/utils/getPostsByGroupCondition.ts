@@ -10,7 +10,7 @@ interface GroupFunction<T> {
 
 const getPostsByGroupCondition = (
   posts: BlogEntry[],
-  groupFunction: GroupFunction<BlogEntry>
+  groupFunction: GroupFunction<BlogEntry>,
 ) => {
   const result: Record<GroupKey, BlogEntry[]> = {};
   for (let i = 0; i < posts.length; i++) {

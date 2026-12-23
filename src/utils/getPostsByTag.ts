@@ -10,8 +10,8 @@ import { slugifyAll } from "./slugify";
  */
 const getPostsByTag = (
   posts: CollectionEntry<"blog-zh" | "blog-en">[],
-  tag: string
+  tag: string,
 ) =>
-  sortPosts(posts.filter(post => slugifyAll(post.data.tags).includes(tag)));
+  sortPosts(posts.filter((post) => slugifyAll(post.data.tags).includes(tag)));
 
 export default getPostsByTag;

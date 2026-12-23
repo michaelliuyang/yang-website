@@ -16,11 +16,11 @@ const getSortedPosts = async (lang: Lang) => {
   return posts.sort(
     (a, b) =>
       Math.floor(
-        new Date(b.data.modDatetime ?? b.data.pubDatetime).getTime() / 1000
+        new Date(b.data.modDatetime ?? b.data.pubDatetime).getTime() / 1000,
       ) -
       Math.floor(
-        new Date(a.data.modDatetime ?? a.data.pubDatetime).getTime() / 1000
-      )
+        new Date(a.data.modDatetime ?? a.data.pubDatetime).getTime() / 1000,
+      ),
   );
 };
 
@@ -29,19 +29,17 @@ const getSortedPosts = async (lang: Lang) => {
  * @param posts 文章数组
  * @returns 已排序的文章数组
  */
-export const sortPosts = (
-  posts: CollectionEntry<"blog-zh" | "blog-en">[]
-) => {
+export const sortPosts = (posts: CollectionEntry<"blog-zh" | "blog-en">[]) => {
   return posts
     .filter(postFilter)
     .sort(
       (a, b) =>
         Math.floor(
-          new Date(b.data.modDatetime ?? b.data.pubDatetime).getTime() / 1000
+          new Date(b.data.modDatetime ?? b.data.pubDatetime).getTime() / 1000,
         ) -
         Math.floor(
-          new Date(a.data.modDatetime ?? a.data.pubDatetime).getTime() / 1000
-        )
+          new Date(a.data.modDatetime ?? a.data.pubDatetime).getTime() / 1000,
+        ),
     );
 };
 

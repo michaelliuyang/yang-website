@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "shows": [
+    {
+      "id": "next-token",
+      "name": "Next Token｜词元之外",
+      "episode_ids": [
+        "podwise:9155050",
+        "xiaoyuzhou:6af0b82eb4a4e20202f6bda7",
+        "xiaoyuzhou:6af9e512fe62f8f52c4ba6fb",
+        "xiaoyuzhou:6b00a07b77e5b18a33306fa8",
+        "xiaoyuzhou:6b0c596e4f8498e1dc599fad",
+        "xiaoyuzhou:6b0fdc498b841ef58e50e6d9",
+        "xiaoyuzhou:6b15ae988b841ef58e578cb6",
+        "xiaoyuzhou:6b1ec5ec8b841ef58e632236"
+      ],
+      "medium": "video_podcast",
+      "creators": [
+        "杨攀",
+        "歸藏",
+        "橘子",
+        "向阳乔木"
+      ],
+      "platform": "小宇宙",
+      "homepage": "https://www.xiaoyuzhoufm.com/podcast/6a9956fafbb9512fc83ddbb5",
+      "schedule": "每周更新",
+      "duration": "约 89 分钟",
+      "duration_sample": "小宇宙第 005–014 期的单集时长中位数",
+      "intro": "四位做产品、创业和内容创作的主理人围桌聊 AI。他们拿自己刚做过的项目和遇到的麻烦，讨论新模型能帮上什么忙，哪些环节依然得人来做。",
+      "style": "轮流主持的圆桌，同一款工具常常能听到几种不同的使用体验。",
+      "audience": "正在挑模型、做 AI 产品，或想把生成工具用进创作流程的人。",
+      "picks": [
+        {
+          "episode_id": "xiaoyuzhou:6b1ec5ec8b841ef58e632236",
+          "topic": "视频创作",
+          "reason": "视频生成越来越便宜，客户还愿意为创作者的哪些判断付费？"
+        },
+        {
+          "episode_id": "xiaoyuzhou:6b15ae988b841ef58e578cb6",
+          "topic": "平台与 Agent",
+          "reason": "录制时还在聊抖音 CLI 能做什么，片头就补上了权限收回的更正。做 Agent 产品，哪些能力能放心交给平台？"
+        },
+        {
+          "episode_id": "xiaoyuzhou:6b0fdc498b841ef58e50e6d9",
+          "topic": "AI 与时间",
+          "reason": "剪片、发播客可以交给 AI，订票、约饭呢？这场年终对谈还追问，省下来的时间最后归谁支配。"
+        }
+      ],
+      "slug": "next-token",
+      "profile_public": true,
+      "cover": "covers/cover-402c01aba64a382c9131f1edb3504ffd3325f6af467faa816e5c7dfeb1dda1c2.png"
+    },
+    {
+      "id": "xushi-zhijian",
+      "name": "虚实之间True Imagination",
+      "episode_ids": [
+        "podwise:1163867",
+        "podwise:1435878",
+        "podwise:1532262",
+        "podwise:1624932",
+        "podwise:244284",
+        "podwise:244286",
+        "podwise:244290",
+        "podwise:4979991",
+        "podwise:6464885",
+        "podwise:6725892",
+        "podwise:696611",
+        "podwise:7004090",
+        "podwise:7372397",
+        "podwise:7594600",
+        "podwise:7814406",
+        "podwise:8076743",
+        "podwise:8513041",
+        "podwise:936740",
+        "xiaoyuzhou:66bb0e3433591c27bebc4bc8",
+        "xiaoyuzhou:66dfcfe5ee04007d8873981c"
+      ],
+      "medium": "podcast",
+      "creators": [
+        "老饕",
+        "活在当下"
+      ],
+      "platform": "小宇宙",
+      "homepage": "https://www.xiaoyuzhoufm.com/podcast/652fda39f071cb959eef1af4",
+      "schedule": "每周更新",
+      "duration": "约 74 分钟",
+      "duration_sample": "小宇宙 E117–E126 的单集时长中位数",
+      "intro": "黄金为什么到了水贝就换了一种卖法？日程排得更满，生活为什么反而更难掌控？两位主播从商业故事聊到日常选择，带你看价格、规则和习惯怎样影响决定。",
+      "style": "双人对谈，从故事讲到经济学和心理学，再回到身边的例子。",
+      "audience": "喜欢商业故事，也想借别人的经历想清楚自己该怎么选的人。",
+      "picks": [
+        {
+          "episode_id": "podwise:7594600",
+          "topic": "学习与复利",
+          "reason": "读完一本书，下一次遇到陌生问题时能用上什么？从百期回顾里，听两位主播聊学习怎样产生复利。"
+        },
+        {
+          "episode_id": "podwise:6464885",
+          "topic": "技术与社会",
+          "reason": "从修道院的机械钟聊到工时，听一件计时工具怎样改变工作节奏。"
+        },
+        {
+          "episode_id": "podwise:1624932",
+          "topic": "亲子关系",
+          "reason": "从给孩子起名、哄睡聊到三代人一起带娃。父母想给孩子最好的，孩子又怎样改变了父母？"
+        },
+        {
+          "episode_id": "podwise:1532262",
+          "topic": "工作与生活",
+          "reason": "在公司少做一点，回家却愿意为一期播客写上万字的稿子。这样的人算躺平吗？"
+        },
+        {
+          "episode_id": "podwise:1435878",
+          "topic": "高考与选择",
+          "reason": "从一桌亲戚给考生出主意聊起。把录取率、毕业收入和生活成本放在一起，哪些选择还得自己拿主意？"
+        },
+        {
+          "episode_id": "podwise:936740",
+          "topic": "商业与品牌",
+          "reason": "跟着水贝的黄金生意，看创业者怎样用手头的资源先试一小步。"
+        },
+        {
+          "episode_id": "podwise:244290",
+          "topic": "电商出海",
+          "reason": "一家工厂不会外语，也不会投广告，怎么把货卖到海外？跟着一笔 Temu 订单，看平台和工厂各自承担了什么。"
+        }
+      ],
+      "slug": "xushi-zhijian",
+      "profile_public": true,
+      "cover": "covers/cover-f6753577d4f106bfb666d2ea38bdae7d910457d3555d74787e0435022ae1bf49.jpg"
+    }
+  ]
+}
