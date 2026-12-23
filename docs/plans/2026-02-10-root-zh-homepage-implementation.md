@@ -11,6 +11,7 @@
 ### Task 1: Render Chinese Homepage at Root
 
 **Files:**
+
 - Modify: `src/pages/index.astro`
 - Reference: `src/pages/[lang]/index.astro`
 
@@ -22,16 +23,19 @@ Skipped (no test harness). Confirm current behavior shows redirect interstitial 
 
 **Step 3: Write minimal implementation**
 Update `src/pages/index.astro` to render the Chinese homepage directly by:
+
 - Importing the same components and utilities as `src/pages/[lang]/index.astro`.
 - Fetching posts for `lang = "zh"` via `getSortedPosts`.
 - Rendering the same sections (hero, featured posts, recent posts) with `t("zh", ...)` and `HomeIntroZh`.
 
 **Step 4: Run test to verify it passes**
 Manual verification:
+
 - Open `/` and confirm it renders the Chinese homepage without any redirect screen.
 - Confirm `/zh/` still renders correctly and language switcher (if present) still works.
 
 **Step 5: Commit**
+
 ```bash
 git add src/pages/index.astro
 git commit -m "fix: render zh homepage at root"

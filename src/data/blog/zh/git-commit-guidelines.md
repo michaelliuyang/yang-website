@@ -10,6 +10,7 @@ tags:
   - 工程规范
 description: 为什么需要 GitHub Angular Demo 目前Github的Angular项目，就是完全采用规范的G
 ---
+
 # 为什么需要
 
 - 降低Review成本，可以明确知道本次提交的改变和影响
@@ -147,7 +148,7 @@ npm install husky --save-dev
 "husky": {
     "hooks": {
       "commit-msg": "commitlint -E HUSKY_GIT_PARAMS"
-    } 
+    }
 }
 
 # 在项目根目录新增文件commitlint.config.js

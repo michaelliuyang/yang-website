@@ -10,6 +10,7 @@ tags:
   - Engineering Standards
 description: Daily development pain points, the goals of branch management, and our team’s Git branching model.
 ---
+
 # Problems We Face in Day-to-Day Development
 
 - When we need to hotfix a production bug, how should we branch? Do we change `develop` or `master` directly?

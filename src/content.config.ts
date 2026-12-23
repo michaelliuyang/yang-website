@@ -30,12 +30,12 @@ const createBlogSchema = (lang: Lang) =>
   });
 
 // 为每种语言定义独立的集合
-const blogZh = createBlogSchema('zh');
-const blogEn = createBlogSchema('en');
+const blogZh = createBlogSchema("zh");
+const blogEn = createBlogSchema("en");
 
 export const collections = {
-  'blog-zh': blogZh,
-  'blog-en': blogEn,
+  "blog-zh": blogZh,
+  "blog-en": blogEn,
   // 保留旧的 blog 集合名称以保持向后兼容（可选）
   blog: blogZh, // 默认指向中文集合
 };
@@ -45,6 +45,6 @@ export const collections = {
  * @param lang 语言代码
  * @returns 集合名称
  */
-export function getBlogCollection(lang: Lang): 'blog-zh' | 'blog-en' {
-  return `blog-${lang}` as 'blog-zh' | 'blog-en';
+export function getBlogCollection(lang: Lang): "blog-zh" | "blog-en" {
+  return `blog-${lang}` as "blog-zh" | "blog-en";
 }

@@ -12,7 +12,7 @@ tags:
 description: Introduces AIGC definitions, ecosystem, and application scenarios, plus common tools and learning examples.
 ---
 
-***Generative AI (Artificial Intelligence Generated Content)***
+**_Generative AI (Artificial Intelligence Generated Content)_**
 
 ## Definition
 
@@ -166,7 +166,7 @@ MathGPT focuses on explaining problems, solving them, and algorithms. It can gen
 
 Based on current data, MathGPT can cover high school, middle school, and elementary school math. Algebra, word problems, and calculations can all be solved with MathGPT, with clearer reasoning and logic.
 
-***Adapt to change, embrace AIGC, learn to use AIGC tools, and combine them with your work and life so AIGC helps us become better.***
+**_Adapt to change, embrace AIGC, learn to use AIGC tools, and combine them with your work and life so AIGC helps us become better._**
 
 - Conversational assistants: help search, summarize, and organize efficiently (use ChatGPT abroad if possible; otherwise Tencent, Baidu, or Alibaba options)
 - Image and video assistants: use tools like Midjourney and Runway to accelerate posters and outward-facing copy

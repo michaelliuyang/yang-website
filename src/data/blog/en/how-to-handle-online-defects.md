@@ -25,12 +25,12 @@ Discover -> Handle -> Summarize -> Feedback
 
 ## Severity
 
-| Severity | Description | Handling |
-| --- | --- | --- |
-| Critical | Highest level, system or service fully down or unusable | Take emergency measures immediately |
-| Major | Second level, system or service partially down or restricted | Take measures as soon as possible |
-| Normal | General level, no obvious impact to system or service | Handle within a reasonable time to prevent escalation |
-| Minor | Lowest level, small issues or anomalies with no impact | Address gradually during routine maintenance |
+| Severity | Description                                                  | Handling                                              |
+| -------- | ------------------------------------------------------------ | ----------------------------------------------------- |
+| Critical | Highest level, system or service fully down or unusable      | Take emergency measures immediately                   |
+| Major    | Second level, system or service partially down or restricted | Take measures as soon as possible                     |
+| Normal   | General level, no obvious impact to system or service        | Handle within a reasonable time to prevent escalation |
+| Minor    | Lowest level, small issues or anomalies with no impact       | Address gradually during routine maintenance          |
 
 ## Handling Process
 

@@ -21,12 +21,12 @@ A consensus-based estimation method (a game) used to estimate effort for Scrum i
 
 ## Roles
 
-| Participant | Description |
-| --- | --- |
-| Scrum Master (QA) | Facilitates the estimation process |
-| PM | Explains and describes the stories |
-| RD / FE | Developers who estimate |
-| RD TL / FE TL | Judges the reasonableness of story points |
+| Participant       | Description                               |
+| ----------------- | ----------------------------------------- |
+| Scrum Master (QA) | Facilitates the estimation process        |
+| PM                | Explains and describes the stories        |
+| RD / FE           | Developers who estimate                   |
+| RD TL / FE TL     | Judges the reasonableness of story points |
 
 ## Round 1
 
@@ -51,8 +51,8 @@ For agile estimation, some values are adjusted, resulting in the following serie
 
 Point convention: 1 Story Point ~= 1 person-day in ideal conditions (based on average team capability).
 
-| Card | Meaning |
-| --- | --- |
-| 0 | No effort needed |
-| ? | Cannot estimate |
+| Card   | Meaning                                 |
+| ------ | --------------------------------------- |
+| 0      | No effort needed                        |
+| ?      | Cannot estimate                         |
 | Others | Interpret the number as the point value |

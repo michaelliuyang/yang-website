@@ -50,6 +50,7 @@ docker run -p 4321:80 astropaper
 ### 搜索功能
 
 构建过程生成静态搜索索引：
+
 1. `astro build` 创建 `dist/` 目录
 2. `pagefind --site dist` 在 `dist/pagefind/` 生成搜索索引
 3. 索引被复制到 `public/pagefind/` 供客户端通过 `@pagefind/default-ui` 进行搜索
@@ -57,6 +58,7 @@ docker run -p 4321:80 astropaper
 ### OG 图片生成
 
 动态 OG 图片在构建时生成：
+
 - 由 `src/config.ts` 中的 `dynamicOgImage: true` 控制
 - 生成逻辑在 `src/utils/generateOgImages.ts`
 - 模板在 `src/utils/og-templates/`
@@ -66,6 +68,7 @@ docker run -p 4321:80 astropaper
 ### 配置
 
 **站点配置**（`src/config.ts`）：
+
 - `SITE.website`：部署域名（当前为 `https://blog.ly85.dev/`）
 - `SITE.author`：默认作者名称
 - `SITE.postPerPage`：分页时每页文章数
@@ -77,11 +80,13 @@ docker run -p 4321:80 astropaper
 **路径别名**：`@/*` 映射到 `src/*`（在 `tsconfig.json` 中配置）
 
 **环境变量**：
+
 - `PUBLIC_GOOGLE_SITE_VERIFICATION`：可选的 Google 站点验证标签
 
 ### Markdown 处理
 
 在 `astro.config.ts` 中配置：
+
 - **Remark 插件**：`remark-toc`（目录）、`remark-collapse`（可折叠部分）
 - **Shiki 语法高亮**：浅色主题 `min-light`，深色主题 `night-owl`
 - **自定义转换器**：`transformerFileName.js` 用于代码块文件名显示，以及来自 `@shikijs/transformers` 的高亮/差异转换器
