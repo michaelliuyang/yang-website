@@ -12,7 +12,7 @@ tags:
 description: 介绍AIGC的定义、生态与应用场景，并汇总常见工具与学习类示例。
 ---
 
-***生成式人工智能（Artificial Intelligence Generated Content）***
+**_生成式人工智能（Artificial Intelligence Generated Content）_**
 
 ## 定义
 
@@ -168,7 +168,7 @@ MathGPT以讲题、解题、算法等为核心，既能随机生成数学题，�
 
 就目前数据而言，MathGPT能够覆盖高中、初中、小学等数学内容，代数题、应用题、计算题等，相关数学题目都可通过MathGPT来找到相应的答案，解题思路与逻辑也更加清晰明了。
 
-***适应变化，拥抱AIGC，学会使用AIGC工具，结合自己的工作和生活，让AIGC帮助我们变得更好***
+**_适应变化，拥抱AIGC，学会使用AIGC工具，结合自己的工作和生活，让AIGC帮助我们变得更好_**
 
 - 聊天对话类的助手：可以帮忙高效查资料、总结归纳（有条件的用国外ChatGPT，没有条件的可以用腾讯、百度、阿里的）
 - 图片、视频类助手：可以通过Midjourney、Runway等工具，加速海报、对外文案的输出

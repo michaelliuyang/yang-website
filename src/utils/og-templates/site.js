@@ -9,13 +9,11 @@ import loadGoogleFonts from "../loadGoogleFont";
  */
 export default async (lang) => {
   // 根据语言选择对应的配置
-  const title = lang && SITE.i18n?.[lang]?.title
-    ? SITE.i18n[lang].title
-    : SITE.title;
+  const title =
+    lang && SITE.i18n?.[lang]?.title ? SITE.i18n[lang].title : SITE.title;
 
-  const desc = lang && SITE.i18n?.[lang]?.desc
-    ? SITE.i18n[lang].desc
-    : SITE.desc;
+  const desc =
+    lang && SITE.i18n?.[lang]?.desc ? SITE.i18n[lang].desc : SITE.desc;
 
   return satori(
     {
@@ -137,6 +135,6 @@ export default async (lang) => {
       height: 630,
       embedFont: true,
       fonts: await loadGoogleFonts(title + desc + SITE.website),
-    }
+    },
   );
 };

@@ -13,7 +13,7 @@ description: Why summarize? "When actions fail, seek the cause in yourself" (Men
 
 # Why Summarize
 
-> “When actions fail, seek the cause in yourself.” — *Mencius*
+> “When actions fail, seek the cause in yourself.” — _Mencius_
 
 Learning to look for reasons in ourselves can help us become better people.
 

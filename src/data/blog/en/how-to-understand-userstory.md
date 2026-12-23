@@ -25,8 +25,6 @@ So the typical format is:
 
 > As a <type of user>, I want <function or scenario>, so that <value or benefit>.
 >
->
->
 > As a , I want to , so that .
 
 Example: As a registered user, I want to download my photo to my profile so that other users can see what I look like.
@@ -42,22 +40,21 @@ Example: As a registered user, I want to download my photo to my profile so that
 According to the INVEST criteria, user stories should be:
 
 - Independent
-
   - Not dependent on other stories (in reality this is hard, because some stories truly depend on predecessors).
+
 - Negotiable
-
   - Not fixed; can be discussed.
+
 - Valuable
-
   - A user story must bring clear, measurable business value. This means technical practices like refactoring, code cleanup, and architecture design are not stories. It also means a story is a vertical slice; it cannot be just a frontend or backend task.
+
 - Estimable
-
   - Clear enough that the delivery team can estimate its size.
+
 - Small
-
   - Should not exceed what one or two developers can deliver in a single iteration.
-- Testable
 
+- Testable
   - The story must be verifiable with clear acceptance criteria.
 
 ### Our User Story Template
@@ -68,15 +65,9 @@ According to the INVEST criteria, user stories should be:
 
 > Q1: Can stories be split by different clients?
 >
->
->
 > A1: If a story involves two clients (mobile and PC), and the story points are large and handled by different FE engineers, you can split by client.
 >
->
->
 > Q1: If story points are very large, should we split the story?
->
->
 >
 > A1: The standard for splitting is whether it can deliver "user-visible value." It is not directly related to the story point size itself.
 

@@ -29,8 +29,8 @@ export const SITE = {
 
   // i18n configuration
   i18n: {
-    defaultLang: 'zh' as const,
-    locales: ['zh', 'en'] as const,
+    defaultLang: "zh" as const,
+    locales: ["zh", "en"] as const,
     zh: {
       title: "YANG 的博客",
       desc: "🧑‍💻教育SaaS产品研发负责人 💪专注效率工具｜AI工作流｜数字生活实践 🐶普通打工牛马，一娃，一汪",

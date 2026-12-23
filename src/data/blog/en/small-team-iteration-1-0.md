@@ -10,6 +10,7 @@ tags:
   - Engineering Management
 description: You can’t manage what you don’t measure.
 ---
+
 > You can’t manage what you don’t measure. – Peter Drucker\
 > If you can’t measure it, you can’t manage it.
 

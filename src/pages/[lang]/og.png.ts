@@ -3,7 +3,7 @@ import { generateOgImageForSite } from "@/utils/generateOgImages";
 import { i18nConfig, type Lang } from "@/i18n/config";
 
 export async function getStaticPaths() {
-  return i18nConfig.locales.map(lang => ({
+  return i18nConfig.locales.map((lang) => ({
     params: { lang },
     props: { lang },
   }));

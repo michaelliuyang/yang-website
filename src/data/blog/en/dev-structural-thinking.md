@@ -15,7 +15,7 @@ description: Starting from the idea of "begin with the end in mind," this post e
 
 ### People
 
-A few years ago, I was lucky to read *The 7 Habits of Highly Effective People* (search it on Douban if you are interested). It presents a crucial logic for how we live: **"Begin with the end in mind."**
+A few years ago, I was lucky to read _The 7 Habits of Highly Effective People_ (search it on Douban if you are interested). It presents a crucial logic for how we live: **"Begin with the end in mind."**
 
 It tells us to be principle-centered rather than driven by events or appearances. We need stable principles that guide our lives.
 
@@ -37,15 +37,15 @@ That is the core meaning of the compass.
 
 **Goal: the ability to continuously deliver value quickly is the core objective of efficiency improvement.**
 
-| Metric Item | Sub-metric | Description |
-| --- | --- | --- |
-| Delivery throughput | Number of versions delivered per unit time | The number of versions delivered in 1 month or 1 quarter (trend-focused) |
-| Demand response time | Delivery cycle | Average time from demand kickoff to release |
-| - | Development cycle | Average time from coding start to production release |
-| Delivery quality | Bugs per story point / function point | Calculated differently by iteration type |
-| - | Online issues fixed per unit time | The number of online issues fixed in 1 month or 1 quarter |
-| Continuous release capability | Release frequency | Number of releases in 1 month or 1 quarter |
-| - | Release time | Average time from code merge completion to production release |
+| Metric Item                   | Sub-metric                                 | Description                                                              |
+| ----------------------------- | ------------------------------------------ | ------------------------------------------------------------------------ |
+| Delivery throughput           | Number of versions delivered per unit time | The number of versions delivered in 1 month or 1 quarter (trend-focused) |
+| Demand response time          | Delivery cycle                             | Average time from demand kickoff to release                              |
+| -                             | Development cycle                          | Average time from coding start to production release                     |
+| Delivery quality              | Bugs per story point / function point      | Calculated differently by iteration type                                 |
+| -                             | Online issues fixed per unit time          | The number of online issues fixed in 1 month or 1 quarter                |
+| Continuous release capability | Release frequency                          | Number of releases in 1 month or 1 quarter                               |
+| -                             | Release time                               | Average time from code merge completion to production release            |
 
 #### System Availability Metrics
 

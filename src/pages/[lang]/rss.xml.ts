@@ -7,7 +7,7 @@ import { i18nConfig, type Lang } from "@/i18n/config";
 import { getLocalizedPath } from "@/i18n/utils";
 
 export async function getStaticPaths() {
-  return i18nConfig.locales.map(lang => ({
+  return i18nConfig.locales.map((lang) => ({
     params: { lang },
     props: { lang },
   }));
@@ -30,7 +30,7 @@ export async function GET(context: APIContext) {
     title: siteTitle,
     description: siteDesc,
     site: SITE.website,
-    items: posts.map(post => {
+    items: posts.map((post) => {
       const { data, id, filePath, body } = post;
       const renderedHtml = (post as { rendered?: { html?: string } }).rendered
         ?.html;

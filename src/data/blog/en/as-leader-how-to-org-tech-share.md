@@ -10,6 +10,7 @@ tags:
   - Engineering Management
 description: Clarify the purpose of tech sharing, who benefits (company, team, individual), and the outcomes you expect.
 ---
+
 # Purpose
 
 First, we need to clarify why we’re doing this. What value does it create, and what outcomes do we expect? The “everyone” here includes three parties: the company, the team, and the individual. Each has different expectations from tech learning and sharing. Here are the key purposes:

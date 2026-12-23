@@ -16,7 +16,7 @@ function svgBufferToPngBuffer(svg: string) {
  * @returns PNG 图片缓冲区
  */
 export async function generateOgImageForPost(
-  post: CollectionEntry<"blog-zh" | "blog-en">
+  post: CollectionEntry<"blog-zh" | "blog-en">,
 ) {
   const svg = await postOgImage(post);
   return svgBufferToPngBuffer(svg);
