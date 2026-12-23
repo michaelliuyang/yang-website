@@ -12,15 +12,20 @@ export function getStaticPaths() {
       i18nConfig.locales.map((lang) => ({
         params: { lang, slug: show.slug },
         props: { show },
-      }))
+      })),
     );
 }
 const { lang } = Astro.params;
 const { show } = Astro.props;
 const text = listeningCopy[lang];
-const items = episodes.filter((e) => e.show_id === show.id);
+const items = episodes
+  .filter((e) => e.show_id === show.id)
+  .sort((a, b) => b.released_at.localeCompare(a.released_at));
+const picksById = new Map(show.picks.map((pick) => [pick.episode_id, pick]));
+const recommended = items.filter((e) => picksById.has(e.id));
+const remaining = items.filter((e) => !picksById.has(e.id));
 const facts = [show.schedule, show.duration, show.duration_sample].filter(
-  Boolean
+  Boolean,
 );
 ---
 
@@ -73,22 +78,36 @@ const facts = [show.schedule, show.duration, show.duration_sample].filter(
     )
   }
   {
-    show.picks.length > 0 && (
+    recommended.length > 0 && (
       <section>
         <h2>{text.picks}</h2>
-        <ul class="grid gap-3 sm:grid-cols-2">
-          {show.picks.map((p) => {
-            const e = items.find((e) => e.id === p.episode_id)!;
+        <ul>
+          {recommended.map((episode) => {
+            const pick = picksById.get(episode.id)!;
+            const href = `/${lang}/listening/episodes/${episode.slug}/`;
             return (
-              <li>
-                <a
-                  href={`/${lang}/listening/episodes/${e.slug}/`}
-                  class="hover:border-accent block h-full rounded-lg border p-4"
-                >
-                  <span class="text-accent text-sm">{p.topic} →</span>
-                  <h3 class="mt-2 font-semibold">{e.title}</h3>
-                  <p class="text-secondary mt-2 text-sm">{p.reason}</p>
-                </a>
+              <li class="border-b border-dashed py-5 first:pt-0 last:border-0 last:pb-0">
+                <span class="text-accent text-sm font-medium">
+                  {pick.topic}
+                </span>
+                <h3 class="mt-1 text-lg font-semibold">
+                  <a href={href}>{episode.title}</a>
+                </h3>
+                <p class="text-secondary mt-1">{pick.reason}</p>
+                <div class="text-accent mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+                  {episode.listen_url && (
+                    <a
+                      class="hover:underline"
+                      href={episode.listen_url}
+                      rel="noreferrer"
+                    >
+                      {text.original} ↗
+                    </a>
+                  )}
+                  <a class="hover:underline" href={href}>
+                    {text.read} →
+                  </a>
+                </div>
               </li>
             );
           })}
@@ -96,11 +115,23 @@ const facts = [show.schedule, show.duration, show.duration_sample].filter(
       </section>
     )
   }
-  <section>
-    <h2>{text.episodes}</h2><ListeningEpisodes
-      {lang}
-      {items}
-      showName={false}
-    />
-  </section>
+  {
+    remaining.length > 0 && (
+      <section>
+        {recommended.length ? (
+          <details>
+            <summary class="hover:text-accent cursor-pointer font-medium">
+              {text.otherEpisodes(remaining.length)}
+            </summary>
+            <ListeningEpisodes {lang} items={remaining} showName={false} />
+          </details>
+        ) : (
+          <>
+            <h2>{text.episodes}</h2>
+            <ListeningEpisodes {lang} items={remaining} showName={false} />
+          </>
+        )}
+      </section>
+    )
+  }
 </ListeningPage>

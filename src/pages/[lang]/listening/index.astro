@@ -24,13 +24,6 @@ const latest = shared.filter((e) => !featured.includes(e)).slice(0, 5);
     </p>
   </div>
   {
-    episodes.length > 0 && (
-      <a class="source-link text-sm" href={`/${lang}/listening/archive/`}>
-        {text.all} ({episodes.length}) →
-      </a>
-    )
-  }
-  {
     !episodes.length && (
       <>
         <div class="bg-muted mt-7 flex items-center gap-3 rounded-lg px-4 py-3 text-sm">
@@ -62,27 +55,42 @@ const latest = shared.filter((e) => !featured.includes(e)).slice(0, 5);
   {
     profiles.length > 0 && (
       <section>
-        <h2>{text.shows}</h2>
-        <ul class="grid gap-3 sm:grid-cols-2">
+        <h2>{text.recommendedShows}</h2>
+        <ul>
           {profiles.map((s) => (
-            <li>
+            <li class="border-b border-dashed py-5 first:pt-1 last:border-0 last:pb-0">
               <a
                 href={`/${lang}/listening/shows/${s.slug}/`}
-                class="hover:border-accent flex h-full items-center gap-4 rounded-lg border p-3"
+                class="group grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 sm:items-start sm:gap-x-5"
               >
-                {coverFor(s) ? (
-                  <img src={coverFor(s)} alt="" class="artwork" />
-                ) : (
-                  <Tape class="w-14 shrink-0" aria-hidden="true" />
-                )}
-                <div>
-                  <h3 class="font-semibold">
-                    {s.name} <span class="text-accent">→</span>
-                  </h3>
-                  <p class="text-secondary mt-1 text-sm">
-                    {s.creators?.join(" · ")}
-                  </p>
+                <div class="sm:row-span-3">
+                  {coverFor(s) ? (
+                    <img
+                      src={coverFor(s)}
+                      alt=""
+                      class="size-16 rounded-lg object-cover sm:size-24"
+                    />
+                  ) : (
+                    <Tape class="w-16 sm:w-24" aria-hidden="true" />
+                  )}
                 </div>
+                <div>
+                  <h3 class="text-lg font-semibold">{s.name}</h3>
+                  {s.creators && s.creators.length > 0 && (
+                    <div class="meta mt-1">{s.creators?.join(" · ")}</div>
+                  )}
+                </div>
+                {s.intro && (
+                  <p class="text-secondary col-span-2 text-sm sm:col-span-1">
+                    {s.intro}
+                  </p>
+                )}
+                <span class="text-accent col-span-2 text-sm font-medium group-hover:underline sm:col-span-1">
+                  {text.profile}
+                  {s.picks.length > 0 &&
+                    " · " + text.picks + " (" + s.picks.length + ")"}{" "}
+                  →
+                </span>
               </a>
             </li>
           ))}
@@ -121,6 +129,13 @@ const latest = shared.filter((e) => !featured.includes(e)).slice(0, 5);
         <h2>{text.recent}</h2>
         <ListeningEpisodes {lang} items={latest} />
       </section>
+    )
+  }
+  {
+    episodes.length > 0 && (
+      <a class="source-link text-sm" href={`/${lang}/listening/archive/`}>
+        {text.all} ({episodes.length}) →
+      </a>
     )
   }
 </ListeningPage>
