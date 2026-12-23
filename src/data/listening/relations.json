@@ -1,4 +1,35 @@
 {
   "schema_version": 1,
-  "relations": []
+  "relations": [
+    {
+      "id": "audience-reference-point",
+      "type": "boundary",
+      "question": "判断一个产品有没有用，应该先问谁在和什么比较？",
+      "description": "E028 用燃油车用户说明参照物可能变化，#009 用桌宠说明企业与娱乐用户的目标不同。",
+      "conditions": [
+        "先识别原有替代方案和目标受众",
+        "个案只能提出需求假设，仍需触达、留存或成交证据"
+      ],
+      "episode_ids": [
+        "podwise:1163867",
+        "xiaoyuzhou:6af0b82eb4a4e20202f6bda7"
+      ],
+      "slug": "audience-reference-point"
+    },
+    {
+      "id": "platform-entry-and-control",
+      "type": "complement",
+      "question": "平台降低接入门槛后，参与者能一直留在场内吗？",
+      "description": "E010 讲商家把运营交给平台后的同款比价，Next Token 第 013 期讨论平台吸引新流量时放出的工具权限。两边都要追问，投入之后谁能改变参与条件。",
+      "conditions": [
+        "分开核对商家的曝光规则与开发者的接口权限，两种安排的约束不同。",
+        "以录制时的描述为线索，实际投入前重查适用条款和退出成本。"
+      ],
+      "episode_ids": [
+        "podwise:244290",
+        "xiaoyuzhou:6b15ae988b841ef58e578cb6"
+      ],
+      "slug": "platform-entry-and-control"
+    }
+  ]
 }
