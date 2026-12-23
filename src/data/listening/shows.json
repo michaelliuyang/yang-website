@@ -34,6 +34,16 @@
           "episode_id": "xiaoyuzhou:6b1ec5ec8b841ef58e632236",
           "topic": "视频创作",
           "reason": "视频生成越来越便宜，客户还愿意为创作者的哪些判断付费？"
+        },
+        {
+          "episode_id": "xiaoyuzhou:6b15ae988b841ef58e578cb6",
+          "topic": "平台与 Agent",
+          "reason": "录制时还在聊抖音 CLI 能做什么，片头就补上了权限收回的更正。做 Agent 产品，哪些能力能放心交给平台？"
+        },
+        {
+          "episode_id": "xiaoyuzhou:6b0fdc498b841ef58e50e6d9",
+          "topic": "AI 与时间",
+          "reason": "剪片、发播客可以交给 AI，订票、约饭呢？这场年终对谈还追问，省下来的时间最后归谁支配。"
         }
       ],
       "slug": "next-token",
@@ -80,14 +90,39 @@
       "audience": "喜欢商业故事，也想借别人的经历想清楚自己该怎么选的人。",
       "picks": [
         {
-          "episode_id": "podwise:936740",
-          "topic": "商业与品牌",
-          "reason": "跟着水贝的黄金生意，看创业者怎样用手头的资源先试一小步。"
+          "episode_id": "podwise:7594600",
+          "topic": "学习与复利",
+          "reason": "读完一本书，下一次遇到陌生问题时能用上什么？从百期回顾里，听两位主播聊学习怎样产生复利。"
         },
         {
           "episode_id": "podwise:6464885",
           "topic": "技术与社会",
           "reason": "从修道院的机械钟聊到工时，听一件计时工具怎样改变工作节奏。"
+        },
+        {
+          "episode_id": "podwise:1624932",
+          "topic": "亲子关系",
+          "reason": "从给孩子起名、哄睡聊到三代人一起带娃。父母想给孩子最好的，孩子又怎样改变了父母？"
+        },
+        {
+          "episode_id": "podwise:1532262",
+          "topic": "工作与生活",
+          "reason": "在公司少做一点，回家却愿意为一期播客写上万字的稿子。这样的人算躺平吗？"
+        },
+        {
+          "episode_id": "podwise:1435878",
+          "topic": "高考与选择",
+          "reason": "从一桌亲戚给考生出主意聊起。把录取率、毕业收入和生活成本放在一起，哪些选择还得自己拿主意？"
+        },
+        {
+          "episode_id": "podwise:936740",
+          "topic": "商业与品牌",
+          "reason": "跟着水贝的黄金生意，看创业者怎样用手头的资源先试一小步。"
+        },
+        {
+          "episode_id": "podwise:244290",
+          "topic": "电商出海",
+          "reason": "一家工厂不会外语，也不会投广告，怎么把货卖到海外？跟着一笔 Temu 订单，看平台和工厂各自承担了什么。"
         }
       ],
       "slug": "xushi-zhijian",
