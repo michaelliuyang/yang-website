@@ -14,7 +14,7 @@ description: 1.0阶段 1.0 一切从需求开始 在「1.0」阶段实施和使�
 
 # 1.0阶段
 
-[1.0](/posts/small-team-iteration-1.0)
+[1.0](/zh/posts/small-team-iteration-1-0/)
 
 # 一切从需求开始
 

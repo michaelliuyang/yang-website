@@ -6,13 +6,14 @@ import CommandPalette from "./CommandPalette.astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import { listeningCopy } from "@/data/listeningCopy";
 import { SITE } from "@/config";
+import { getLanguagePaths } from "@/i18n/paths";
 import { getLangFromUrl, t } from "@/i18n/utils";
 
 const { pathname } = Astro.url;
 const lang = getLangFromUrl(pathname);
 const [, , currentSection] = pathname.split("/");
 const activePage = Astro.props.activeNav ?? currentSection;
-const pathWithoutLang = pathname.replace(/^\/(zh|en)(?=\/|$)/, "") || "/";
+const languagePaths = await getLanguagePaths(pathname);
 const links = [
   { path: "posts", label: t(lang, "nav.posts") },
   { path: "projects", label: t(lang, "nav.projects") },
@@ -76,8 +77,8 @@ export interface Props {
           </button>
         )
       }
-      <CommandPalette {lang} {links} {pathWithoutLang} />
-      <LanguageSwitcher currentLang={lang} currentPath={pathWithoutLang} />
+      <CommandPalette {lang} {links} {languagePaths} />
+      <LanguageSwitcher currentLang={lang} {languagePaths} />
     </div>
   </div>
 </header>

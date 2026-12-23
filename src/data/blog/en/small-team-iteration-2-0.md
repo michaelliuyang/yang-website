@@ -13,7 +13,7 @@ description: "From 1.0 to 2.0: after applying 1.0, we found many practical issue
 
 # Phase 1.0
 
-[1.0](/posts/small-team-iteration-1.0)
+[1.0](/en/posts/small-team-iteration-1-0/)
 
 # Everything Starts from Requirements
 

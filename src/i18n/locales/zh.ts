@@ -95,6 +95,7 @@ export default {
       placeholder: '搜索文章...',
       dev_warning: '开发模式警告！搜索功能仅在生产构建后可用。运行',
       dev_command: 'pnpm run build',
+      error: '搜索加载失败，请刷新页面重试。',
     },
     404: {
       title: '页面未找到',

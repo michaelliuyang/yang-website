@@ -1,0 +1,3 @@
+# Managed by pnpm and the public podcast exporter.
+pnpm-lock.yaml
+src/data/listening/*.json
