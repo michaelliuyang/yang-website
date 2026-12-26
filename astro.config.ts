@@ -11,12 +11,28 @@ import {
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import { SITE } from "./src/config";
 
-// https://astro.build/config
+import listening from "./src/data/listening/episodes.json";
+
+// Retain previously shared links only while their destination is public.
+const redirects: Record<string, string> = {};
+const episodes: { slug: string; redirect_from: string | null }[] =
+  listening.episodes;
+for (const episode of episodes) {
+  if (!episode.redirect_from) continue;
+  for (const lang of ["zh", "en"]) {
+    const base = "/" + lang + "/listening/episodes/";
+    redirects[base + episode.redirect_from] = base + episode.slug + "/";
+  }
+}
+
 export default defineConfig({
   site: SITE.website,
+  redirects,
   integrations: [
     sitemap({
-      filter: (page) => SITE.showArchives || !page.endsWith("/archives"),
+      filter: (page) =>
+        !Object.hasOwn(redirects, new URL(page).pathname.replace(/\/$/, "")) &&
+        (SITE.showArchives || !page.endsWith("/archives")),
       i18n: {
         defaultLocale: "zh",
         locales: {
