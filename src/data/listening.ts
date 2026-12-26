@@ -25,6 +25,15 @@ const showSchema = z.object({
     .string()
     .regex(/^covers\/cover-[a-f0-9]{64}\.(png|jpg)$/)
     .optional(),
+  comparisons: z
+    .array(
+      z.object({
+        title: z.string().min(1),
+        text: z.string().min(1),
+        episode_ids: z.array(z.string()).min(1),
+      }),
+    )
+    .default([]),
   picks: z
     .array(
       z.object({
@@ -34,6 +43,28 @@ const showSchema = z.object({
       }),
     )
     .default([]),
+});
+const cue = z.object({
+  time: z.string().regex(/^(?:\d+:)?[0-5]\d:[0-5]\d$/),
+  title: z.string().min(1),
+  text: z.string().min(1),
+});
+const reading = z.object({
+  participants: z.array(z.string().min(1)).min(1),
+  hook: z.string(),
+  moments: z
+    .array(cue.extend({ recap: z.string().min(1), url: https.nullable() }))
+    .min(3)
+    .max(5),
+  highlights: z.record(
+    z.enum(["产品与工具", "实践", "趋势", "观点"]),
+    z.array(cue),
+  ),
+  knowledge: z.record(
+    z.enum(["方法与应用", "观点与分歧", "书籍与研究"]),
+    z.string(),
+  ),
+  reflection: z.string(),
 });
 const episodeSchema = z.object({
   id: z.string(),
@@ -50,24 +81,9 @@ const episodeSchema = z.object({
   topics: z.array(slug),
   related_episodes: z.array(z.string()),
   verification,
-  verification_note: z.string(),
-  evidence: z.array(
-    z.object({
-      timestamp: z.string(),
-      statement: z.string(),
-      speaker: z.string(),
-      status: verification,
-      type: z.enum([
-        "participant_view",
-        "host_view",
-        "guest_view",
-        "personal_testimony",
-        "reported_claim",
-        "prediction",
-        "editorial_synthesis",
-      ]),
-    }),
-  ),
+  reading: reading.nullable(),
+  sponsor: z.string().nullable(),
+  redirect_from: slug.nullable(),
 });
 
 export type Episode = z.infer<typeof episodeSchema>;
@@ -84,7 +100,7 @@ export const { shows } = z
   .object({ schema_version: version, shows: z.array(showSchema) })
   .parse(showsFile);
 export const { episodes } = z
-  .object({ schema_version: version, episodes: z.array(episodeSchema) })
+  .object({ schema_version: z.literal(2), episodes: z.array(episodeSchema) })
   .parse(episodesFile);
 const { topics } = z
   .object({
@@ -117,11 +133,25 @@ for (const rows of [shows, episodes]) {
   )
     throw new Error("Duplicate listening slug or ID");
 }
+const routes = new Set(episodes.map((e) => e.slug));
 for (const e of episodes) {
+  if (e.redirect_from) {
+    if (routes.has(e.redirect_from))
+      throw new Error("Duplicate listening redirect");
+    routes.add(e.redirect_from);
+  }
   if (!showsById.has(e.show_id) || e.topics.some((t) => !topicNames.has(t)))
     throw new Error("Unknown show or topic for " + e.slug);
 }
 for (const s of shows) {
+  if (
+    s.comparisons.some((group) =>
+      group.episode_ids.some(
+        (id) => !episodes.some((e) => e.id === id && e.show_id === s.id),
+      ),
+    )
+  )
+    throw new Error("Unknown episode in comparison");
   if (s.cover && !coverFor(s)) throw new Error("Missing cover for " + s.slug);
   if (
     s.picks.some(

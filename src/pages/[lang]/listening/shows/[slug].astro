@@ -116,6 +116,36 @@ const facts = [show.schedule, show.duration, show.duration_sample].filter(
     )
   }
   {
+    show.comparisons.length > 0 && (
+      <section>
+        <h2>{text.compare}</h2>
+        {show.comparisons.map((group) => (
+          <details class="comparison border-b border-dashed py-4 last:border-0">
+            <summary class="hover:text-accent cursor-pointer font-semibold">
+              {group.title}
+            </summary>
+            <p class="mt-3">{group.text}</p>
+            <ul class="mt-4 space-y-2">
+              {group.episode_ids.map((id) => {
+                const e = items.find((item) => item.id === id)!;
+                return (
+                  <li>
+                    <a
+                      class="text-accent text-sm font-medium hover:underline"
+                      href={`/${lang}/listening/episodes/${e.slug}/`}
+                    >
+                      {e.title} →
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </details>
+        ))}
+      </section>
+    )
+  }
+  {
     remaining.length > 0 && (
       <section>
         {recommended.length ? (

@@ -10,12 +10,18 @@ export function getStaticPaths() {
     i18nConfig.locales.map((lang) => ({
       params: { lang, slug: episode.slug },
       props: { episode },
-    }))
+    })),
   );
 }
 const { lang } = Astro.params;
 const { episode: e } = Astro.props;
 const s = showFor(e);
+const guide = e.reading;
+function groups<T extends object>(data: T) {
+  return Object.entries(data) as [keyof T, NonNullable<T[keyof T]>][];
+}
+const highlights = guide ? groups(guide.highlights) : [];
+const knowledge = guide ? groups(guide.knowledge) : [];
 const text = listeningCopy[lang];
 const related = episodes.filter((item) => e.related_episodes.includes(item.id));
 ---
@@ -40,6 +46,13 @@ const related = episodes.filter((item) => e.related_episodes.includes(item.id));
       }
     </div>
     <h1>{e.title}</h1>
+    {
+      guide && (
+        <p class="text-secondary mt-3 text-sm">
+          {guide.participants.join(" · ")}
+        </p>
+      )
+    }
     <div class="meta mt-4">
       <time datetime={e.released_at}>{text.released} {e.released_at}</time>
       {
@@ -73,41 +86,107 @@ const related = episodes.filter((item) => e.related_episodes.includes(item.id));
       )
     }
     {
+      guide?.hook && !highlights.length && (
+        <p class="lead border-accent mt-6 border-l-2 pl-4 font-medium">
+          {guide.hook}
+        </p>
+      )
+    }
+    {
       e.summary && (
         <section>
-          <>
-            <h2>{text.summary}</h2>
-            <p>{e.summary}</p>
-          </>
+          <h2>{text.summary}</h2>
+          <p>{e.summary}</p>
         </section>
       )
     }
     {
-      e.evidence.length > 0 && (
-        <section>
-          <h2>{text.moments}</h2>
-          <p class="text-secondary mb-6 text-sm">
-            {text.labels[e.verification]} · {e.verification_note || text.check}
-          </p>
-          <ol class="ml-1 border-l">
-            {e.evidence.map((point) => (
-              <li class="relative pb-6 pl-5 last:pb-0">
-                <span class="bg-accent absolute top-1.5 -left-1 size-2 rounded-full" />
-                <div class="meta">
-                  <span class="text-accent font-mono">
-                    {point.timestamp.replace("-", "–")}
+      guide && (
+        <>
+          {highlights.length > 0 && (
+            <section>
+              <h2>{text.chapters}</h2>
+              <fieldset class="topics" aria-label={text.chapters}>
+                {highlights.map(([name, rows], index) => (
+                  <>
+                    <input
+                      class="sr-only"
+                      type="radio"
+                      name="highlights"
+                      id={"group-" + index}
+                      checked={index === 0}
+                    />
+                    <label for={"group-" + index}>{text.grouped[name]}</label>
+                    <ul class="space-y-5" lang="zh">
+                      {rows.map((row) => (
+                        <li>
+                          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                            <span class="stamp">{row.time}</span>
+                            <h3 class="font-semibold">{row.title}</h3>
+                          </div>
+                          <p class="mt-1">{row.text}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ))}
+              </fieldset>
+            </section>
+          )}
+          <section>
+            <h2>{text.moments}</h2>
+            {guide.moments.map((moment) => (
+              <details class="fold">
+                <summary>
+                  <span class="stamp">{moment.time}</span>
+                  <span class="flex-1">
+                    <strong>{moment.title}</strong>
+                    <span class="text-secondary mt-1 block text-sm leading-relaxed">
+                      {moment.recap}
+                    </span>
                   </span>
-                  <span>
-                    {point.speaker !== "unknown" && point.speaker + " · "}
-                    {text.labels[point.type]}
-                  </span>
-                  <span>{text.labels[point.status]}</span>
+                </summary>
+                <div class="pb-5">
+                  <p>{moment.text}</p>
+                  {moment.url && (
+                    <a
+                      href={moment.url}
+                      rel="noreferrer"
+                      class="source-link text-sm"
+                    >
+                      {text.originalChapter} ↗
+                    </a>
+                  )}
                 </div>
-                <p class="mt-1">{point.statement}</p>
-              </li>
+              </details>
             ))}
-          </ol>
-        </section>
+          </section>
+          {knowledge.map(([name, content]) => (
+            <section>
+              <h2>{text.grouped[name]}</h2>
+              {content.split("\n\n").map((line) => {
+                const [title, body] = line.split(/　(.+)/s);
+                return (
+                  <p class="mt-3">
+                    {body ? (
+                      <>
+                        <strong>{title}</strong>　{body}
+                      </>
+                    ) : (
+                      line
+                    )}
+                  </p>
+                );
+              })}
+            </section>
+          ))}
+          {guide.reflection && (
+            <section>
+              <h2>{text.reflection}</h2>
+              <p>{guide.reflection}</p>
+            </section>
+          )}
+        </>
       )
     }
     {
@@ -120,6 +199,19 @@ const related = episodes.filter((item) => e.related_episodes.includes(item.id));
         </section>
       )
     }
+    <footer
+      data-pagefind-ignore
+      class="text-secondary mt-8 border-t pt-5 text-sm"
+    >
+      {
+        e.sponsor && (
+          <p>
+            {text.sponsor} · {e.sponsor}
+          </p>
+        )
+      }
+      <p>{text.source[e.verification]}{" "}{text.notice}</p>
+    </footer>
   </article>
   {
     related.length > 0 && (
@@ -132,3 +224,84 @@ const related = episodes.filter((item) => e.related_episodes.includes(item.id));
     )
   }
 </ListeningPage>
+
+<style>
+  .topics {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+    row-gap: 0.25rem;
+    min-width: 0;
+  }
+  .topics label {
+    padding: 0.4rem 0;
+    border-bottom: 2px solid transparent;
+    color: var(--secondary);
+    cursor: pointer;
+    font-weight: 550;
+    font-size: 0.94rem;
+  }
+  .topics label:hover,
+  .topics input:checked + label {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .topics input:focus-visible + label {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .topics ul {
+    display: none;
+    order: 1;
+    width: 100%;
+    padding-top: 1rem;
+  }
+  .topics input:checked + label + ul {
+    display: block;
+  }
+  .lead {
+    font-size: 1.05rem;
+  }
+  .stamp {
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-size: 0.9rem;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .fold + .fold {
+    border-top: 1px dashed var(--border);
+  }
+  .fold summary {
+    list-style: none;
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+    padding-block: 1rem;
+    cursor: pointer;
+    line-height: 1.65;
+  }
+  .fold summary::-webkit-details-marker {
+    display: none;
+  }
+  .fold summary::after {
+    content: "+";
+    margin-left: auto;
+    font: 1.1rem var(--font-mono);
+    color: var(--accent);
+  }
+  .fold[open] summary::after {
+    content: "−";
+  }
+  .fold summary:hover strong {
+    color: var(--accent);
+  }
+  @media (max-width: 480px) {
+    .fold summary {
+      gap: 0.55rem;
+    }
+    .stamp {
+      font-size: 0.8rem;
+    }
+  }
+</style>
