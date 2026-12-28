@@ -1,7 +1,6 @@
 ---
 import Header from "./Header.astro";
 import Footer from "./Footer.astro";
-import AskYang from "./AskYang.astro";
 import Hero from "./HomeHero.astro";
 import Icon from "./HomeIcon.astro";
 import WalkStory from "./WalkStory.astro";
@@ -226,7 +225,6 @@ const date = new Intl.DateTimeFormat("sv-SE", { timeZone: SITE.timezone });
         }
       </section>
     </div>
-    <AskYang {lang} {walks} />
   </main>
   <Footer wide />
 </Layout>
