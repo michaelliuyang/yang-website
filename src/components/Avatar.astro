@@ -1,0 +1,23 @@
+---
+interface Props {
+  size?: number;
+}
+const { size = 36 } = Astro.props;
+---
+
+<img width={size} height={size} alt="" src="/assets/yang-avatar.png" />
+<style>
+  img {
+    flex: none;
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 85%,
+      74% 85%,
+      63% 96%,
+      40% 96%,
+      25% 85%,
+      0 85%
+    );
+  }
+</style>

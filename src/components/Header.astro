@@ -2,6 +2,7 @@
 import IconMoon from "@/assets/icons/IconMoon.svg";
 import IconSearch from "@/assets/icons/IconSearch.svg";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
+import Avatar from "./Avatar.astro";
 import CommandPalette from "./CommandPalette.astro";
 import Menu from "@/assets/icons/IconMenuDeep.svg";
 
@@ -42,7 +43,7 @@ export interface Props {
       href={lang === "zh" ? "/" : "/en/"}
       aria-label="YANG"
     >
-      yang<span>@</span>ly85<span>:~$</span>
+      <Avatar />yang<span>@</span>ly85<span>:~$</span>
     </a>
     <nav id="site-nav" aria-label={t(lang, "nav.main_navigation")}>
       <a
@@ -141,10 +142,15 @@ export interface Props {
     border-bottom: 1px solid var(--border);
   }
   .terminal-brand {
+    display: flex;
+    align-items: center;
     font: 700 1.06rem var(--font-mono);
     letter-spacing: -0.055em;
     white-space: nowrap;
     justify-self: start;
+  }
+  .terminal-brand :global(img) {
+    margin-right: 0.55rem;
   }
   .terminal-brand span,
   nav a:hover,
@@ -179,6 +185,11 @@ export interface Props {
     .site-header-inner {
       grid-template-columns: 1fr auto;
       min-height: 4.2rem;
+    }
+    .terminal-brand :global(img) {
+      width: 30px;
+      height: 30px;
+      margin-right: 0.4rem;
     }
     .menu {
       display: grid;
