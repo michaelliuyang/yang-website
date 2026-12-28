@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import walk from "@/assets/images/walk.webp";
+import night from "@/assets/images/walk-night.webp";
 import smile from "@/assets/coffee-bean/smile.webp";
 import Icon from "./HomeIcon.astro";
 import type { Lang } from "@/i18n/config";
@@ -15,7 +16,8 @@ const zh = lang === "zh";
   <div>
     <h1>
       YANG<svg viewBox="0 0 24 24" aria-hidden="true"
-        ><path d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17"></path></svg>
+        ><path d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17"></path></svg
+      >
     </h1>
     {
       zh ? (
@@ -73,16 +75,24 @@ const zh = lang === "zh";
     }
   </div>
   <figure>
-    <Image
-      src={walk}
-      widths={[440, 740, 1060, 1320]}
-      sizes="(max-width:810px) min(92vw, 530px), (max-width:1280px) 51vw, 644px"
-      quality={88}
-      priority
-      alt={zh
-        ? "戴着白色 AirPods、背着橙色双肩包，牵着咖啡豆在河边散步。"
-        : "Walking Coffee Bean by the river in white AirPods and an orange backpack."}
-    />
+    {
+      [walk, night].map((src) => (
+        <Image
+          src={src}
+          class={src === night ? "hidden dark:block" : "dark:hidden"}
+          widths={[440, 740, 1060, 1320]}
+          sizes="(max-width:810px) min(92vw, 530px), (max-width:1280px) 51vw, 644px"
+          quality={88}
+          loading={src === night ? "lazy" : "eager"}
+          fetchpriority="high"
+          alt={
+            zh
+              ? "戴着绿色针织帽、墨镜和白色 AirPods，背着橙色双肩包，牵着咖啡豆在河边散步。"
+              : "Walking Coffee Bean by the river in a green beanie, sunglasses, white AirPods and an orange backpack."
+          }
+        />
+      ))
+    }
     <a class="bean" href={`/${lang}/coffee-bean/`} data-dialog="bean-photo">
       <svg
         viewBox="0 0 50 32"
@@ -100,7 +110,8 @@ const zh = lang === "zh";
   >
     <form method="dialog">
       <span>{zh ? "家里的老二" : "The youngest in the family"}</span><button
-        aria-label={zh ? "关闭" : "Close"}>×</button>
+        aria-label={zh ? "关闭" : "Close"}>×</button
+      >
     </form>
     <div class="sheet-body">
       <Image
@@ -127,7 +138,7 @@ const zh = lang === "zh";
     display: grid;
     grid-template-columns: 47% 53%;
     align-items: center;
-    padding: 30px 0 40px;
+    padding: 18px 0 26px;
   }
   h1 {
     font:
@@ -182,7 +193,6 @@ const zh = lang === "zh";
     margin-left: -2%;
   }
   :global([data-theme="dark"]) figure img {
-    filter: invert(1) hue-rotate(180deg) saturate(1.4);
     mix-blend-mode: screen;
   }
   .bean {
@@ -215,7 +225,7 @@ const zh = lang === "zh";
   @media (max-width: 810px) {
     .hero {
       grid-template-columns: 1fr;
-      padding: 33px 0 24px;
+      padding: 24px 0 20px;
     }
     .bio {
       font-size: clamp(14px, 4.18vw, 20px);

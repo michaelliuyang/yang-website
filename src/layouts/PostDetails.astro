@@ -2,6 +2,7 @@
 import { render, type CollectionEntry } from "astro:content";
 import { getWalks } from "@/data/walks";
 import Layout from "@/layouts/Layout.astro";
+import Avatar from "@/components/Avatar.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Tag from "@/components/Tag.astro";
@@ -108,7 +109,21 @@ const nextPost =
     <h1 transition:name={slugifyStr(title)} class="page-title mt-6">
       {title}
     </h1>
-    <div class="my-2 flex items-center gap-2">
+    <div class="my-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+      {
+        author === SITE.author ? (
+          <a
+            class="inline-flex items-center gap-2 text-sm font-semibold hover:text-accent"
+            href={`/${lang}/about/`}
+            rel="author"
+          >
+            <Avatar size={24} />
+            {author}
+          </a>
+        ) : (
+          <span>{author}</span>
+        )
+      }
       <Datetime {pubDatetime} {modDatetime} {timezone} {lang} size="lg" />
       <span
         aria-hidden="true"
