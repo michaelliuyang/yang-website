@@ -1,5 +1,6 @@
 ---
 import type { Lang } from "@/i18n/config";
+import { episodes } from "@/data/listening";
 import { SITE } from "@/config";
 import { getLocalizedPath, t } from "@/i18n/utils";
 import { getPath } from "@/utils/getPath";
@@ -15,8 +16,8 @@ const { lang, links, languagePaths } = Astro.props;
 const zh = lang === "zh";
 const title = zh ? "命令面板" : "Command palette";
 const prompt = zh
-  ? "跳转页面、查找文章标题…"
-  : "Jump to a page or find a post by title…";
+  ? "跳转页面、查找文章和听记…"
+  : "Jump to a page or find posts and podcasts…";
 const alternateLang = zh ? "en" : "zh";
 const posts = await getSortedPosts(lang);
 ---
@@ -81,6 +82,22 @@ const posts = await getSortedPosts(lang);
           </li>
         ))
       }
+      {
+        episodes.map((episode) => (
+          <li hidden>
+            <a
+              href={`/${lang}/listening/episodes/${episode.slug}/`}
+              data-post
+              data-keywords={episode.slug}
+            >
+              <span class="text-accent text-xs">
+                {zh ? "听记" : "Podcast"} ·{" "}
+              </span>
+              {episode.title}
+            </a>
+          </li>
+        ))
+      }
       <li>
         <a data-full-search href={`/${lang}/search/`}
           >{zh ? "全文搜索 →" : "Full-text search →"}</a
@@ -139,6 +156,11 @@ const posts = await getSortedPosts(lang);
           dialog.close();
       });
       dialog.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          dialog.close();
+          return;
+        }
         const choices = entries
           .filter((entry) => !entry.hidden)
           .map((entry) => entry.firstElementChild as HTMLElement);
@@ -182,8 +204,12 @@ const posts = await getSortedPosts(lang);
 
 <style>
   .trigger {
-    min-width: 2rem;
-    min-height: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 6px;
+    margin-right: 0.55rem;
+    color: var(--secondary);
+    min-height: 1.5rem;
     font-family: var(--font-mono);
     font-size: 0.8rem;
   }
@@ -235,8 +261,8 @@ const posts = await getSortedPosts(lang);
     width: 2rem;
     height: 2rem;
   }
-  @media (max-width: 44rem) {
-    kbd {
+  @media (max-width: 56rem) {
+    .trigger {
       display: none;
     }
   }

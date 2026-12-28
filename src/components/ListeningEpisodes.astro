@@ -24,7 +24,7 @@ const shows = searchable ? [...new Set(items.map(showFor))] : [];
           type="search"
           aria-label={text.search}
           placeholder={text.search}
-          class="w-full min-w-0 rounded-lg border bg-transparent px-3 py-2 text-base"
+          class="w-full min-w-0 rounded-lg border bg-transparent px-3 py-2 text-base md:flex-1"
         />
         {shows.length > 1 && (
           <select
@@ -49,11 +49,11 @@ const shows = searchable ? [...new Set(items.map(showFor))] : [];
       </div>
     )
   }
-  <ul>
+  <ul class="episodes">
     {
       items.map((e) => (
         <li
-          class="border-b border-dashed last:border-0"
+          class="border-b border-dashed"
           data-show={searchable ? e.show_id : undefined}
           data-featured={searchable && e.featured ? "true" : undefined}
           data-summary={searchable && e.recommendation ? e.summary : undefined}

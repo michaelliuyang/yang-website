@@ -26,15 +26,12 @@ const postPath = getLocalizedPath(getPath(id, filePath), lang);
 
 const headerProps = {
   style: { viewTransitionName: slugifyStr(title) },
-  class: "text-lg font-medium decoration-dashed hover:underline",
+  class: "text-xl font-semibold leading-snug tracking-tight",
 };
 ---
 
-<li class="my-6">
-  <a
-    href={postPath}
-    class="inline-block text-lg font-medium text-accent decoration-dashed underline-offset-4 focus-visible:no-underline focus-visible:underline-offset-0"
-  >
+<li class="border-b py-6 last:border-0">
+  <a href={postPath} class="inline-block mb-2 hover:text-accent">
     {
       variant === "h2" ? (
         <h2 {...headerProps}>{title}</h2>
@@ -44,5 +41,5 @@ const headerProps = {
     }
   </a>
   <Datetime {pubDatetime} {modDatetime} {timezone} {lang} />
-  <p>{description}</p>
+  <p class="text-secondary mt-2 leading-relaxed">{description}</p>
 </li>

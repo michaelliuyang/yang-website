@@ -1,0 +1,336 @@
+---
+import type { Lang } from "@/i18n/config";
+import type { Walk } from "@/data/walks";
+import { coverFor } from "@/data/listening";
+import { listeningCopy } from "@/data/listeningCopy";
+import Arrow from "@/assets/icons/IconArrowRight.svg";
+interface Props {
+  lang: Lang;
+  walks: Walk[];
+}
+const { lang, walks } = Astro.props;
+const zh = lang === "zh";
+---
+
+<listening-sampler>
+  <div class="player">
+    {
+      walks.length > 1 && (
+        <div class="steps">
+          <button
+            data-step="-1"
+            aria-label={zh ? "上一期" : "Previous episode"}
+          >
+            <Arrow class="size-4 rotate-180" />
+          </button>
+          <button data-step="1" aria-label={zh ? "下一期" : "Next episode"}>
+            <Arrow class="size-4" />
+          </button>
+        </div>
+      )
+    }
+    <div aria-live="polite">
+      {
+        walks.map((walk, i) => (
+          <div data-episode hidden={i !== 0}>
+            <div class="by">
+              {coverFor(walk.show) && (
+                <img src={coverFor(walk.show)} alt="" width="56" height="56" />
+              )}
+              <div>
+                <strong>
+                  {walk.show.name
+                    .split("｜")[0]
+                    .replace("True Imagination", "")}
+                </strong>
+                <div class="text-secondary text-sm">
+                  {walk.code}　/　{walk.subject}
+                </div>
+              </div>
+            </div>
+            <div
+              class="rail"
+              role="group"
+              aria-label={zh ? "选择听记片段" : "Choose a passage"}
+            >
+              {walk.moments.map((m, j) => (
+                <button
+                  data-default={walk.index === j ? "true" : undefined}
+                  aria-pressed={walk.index === j}
+                  title={m.title}
+                >
+                  <span class="bars" aria-hidden="true">
+                    {Array.from({ length: 17 }, (_, k) => (
+                      <i
+                        style={{
+                          height:
+                            12 +
+                            80 *
+                              Math.abs(
+                                Math.sin(j * 7 + k * 1.7 + i) *
+                                  Math.cos(k * 0.28 + j),
+                              ) +
+                            "%",
+                        }}
+                      />
+                    ))}
+                  </span>
+                  {m.time}
+                </button>
+              ))}
+            </div>
+            {walk.moments.map((m, j) => (
+              <div data-passage hidden={walk.index !== j}>
+                <div lang="zh">
+                  <h3>{m.title}</h3>
+                  <p class="recap">{m.recap}</p>
+                </div>
+                <div class="foot">
+                  <button data-open>
+                    {zh ? "展开这段" : "Read passage"} →
+                  </button>
+                  <a href={walk.noteUrl}>
+                    {zh ? "完整听记" : "All notes (Chinese)"} ↗
+                  </a>
+                </div>
+                <dialog class="sheet" aria-label={m.title}>
+                  <form method="dialog">
+                    <span>
+                      {walk.code}　/　{m.time}
+                    </span>
+                    <button aria-label={zh ? "关闭" : "Close"}>×</button>
+                  </form>
+                  <div class="sheet-body">
+                    <h3 lang="zh">{m.title}</h3>
+                    <p lang="zh" class="my-5 leading-loose whitespace-pre-line">
+                      {m.text}
+                    </p>
+                    <div class="flex flex-wrap justify-between gap-4 text-accent">
+                      <a href={walk.noteUrl}>
+                        {zh ? "完整听记" : "All notes (Chinese)"} →
+                      </a>
+                      {m.url && (
+                        <a href={m.url} rel="noreferrer">
+                          {listeningCopy[lang].originalChapter} ↗
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </dialog>
+              </div>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</listening-sampler>
+<script>
+  class ListeningSampler extends HTMLElement {
+    connectedCallback() {
+      const cards = [...this.querySelectorAll<HTMLElement>("[data-episode]")];
+      this.querySelectorAll<HTMLButtonElement>("[data-step]").forEach(
+        (button) => {
+          button.onclick = () =>
+            this.select(
+              cards.findIndex((c) => !c.hidden) + Number(button.dataset.step),
+            );
+        },
+      );
+      for (const card of cards) {
+        const buttons =
+          card.querySelectorAll<HTMLButtonElement>(".rail button");
+        const passages = card.querySelectorAll<HTMLElement>("[data-passage]");
+        buttons.forEach((button, i) => {
+          button.onclick = () => {
+            buttons.forEach((b, j) =>
+              b.setAttribute("aria-pressed", String(i === j)),
+            );
+            passages.forEach((p, j) => (p.hidden = i !== j));
+          };
+        });
+        for (const p of passages) {
+          p.querySelector<HTMLButtonElement>("[data-open]")!.onclick = () =>
+            p.querySelector("dialog")!.showModal();
+        }
+      }
+    }
+    select(index: number) {
+      const cards = this.querySelectorAll<HTMLElement>("[data-episode]");
+      cards.forEach((card, i) => {
+        card.hidden = i !== (index + cards.length) % cards.length;
+        if (!card.hidden)
+          card.querySelector<HTMLButtonElement>("[data-default]")?.click();
+      });
+    }
+  }
+  customElements.define("listening-sampler", ListeningSampler);
+</script>
+<style>
+  listening-sampler {
+    display: block;
+  }
+  .player {
+    background: var(--tint);
+    padding: 24px 26px 18px;
+    border-radius: 12px;
+    position: relative;
+  }
+  .by {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-right: 78px;
+  }
+  .by img {
+    border-radius: 7px;
+    box-shadow: 0 2px 6px #0002;
+  }
+  .by strong {
+    font-size: 1.125rem;
+  }
+  .steps {
+    position: absolute;
+    right: 24px;
+    top: 32px;
+    display: flex;
+    gap: 6px;
+  }
+  .steps button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #858da784;
+    border-radius: 50%;
+  }
+  .steps button:hover {
+    background: var(--background);
+    color: var(--accent);
+  }
+  .rail {
+    display: flex;
+    margin: 24px -4px 16px;
+  }
+  .rail button {
+    min-width: 0;
+    font: 0.75rem var(--font-mono);
+    color: var(--secondary);
+    padding: 0 4px 5px;
+    flex: 1;
+    display: grid;
+    gap: 10px;
+  }
+  .bars {
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+  }
+  .bars i {
+    background: currentColor;
+    display: block;
+    width: 3px;
+    border-radius: 3px;
+    opacity: 0.42;
+  }
+  .rail [aria-pressed="true"],
+  .rail button:hover {
+    color: var(--accent);
+    font-weight: bold;
+  }
+  .rail [aria-pressed="true"] i,
+  .rail button:hover i {
+    opacity: 1;
+  }
+  h3 {
+    font-size: 1.17rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+  .recap {
+    color: var(--secondary);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    min-height: 3.4em;
+    margin-top: 4px;
+  }
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    padding-top: 9px;
+    border-top: 1px dashed #9097a8a0;
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
+  .foot > * {
+    padding-block: 6px;
+  }
+  .foot:before,
+  .foot:after {
+    content: "";
+    position: absolute;
+    bottom: 51px;
+    width: 18px;
+    height: 18px;
+    background: var(--background);
+    border-radius: 50%;
+    left: -9px;
+  }
+  .foot:after {
+    left: auto;
+    right: -9px;
+  }
+  .foot a:hover,
+  .foot button:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  @media (max-width: 65rem) {
+    .player {
+      padding: 18px 16px 14px;
+    }
+    .by {
+      gap: 9px;
+    }
+    .by img {
+      width: 44px;
+    }
+    .steps {
+      right: 12px;
+      top: 24px;
+      gap: 4px;
+    }
+    .bars i {
+      width: 2px;
+    }
+    .rail button {
+      font-size: clamp(0.59rem, 2.8vw, 0.73rem);
+      padding-inline: 1px;
+    }
+    .foot:before,
+    .foot:after {
+      bottom: 47px;
+    }
+  }
+  @media (max-width: 23rem) {
+    .by img {
+      display: none;
+    }
+    .by strong {
+      font-size: 1rem;
+    }
+  }
+  @media (scripting: none) {
+    .steps,
+    .rail,
+    .foot button {
+      display: none;
+    }
+    .by {
+      margin-bottom: 1rem;
+    }
+  }
+</style>
