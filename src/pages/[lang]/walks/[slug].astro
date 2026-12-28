@@ -24,7 +24,11 @@ const zh = lang === "zh";
 
 <Layout title={walk.question + " | YANG"} description={walk.lead}>
   <Header />
-  <main class="personal-page" id="main-content" data-pagefind-body>
+  <main
+    class="personal-page reading-width"
+    id="main-content"
+    data-pagefind-body
+  >
     <a class="folio" href={zh ? "/" : "/en/"}
       >{zh ? "再走一圈" : "One more lap"}</a
     >

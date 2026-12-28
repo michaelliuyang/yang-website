@@ -70,7 +70,11 @@ for (const [lang, headings] of Object.entries(aboutHeadings)) {
   }
   const aboutPath = "src/data/about/" + lang + ".md";
   const about = fs.readFileSync(path.join(rootDir, aboutPath), "utf8");
-  const sections = about.split(/^## /m).slice(1);
+  const socials = fs.readFileSync(
+    path.join(rootDir, "src/data/about/socials-" + lang + ".md"),
+    "utf8",
+  );
+  const sections = (about + "\n" + socials).split(/^## /m).slice(1);
   for (const heading of headings) {
     const section = sections.find((text) => text.startsWith(heading + "\n"));
     if (!section?.slice(heading.length).trim()) {
