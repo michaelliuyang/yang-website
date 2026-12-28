@@ -1,5 +1,4 @@
 ---
-import Hr from "./Hr.astro";
 import Socials from "./Socials.astro";
 import { getLangFromUrl, t } from "@/i18n/utils";
 
@@ -15,9 +14,9 @@ const { noMarginTop = false, wide = false } = Astro.props;
 ---
 
 <footer
-  class:list={["w-full", { "mt-auto": !noMarginTop, "geek-footer-wide": wide }]}
+  class:list={["w-full", { "mt-auto": !noMarginTop, "site-width": wide }]}
 >
-  <Hr noPadding />
+  <hr />
   <div
     class="flex flex-col items-center justify-between py-6 sm:flex-row-reverse sm:py-4"
   >
@@ -38,12 +37,3 @@ const { noMarginTop = false, wide = false } = Astro.props;
     <a class="hover:text-accent" href="/llms.txt">llms.txt</a>
   </div>
 </footer>
-
-<style>
-  @media (min-width: 60rem) {
-    .geek-footer-wide {
-      max-width: 72rem;
-      padding-inline: 2rem;
-    }
-  }
-</style>

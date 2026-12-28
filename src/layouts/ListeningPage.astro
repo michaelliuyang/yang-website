@@ -47,14 +47,23 @@ const text = listeningCopy[lang];
     border-top: 1px solid var(--border);
   }
   .notes h2 {
-    font-size: 1.1rem;
+    font-size: 1.28rem;
     font-weight: 650;
     margin-bottom: 1rem;
   }
   .notes h2::before {
-    content: "## ";
+    content: "";
+    display: inline-block;
+    width: 1.1rem;
+    height: 2px;
+    vertical-align: middle;
+    background: var(--mark);
+    margin-right: 0.55rem;
     color: var(--accent);
     font-family: var(--font-mono);
+  }
+  .notes article {
+    font-size: 1.075rem;
   }
   .notes p {
     line-height: 1.85;

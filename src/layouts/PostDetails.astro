@@ -1,5 +1,6 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
+import { getWalks } from "@/data/walks";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
@@ -41,6 +42,11 @@ const {
 } = post.data;
 
 const { Content } = await render(post);
+const walk = (await getWalks(lang, posts)).find(
+  (item) =>
+    item.postUrl ===
+    getLocalizedPath(getPath(post.id, post.filePath), lang) + "/",
+);
 
 let ogImageUrl: string | undefined;
 
@@ -81,7 +87,7 @@ const allPosts = posts.map(({ data: { title }, id, filePath }) => ({
   filePath,
 }));
 
-const currentPostIndex = allPosts.findIndex(a => a.id === post.id);
+const currentPostIndex = allPosts.findIndex((a) => a.id === post.id);
 
 const prevPost = currentPostIndex !== 0 ? allPosts[currentPostIndex - 1] : null;
 const nextPost =
@@ -99,10 +105,7 @@ const nextPost =
     ]}
     data-pagefind-body
   >
-    <h1
-      transition:name={slugifyStr(title)}
-      class="inline-block text-2xl font-bold text-accent sm:text-3xl"
-    >
+    <h1 transition:name={slugifyStr(title)} class="page-title mt-6">
       {title}
     </h1>
     <div class="my-2 flex items-center gap-2">
@@ -123,12 +126,30 @@ const nextPost =
       <Content />
     </article>
 
+    {
+      walk && (
+        <a
+          href={walk.url}
+          class="mt-10 block rounded-xl bg-(--tint) p-6 hover:text-accent"
+          data-pagefind-ignore
+        >
+          <>
+            <span class="folio">
+              {lang === "zh"
+                ? "再走一圈 · 延伸阅读"
+                : "One more lap · Related reading"}
+            </span>
+            <strong class="mt-2 block text-xl">{walk.question} →</strong>
+          </>
+        </a>
+      )
+    }
     <hr class="my-8 border-dashed" />
 
     <EditPost class="sm:hidden" {hideEditPost} {post} />
 
     <ul class="mt-4 mb-8 sm:my-8">
-      {tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} {lang} />)}
+      {tags.map((tag) => <Tag tag={slugifyStr(tag)} tagName={tag} {lang} />)}
     </ul>
 
     <BackToTopButton {lang} />
@@ -142,12 +163,15 @@ const nextPost =
       {
         prevPost && (
           <a
-            href={getLocalizedPath(getPath(prevPost.id, prevPost.filePath), lang)}
+            href={getLocalizedPath(
+              getPath(prevPost.id, prevPost.filePath),
+              lang,
+            )}
             class="flex w-full gap-1 hover:opacity-75"
           >
             <IconChevronLeft class="inline-block flex-none rtl:rotate-180" />
             <div>
-              <span>{t(lang, 'post.previous')}</span>
+              <span>{t(lang, "post.previous")}</span>
               <div class="text-sm text-accent/85">{prevPost.title}</div>
             </div>
           </a>
@@ -156,11 +180,14 @@ const nextPost =
       {
         nextPost && (
           <a
-            href={getLocalizedPath(getPath(nextPost.id, nextPost.filePath), lang)}
+            href={getLocalizedPath(
+              getPath(nextPost.id, nextPost.filePath),
+              lang,
+            )}
             class="flex w-full justify-end gap-1 text-end hover:opacity-75 sm:col-start-2"
           >
             <div>
-              <span>{t(lang, 'post.next')}</span>
+              <span>{t(lang, "post.next")}</span>
               <div class="text-sm text-accent/85">{nextPost.title}</div>
             </div>
             <IconChevronRight class="inline-block flex-none rtl:rotate-180" />
@@ -218,7 +245,7 @@ const nextPost =
    *  allowing sharing of sections easily */
   function addHeadingLinks() {
     const headings = Array.from(
-      document.querySelectorAll("h2, h3, h4, h5, h6")
+      document.querySelectorAll("#article :is(h2,h3,h4,h5,h6)[id]"),
     );
     for (const heading of headings) {
       heading.classList.add("group");
@@ -242,7 +269,7 @@ const nextPost =
     // Translation texts based on lang
     const translations = {
       zh: { copy: "复制", copied: "已复制" },
-      en: { copy: "Copy", copied: "Copied" }
+      en: { copy: "Copy", copied: "Copied" },
     };
 
     const copyButtonLabel = translations[lang]?.copy || translations.en.copy;
@@ -297,6 +324,6 @@ const nextPost =
 
   /* Go to page start after page swap */
   document.addEventListener("astro:after-swap", () =>
-    window.scrollTo({ left: 0, top: 0, behavior: "instant" })
+    window.scrollTo({ left: 0, top: 0, behavior: "instant" }),
   );
 </script>

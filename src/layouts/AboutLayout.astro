@@ -1,4 +1,6 @@
 ---
+import { buildLog } from "@/data/buildLog";
+import { personal } from "@/data/personal";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Layout from "./Layout.astro";
@@ -18,15 +20,35 @@ const { lang, title, description } = Astro.props;
   <Header />
   <main id="main-content" class="personal-page">
     <article id="about">
-      <h1><span aria-hidden="true">~/</span>{title}</h1>
+      <div class="folio">YANG</div><h1 class="mt-4">{title}</h1>
       <slot />
     </article>
+    <details class="mt-8 border-t pt-5">
+      <summary class="text-secondary cursor-pointer font-semibold"
+        >{personal[lang].buildLog}</summary
+      >
+      {
+        buildLog.map(({ date, notes }) => (
+          <p class="mt-3 text-sm">
+            <time class="mr-3 font-mono">{date}</time>
+            {notes[lang].href ? (
+              <a class="text-accent" href={notes[lang].href}>
+                {notes[lang].text}
+              </a>
+            ) : (
+              notes[lang].text
+            )}
+          </p>
+        ))
+      }
+    </details>
   </main>
   <Footer />
 </Layout>
 
 <style>
   article {
+    font-size: 1.075rem;
     line-height: 1.85;
     overflow-wrap: anywhere;
   }
@@ -36,11 +58,6 @@ const { lang, title, description } = Astro.props;
     padding-top: 1.25rem;
     font-size: 1.1rem;
     font-weight: 650;
-  }
-  article :global(h2)::before {
-    content: "## ";
-    color: var(--accent);
-    font-family: var(--font-mono);
   }
   article :global(p) {
     margin-top: 0.85rem;

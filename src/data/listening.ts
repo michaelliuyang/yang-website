@@ -125,7 +125,6 @@ if (Object.keys(covers).some((path) => !approvedCovers.has(path)))
 
 // The exporter orders by share date, with undated public notes at the end.
 export const shared = episodes.filter((e) => e.published_at);
-export const recent = shared.slice(0, 3);
 for (const rows of [shows, episodes]) {
   if (
     new Set(rows.map((x) => x.slug)).size !== rows.length ||

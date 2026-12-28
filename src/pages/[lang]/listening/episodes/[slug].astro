@@ -1,4 +1,5 @@
 ---
+import { getWalks } from "@/data/walks";
 import { i18nConfig } from "@/i18n/config";
 import ListeningPage from "@/layouts/ListeningPage.astro";
 import ListeningEpisodes from "@/components/ListeningEpisodes.astro";
@@ -17,6 +18,9 @@ const { lang } = Astro.params;
 const { episode: e } = Astro.props;
 const s = showFor(e);
 const guide = e.reading;
+const walk = (await getWalks(lang)).find(
+  (item) => item.episode.slug === e.slug,
+);
 function groups<T extends object>(data: T) {
   return Object.entries(data) as [keyof T, NonNullable<T[keyof T]>][];
 }
@@ -213,6 +217,22 @@ const related = episodes.filter((item) => e.related_episodes.includes(item.id));
       <p>{text.source[e.verification]}{" "}{text.notice}</p>
     </footer>
   </article>
+  {
+    walk && (
+      <a
+        href={walk.url}
+        class="mt-8 block rounded-xl bg-(--tint) p-6"
+        data-pagefind-ignore
+      >
+        <>
+          <span class="folio">
+            {lang === "zh" ? "再走一圈 · 主题手记" : "One more lap · Essays"}
+          </span>
+          <strong class="mt-2 block text-xl">{walk.question} →</strong>
+        </>
+      </a>
+    )
+  }
   {
     related.length > 0 && (
       <section>
