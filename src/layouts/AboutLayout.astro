@@ -23,7 +23,7 @@ const { lang, title, description } = Astro.props;
       <div class="folio">YANG</div><h1 class="mt-4">{title}</h1>
       <slot />
     </article>
-    <details id="build-log" open class="mt-8 border-t pt-5">
+    <details id="build-log" class="mt-8 border-t pt-5">
       <summary class="text-secondary cursor-pointer font-semibold"
         >{personal[lang].buildLog}</summary
       >
