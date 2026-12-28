@@ -1,5 +1,7 @@
 ---
 import type { GetStaticPaths } from "astro";
+import { getCanonicalTagsWithCount } from "@/data/tags";
+import { getWalks } from "@/data/walks";
 import Main from "@/layouts/Main.astro";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
@@ -33,11 +35,24 @@ export const getStaticPaths = (async ({ paginate }) => {
 const { lang } = Astro.params;
 const { page } = Astro.props;
 
+const locale = lang as Lang;
+const zh = locale === "zh";
+const allPosts = await getSortedPosts(locale);
+const topics = getCanonicalTagsWithCount(allPosts, locale)
+  .filter((tag) => tag.count > 0)
+  .sort((a, b) => b.count - a.count)
+  .slice(0, 6);
+const walks = await getWalks(locale, allPosts);
 const pageTitle = SITE.i18n[lang as Lang].title;
 const yearFormat = new Intl.DateTimeFormat("en", {
   year: "numeric",
   timeZone: SITE.timezone,
 });
+const years = [
+  ...new Set(allPosts.map((post) => yearFormat.format(post.data.pubDatetime))),
+]
+  .sort()
+  .reverse();
 const postsByYear = new Map<string, typeof page.data>();
 for (const post of page.data) {
   const year = yearFormat.format(post.data.pubDatetime);
@@ -69,21 +84,127 @@ for (const post of page.data) {
       >
       <a href={`/${lang}/rss.xml`} class="text-accent hover:underline">RSS</a>
     </div>
-    {
-      [...postsByYear].map(([year, posts]) => (
-        <div class="mt-8 border-t pt-3">
-          <h2 class="font-mono text-sm font-semibold text-secondary">{year}</h2>
+    <div class="writing">
+      <div class="posts">
+        {
+          [...postsByYear].map(([year, posts]) => (
+            <div class="border-t pt-4">
+              <h2 class="font-mono text-sm font-semibold text-secondary">
+                {year}
+              </h2>
+              <ul>
+                {posts.map((post) => (
+                  <Card {...post} lang={lang as Lang} variant="h3" />
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+        <div class="mt-6"><Pagination {page} /></div>
+      </div>
+      <aside>
+        {
+          SITE.showArchives && (
+            <div>
+              <h2 class="folio">{zh ? "按年份" : "By year"}</h2>
+              <div class="years">
+                {years.map((year) => (
+                  <a href={`/${lang}/archives/#year-${year}`}>{year}</a>
+                ))}
+              </div>
+            </div>
+          )
+        }
+        <div>
+          <h2 class="folio">{zh ? "常用标签" : "Popular tags"}</h2>
           <ul>
-            {posts.map((post) => (
-              <Card {...post} lang={lang as Lang} variant="h3" />
-            ))}
+            {
+              topics.map(({ tag, tagName, count }) => (
+                <li>
+                  <a href={`/${lang}/tags/${tag}/`}>
+                    {tagName} <span>{count}</span>
+                  </a>
+                </li>
+              ))
+            }
           </ul>
         </div>
-      ))
-    }
+        {
+          walks.length > 0 && (
+            <div>
+              <h2 class="folio">
+                {zh ? "再走一圈 · 主题手记" : "One More Lap"}
+              </h2>
+              <ul class="walks">
+                {walks.map((walk) => (
+                  <li>
+                    <a href={walk.url}>
+                      {walk.question} <span>↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </aside>
+    </div>
   </Main>
 
-  <Pagination {page} />
-
-  <Footer noMarginTop={page.lastPage > 1} />
+  <Footer />
 </Layout>
+
+<style>
+  .writing {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 27%;
+    gap: 8%;
+    align-items: start;
+  }
+  aside {
+    font-size: 0.93rem;
+  }
+  aside > div {
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+  aside h2 {
+    margin-bottom: 0.8rem;
+  }
+  aside a {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.4rem 0;
+  }
+  aside a:hover {
+    color: var(--accent);
+  }
+  aside span {
+    font: 0.85rem/1.65 var(--font-mono);
+    color: var(--secondary);
+  }
+  .walks span {
+    color: var(--accent);
+  }
+  .years {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.25rem 1rem;
+    font: 0.92rem var(--font-mono);
+  }
+  .years a {
+    color: var(--accent);
+  }
+  .years a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 56rem) {
+    .writing {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+  }
+</style>

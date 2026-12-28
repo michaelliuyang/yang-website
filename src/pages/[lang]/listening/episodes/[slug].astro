@@ -33,6 +33,7 @@ const related = episodes.filter((item) => e.related_episodes.includes(item.id));
 <ListeningPage
   {lang}
   detail
+  reading
   title={e.title}
   description={(e.recommendation || e.summary || e.title).slice(0, 160)}
 >

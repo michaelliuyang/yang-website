@@ -13,6 +13,9 @@ const text = listeningCopy[lang];
 const profiles = shows.filter((s) => s.profile_public);
 const featured = episodes.filter((e) => e.featured).slice(0, 6);
 const latest = shared.filter((e) => !featured.includes(e)).slice(0, 5);
+// Undated notes stay accessible without being labeled as recent.
+const samples =
+  latest.length === 0 && featured.length === 0 ? episodes.slice(0, 4) : latest;
 ---
 
 <ListeningPage {lang} title={text.title} description={text.intro}>
@@ -56,9 +59,9 @@ const latest = shared.filter((e) => !featured.includes(e)).slice(0, 5);
     profiles.length > 0 && (
       <section>
         <h2>{text.recommendedShows}</h2>
-        <ul>
+        <ul class="grid gap-x-12 min-[960px]:grid-cols-2">
           {profiles.map((s) => (
-            <li class="border-b border-dashed py-5 first:pt-1 last:border-0 last:pb-0">
+            <li class="py-3">
               <a
                 href={`/${lang}/listening/shows/${s.slug}/`}
                 class="group grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 sm:items-start sm:gap-x-5"
@@ -124,10 +127,10 @@ const latest = shared.filter((e) => !featured.includes(e)).slice(0, 5);
     )
   }
   {
-    latest.length > 0 && (
+    samples.length > 0 && (
       <section>
-        <h2>{text.recent}</h2>
-        <ListeningEpisodes {lang} items={latest} />
+        <h2>{latest.length ? text.recent : text.episodes}</h2>
+        <ListeningEpisodes {lang} items={samples} />
       </section>
     )
   }
