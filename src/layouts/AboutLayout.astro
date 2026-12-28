@@ -33,16 +33,7 @@ const { lang, title, description } = Astro.props;
             <time datetime={date} class="text-secondary font-mono">
               {date}
             </time>
-            {notes[lang].href ? (
-              <a
-                class="text-accent underline-offset-4 hover:underline"
-                href={notes[lang].href}
-              >
-                {notes[lang].text}
-              </a>
-            ) : (
-              notes[lang].text
-            )}
+            <span>{notes[lang]}</span>
           </p>
         ))
       }
