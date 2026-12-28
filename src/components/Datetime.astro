@@ -43,7 +43,9 @@ const datetime = dayjs(isModified ? modDatetime : pubDatetime)
   .tz(postTimezone || SITE.timezone)
   .locale(dayjsLocaleMap[lang]);
 
-const date = datetime.format("D MMM, YYYY"); // e.g., '22 Mar, 2025'
+const date = datetime.format(
+  lang === "zh" ? "YYYY 年 M 月 D 日" : "D MMM, YYYY",
+);
 ---
 
 <div class:list={["flex items-center gap-x-2 opacity-80", className]}>
@@ -56,7 +58,7 @@ const date = datetime.format("D MMM, YYYY"); // e.g., '22 Mar, 2025'
   {
     isModified && (
       <span class:list={["text-sm", { "sm:text-base": size === "lg" }]}>
-        {t(lang, 'post.updated')}:
+        {t(lang, "post.updated")}:
       </span>
     )
   }

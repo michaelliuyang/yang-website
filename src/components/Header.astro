@@ -2,9 +2,10 @@
 import IconMoon from "@/assets/icons/IconMoon.svg";
 import IconSearch from "@/assets/icons/IconSearch.svg";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
+import Avatar from "./Avatar.astro";
 import CommandPalette from "./CommandPalette.astro";
-import LanguageSwitcher from "./LanguageSwitcher.astro";
-import { listeningCopy } from "@/data/listeningCopy";
+import Menu from "@/assets/icons/IconMenuDeep.svg";
+
 import { SITE } from "@/config";
 import { getLanguagePaths } from "@/i18n/paths";
 import { getLangFromUrl, t } from "@/i18n/utils";
@@ -14,10 +15,11 @@ const lang = getLangFromUrl(pathname);
 const [, , currentSection] = pathname.split("/");
 const activePage = Astro.props.activeNav ?? currentSection;
 const languagePaths = await getLanguagePaths(pathname);
+const other = lang === "zh" ? "en" : "zh";
 const links = [
   { path: "posts", label: t(lang, "nav.posts") },
+  { path: "listening", label: lang === "zh" ? "声迹" : "Listening" },
   { path: "projects", label: t(lang, "nav.projects") },
-  { path: "listening", label: listeningCopy[lang].nav },
   { path: "uses", label: t(lang, "nav.uses") },
   { path: "about", label: t(lang, "nav.about") },
 ];
@@ -35,20 +37,25 @@ export interface Props {
   >
     {t(lang, "nav.skip_to_content")}
   </a>
-  <div class="site-header-inner">
+  <div class="site-width site-header-inner">
     <a
       class="terminal-brand"
       href={lang === "zh" ? "/" : "/en/"}
       aria-label="YANG"
     >
-      yang<span>@</span>ly85<span>:~$</span>
+      <Avatar />yang<span>@</span>ly85<span>:~$</span>
     </a>
-    <nav aria-label={t(lang, "nav.main_navigation")}>
+    <nav id="site-nav" aria-label={t(lang, "nav.main_navigation")}>
+      <a
+        href={lang === "zh" ? "/" : "/en/"}
+        aria-current={!activePage ? "page" : undefined}
+        >{t(lang, "breadcrumb.home")}</a
+      >
       {
         links.map(({ path, label }) => (
           <a
             href={`/${lang}/${path}/`}
-            aria-current={activePage === path ? "true" : undefined}
+            aria-current={activePage === path ? "page" : undefined}
           >
             {label}
           </a>
@@ -62,8 +69,9 @@ export interface Props {
         aria-label={t(lang, "nav.search")}
         title={t(lang, "nav.search")}
       >
-        <IconSearch class="size-4" />
+        <IconSearch class="size-5" />
       </a>
+      <CommandPalette {lang} {links} {languagePaths} />
       {
         SITE.lightAndDarkMode && (
           <button
@@ -72,59 +80,92 @@ export interface Props {
             title={t(lang, "nav.toggle_theme")}
             aria-label={t(lang, "nav.toggle_theme")}
           >
-            <IconMoon class="size-4 dark:hidden" />
+            <IconMoon class="size-5 dark:hidden" />
             <IconSunHigh class="hidden size-4 dark:block" />
           </button>
         )
       }
-      <CommandPalette {lang} {links} {languagePaths} />
-      <LanguageSwitcher currentLang={lang} {languagePaths} />
+      <a
+        class="site-control text-sm font-semibold"
+        href={languagePaths[other] ?? `/${other}/`}
+        lang={other}
+        hreflang={other}
+        aria-label={other === "en" ? "English" : "中文"}
+        >{other === "en" ? "EN" : "中"}</a
+      >
+      <button
+        class="site-control menu"
+        id="nav-toggle"
+        aria-label={t(lang, "nav.main_navigation")}
+        aria-expanded="false"
+        aria-controls="site-nav"><Menu class="size-5" /></button
+      >
     </div>
   </div>
 </header>
 
+<script>
+  function initNav() {
+    const toggle = document.getElementById("nav-toggle");
+    if (!toggle) return;
+    toggle.onclick = () =>
+      toggle.setAttribute(
+        "aria-expanded",
+        String(toggle.getAttribute("aria-expanded") !== "true"),
+      );
+    toggle.closest("header")!.onkeydown = (event) => {
+      if (
+        event.key === "Escape" &&
+        toggle.getAttribute("aria-expanded") === "true"
+      ) {
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.focus();
+      }
+    };
+  }
+  initNav();
+  document.addEventListener("astro:after-swap", initNav);
+</script>
 <style>
   .site-header {
     position: sticky;
     top: 0;
     z-index: 20;
     background: var(--background);
-    border-bottom: 1px solid var(--border);
   }
   .site-header-inner {
+    position: relative;
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    gap: 0.75rem 1rem;
-    max-width: 72rem;
-    margin-inline: auto;
-    padding: 0.75rem 1rem;
-  }
-  .terminal-brand,
-  nav {
-    font-family: var(--font-mono);
+    min-height: 5.2rem;
+    border-bottom: 1px solid var(--border);
   }
   .terminal-brand {
-    font-weight: 700;
+    display: flex;
+    align-items: center;
+    font: 700 1.06rem var(--font-mono);
+    letter-spacing: -0.055em;
     white-space: nowrap;
+    justify-self: start;
+  }
+  .terminal-brand :global(img) {
+    margin-right: 0.55rem;
   }
   .terminal-brand span,
   nav a:hover,
-  nav a[aria-current] {
+  nav a[aria-current],
+  .site-control:hover {
     color: var(--accent);
   }
   nav {
     display: flex;
-    justify-content: end;
-    gap: clamp(0.55rem, 2vw, 1rem);
-    font-size: 0.875rem;
+    gap: clamp(1rem, 2.4vw, 2.25rem);
+    font-weight: 500;
+    font-size: 0.94rem;
   }
   nav a {
-    padding-block: 0.35rem;
-  }
-  nav a[aria-current] {
-    text-decoration: underline;
-    text-underline-offset: 0.35em;
+    padding-block: 0.65rem;
   }
   .site-controls {
     display: flex;
@@ -133,39 +174,60 @@ export interface Props {
   }
   .site-control {
     display: grid;
-    width: 2rem;
-    height: 2rem;
     place-items: center;
+    width: 2.5rem;
+    height: 2.6rem;
   }
-  .site-control:hover {
-    color: var(--accent);
+  .menu {
+    display: none;
   }
-  @media (min-width: 60rem) {
-    .site-header-inner {
-      padding-inline: 2rem;
-    }
-  }
-  @media (max-width: 23rem) {
-    nav {
-      font-size: 0.77rem;
-    }
-    .terminal-brand {
-      font-size: 0.875rem;
-    }
-    .site-controls :global(#lang-btn svg) {
-      display: none;
-    }
-  }
-  @media (max-width: 48rem) {
+  @media (max-width: 56rem) {
     .site-header-inner {
       grid-template-columns: 1fr auto;
-      gap: 0.35rem 0.5rem;
+      min-height: 4.2rem;
+    }
+    .terminal-brand :global(img) {
+      width: 30px;
+      height: 30px;
+      margin-right: 0.4rem;
+    }
+    .menu {
+      display: grid;
     }
     nav {
       grid-area: 2 / 1 / auto / -1;
-      justify-content: start;
-      gap: clamp(0.65rem, 3vw, 1.25rem);
+      justify-content: space-between;
+      gap: 0 0.75rem;
       flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+    @media (scripting: enabled) {
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--background);
+        border-bottom: 1px solid var(--border);
+        padding: 0.6rem 0;
+      }
+      .site-header-inner:has([aria-expanded="true"]) nav {
+        display: flex;
+      }
+    }
+  }
+  @media (scripting: none) {
+    .menu {
+      display: none;
+    }
+  }
+  @media (max-width: 24rem) {
+    .terminal-brand {
+      font-size: 0.9rem;
+    }
+    .site-control {
+      width: 2.15rem;
     }
   }
 </style>

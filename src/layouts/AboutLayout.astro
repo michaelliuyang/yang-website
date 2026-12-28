@@ -1,4 +1,8 @@
 ---
+import { Image } from "astro:assets";
+import portrait from "@/assets/coffee-bean/portrait.webp";
+import { buildLog } from "@/data/buildLog";
+import { personal } from "@/data/personal";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Layout from "./Layout.astro";
@@ -18,15 +22,43 @@ const { lang, title, description } = Astro.props;
   <Header />
   <main id="main-content" class="personal-page">
     <article id="about">
-      <h1><span aria-hidden="true">~/</span>{title}</h1>
+      <div class="folio">YANG</div><h1 class="mt-4">{title}</h1>
       <slot />
     </article>
+    <aside>
+      <a href={`/${lang}/coffee-bean/`} class="bean">
+        <Image
+          src={portrait}
+          widths={[320, 520, 720]}
+          sizes="(min-width: 900px) 270px, 85vw"
+          alt=""
+        />
+        <span>{personal[lang].coffeeBean} →</span>
+      </a>
+      <slot name="socials" />
+      <details id="build-log" class="mt-8 border-t pt-5">
+        <summary class="text-secondary cursor-pointer font-semibold"
+          >{personal[lang].buildLog}</summary
+        >
+        {
+          buildLog.map(({ date, notes }) => (
+            <p class="mt-4 grid gap-x-5 gap-y-1 text-sm leading-relaxed">
+              <time datetime={date} class="text-secondary font-mono">
+                {date}
+              </time>
+              <span>{notes[lang]}</span>
+            </p>
+          ))
+        }
+      </details>
+    </aside>
   </main>
   <Footer />
 </Layout>
 
 <style>
   article {
+    font-size: 1.075rem;
     line-height: 1.85;
     overflow-wrap: anywhere;
   }
@@ -36,11 +68,6 @@ const { lang, title, description } = Astro.props;
     padding-top: 1.25rem;
     font-size: 1.1rem;
     font-weight: 650;
-  }
-  article :global(h2)::before {
-    content: "## ";
-    color: var(--accent);
-    font-family: var(--font-mono);
   }
   article :global(p) {
     margin-top: 0.85rem;
@@ -62,11 +89,63 @@ const { lang, title, description } = Astro.props;
   article :global(a:hover) {
     text-decoration: underline;
   }
-  article :global(ul:last-child) {
+  .personal-page {
+    max-width: 60rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28%;
+    align-items: start;
+    gap: 7%;
+  }
+  .bean {
+    display: block;
+  }
+  .bean img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5/4;
+    object-fit: cover;
+    border-radius: 0.8rem;
+  }
+  .bean span {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  aside :global(h2) {
+    font-weight: 650;
+    margin: 2rem 0 0.75rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+  }
+  aside :global(a:hover) {
+    color: var(--accent);
+  }
+  aside :global(ul) {
     display: flex;
-    gap: 0 1.25rem;
-    flex-wrap: wrap;
-    padding: 0;
-    list-style: none;
+    flex-direction: column;
+    font-size: 0.95rem;
+  }
+  aside :global(li a) {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.35rem 0;
+  }
+  aside :global(li a)::after {
+    content: "↗";
+    color: var(--accent);
+  }
+  @media (max-width: 56rem) {
+    .personal-page {
+      max-width: 46rem;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+    .bean img {
+      max-width: 24rem;
+      aspect-ratio: 3/2;
+    }
   }
 </style>

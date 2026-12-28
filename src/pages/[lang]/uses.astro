@@ -1,5 +1,5 @@
 ---
-import Toolbox from "@/assets/images/toolbox.svg";
+import Icon from "@/components/HomeIcon.astro";
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
 import { SITE } from "@/config";
@@ -52,10 +52,10 @@ const groups = [
   <main id="main-content" class="personal-page">
     <div class="mb-6 flex items-center justify-between gap-4">
       <div>
-        <h1><span aria-hidden="true">~/</span>{title}</h1>
+        <h1>{title}</h1>
         <p class="text-secondary mt-3">{text.intro}</p>
       </div>
-      <Toolbox class="w-20 shrink-0 sm:w-28" aria-hidden="true" />
+      <span class="text-accent text-5xl"><Icon name="tools" /></span>
     </div>
 
     {
@@ -139,12 +139,6 @@ const groups = [
   h2 {
     font-size: 1.1rem;
     font-weight: 650;
-  }
-  h2:not(.sr-only)::before {
-    content: "##";
-    font: 600 1rem var(--font-mono);
-    color: var(--accent);
-    margin-right: 0.65rem;
   }
   .agents {
     padding: 1.125rem 0;
@@ -285,6 +279,31 @@ const groups = [
     }
     .terminal ul {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 66rem) {
+    .apps ul,
+    .daily ul {
+      column-gap: 1.5rem;
+    }
+    .apps .tool,
+    .daily .tool {
+      display: flex;
+      align-items: center;
+      text-align: left;
+      gap: 0.9rem;
+    }
+    .apps .icon,
+    .daily .icon {
+      width: 3.1rem;
+      margin: 0;
+      flex: none;
+    }
+    h3 {
+      font-size: 1rem;
+    }
+    .terminal ul {
+      padding: 1.75rem 2rem;
     }
   }
   @media (max-width: 41.99rem) {

@@ -26,7 +26,9 @@ function setPreference() {
 function reflectPreference() {
   document.firstElementChild.setAttribute("data-theme", themeValue);
 
-  document.querySelector("#theme-btn")?.setAttribute("aria-label", themeValue);
+  document
+    .querySelector("#theme-btn")
+    ?.setAttribute("aria-pressed", String(themeValue === "dark"));
 
   // Get a reference to the body element
   const body = document.body;
@@ -49,7 +51,7 @@ function reflectPreference() {
 // set early so no page flashes / CSS is made aware
 reflectPreference();
 
-window.onload = () => {
+document.addEventListener("DOMContentLoaded", () => {
   function setThemeFeature() {
     // set on load so screen readers can get the latest value on the button
     reflectPreference();
@@ -65,7 +67,7 @@ window.onload = () => {
 
   // Runs on view transitions navigation
   document.addEventListener("astro:after-swap", setThemeFeature);
-};
+});
 
 // Set theme-color value before page transition
 // to avoid navigation bar color flickering in Android dark mode

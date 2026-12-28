@@ -11,15 +11,19 @@ interface Props {
   title: string;
   description: string;
   detail?: boolean;
+  reading?: boolean;
 }
-const { lang, title, description, detail } = Astro.props;
+const { lang, title, description, detail, reading } = Astro.props;
 const text = listeningCopy[lang];
 ---
 
 <Layout title={`${title} | ${SITE.i18n[lang].title}`} description={description}>
   <Header />
   <main
-    class="personal-page notes grow wrap-anywhere"
+    class:list={[
+      "personal-page notes grow wrap-anywhere",
+      { "reading-width": reading },
+    ]}
     id="main-content"
     data-pagefind-body
   >
@@ -46,15 +50,31 @@ const text = listeningCopy[lang];
     padding: 1.4rem 0 0;
     border-top: 1px solid var(--border);
   }
+  @media (min-width: 60rem) {
+    .notes:not(.reading-width) .episodes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 5%;
+    }
+  }
   .notes h2 {
-    font-size: 1.1rem;
+    font-size: 1.28rem;
     font-weight: 650;
     margin-bottom: 1rem;
   }
   .notes h2::before {
-    content: "## ";
+    content: "";
+    display: inline-block;
+    width: 1.1rem;
+    height: 2px;
+    vertical-align: middle;
+    background: var(--mark);
+    margin-right: 0.55rem;
     color: var(--accent);
     font-family: var(--font-mono);
+  }
+  .notes article {
+    font-size: 1.075rem;
   }
   .notes p {
     line-height: 1.85;

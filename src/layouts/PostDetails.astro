@@ -1,6 +1,8 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
+import { getWalks } from "@/data/walks";
 import Layout from "@/layouts/Layout.astro";
+import Avatar from "@/components/Avatar.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Tag from "@/components/Tag.astro";
@@ -40,7 +42,13 @@ const {
   hideEditPost,
 } = post.data;
 
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const sections = headings.filter(({ depth }) => depth === 2);
+const walk = (await getWalks(lang, posts)).find(
+  (item) =>
+    item.postUrl ===
+    getLocalizedPath(getPath(post.id, post.filePath), lang) + "/",
+);
 
 let ogImageUrl: string | undefined;
 
@@ -81,7 +89,7 @@ const allPosts = posts.map(({ data: { title }, id, filePath }) => ({
   filePath,
 }));
 
-const currentPostIndex = allPosts.findIndex(a => a.id === post.id);
+const currentPostIndex = allPosts.findIndex((a) => a.id === post.id);
 
 const prevPost = currentPostIndex !== 0 ? allPosts[currentPostIndex - 1] : null;
 const nextPost =
@@ -94,18 +102,29 @@ const nextPost =
   <main
     id="main-content"
     class:list={[
-      "mx-auto w-full max-w-app px-4 pb-12",
+      "site-width reading-width relative pb-12",
       { "mt-8": !SITE.showBackButton },
     ]}
     data-pagefind-body
   >
-    <h1
-      transition:name={slugifyStr(title)}
-      class="inline-block text-2xl font-bold text-accent sm:text-3xl"
-    >
+    <h1 transition:name={slugifyStr(title)} class="page-title mt-6">
       {title}
     </h1>
-    <div class="my-2 flex items-center gap-2">
+    <div class="my-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+      {
+        author === SITE.author ? (
+          <a
+            class="inline-flex items-center gap-2 text-sm font-semibold hover:text-accent"
+            href={`/${lang}/about/`}
+            rel="author"
+          >
+            <Avatar size={24} />
+            {author}
+          </a>
+        ) : (
+          <span>{author}</span>
+        )
+      }
       <Datetime {pubDatetime} {modDatetime} {timezone} {lang} size="lg" />
       <span
         aria-hidden="true"
@@ -116,6 +135,22 @@ const nextPost =
       >
       <EditPost {hideEditPost} {post} class="max-sm:hidden" />
     </div>
+    {
+      sections.length > 1 && (
+        <aside class="toc" data-pagefind-ignore>
+          <nav aria-label={lang === "zh" ? "本文目录" : "On this page"}>
+            <h2 class="folio">{lang === "zh" ? "本文目录" : "On this page"}</h2>
+            <ol class="mt-4 border-l">
+              {sections.map(({ slug, text }) => (
+                <li>
+                  <a href={`#${slug}`}>{text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
+      )
+    }
     <article
       id="article"
       class="app-prose mx-auto mt-8 max-w-app prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)"
@@ -123,12 +158,30 @@ const nextPost =
       <Content />
     </article>
 
+    {
+      walk && (
+        <a
+          href={walk.url}
+          class="mt-10 block rounded-xl bg-(--tint) p-6 hover:text-accent"
+          data-pagefind-ignore
+        >
+          <>
+            <span class="folio">
+              {lang === "zh"
+                ? "再走一圈 · 延伸阅读"
+                : "One more lap · Related reading"}
+            </span>
+            <strong class="mt-2 block text-xl">{walk.question} →</strong>
+          </>
+        </a>
+      )
+    }
     <hr class="my-8 border-dashed" />
 
     <EditPost class="sm:hidden" {hideEditPost} {post} />
 
     <ul class="mt-4 mb-8 sm:my-8">
-      {tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} {lang} />)}
+      {tags.map((tag) => <Tag tag={slugifyStr(tag)} tagName={tag} {lang} />)}
     </ul>
 
     <BackToTopButton {lang} />
@@ -142,12 +195,15 @@ const nextPost =
       {
         prevPost && (
           <a
-            href={getLocalizedPath(getPath(prevPost.id, prevPost.filePath), lang)}
+            href={getLocalizedPath(
+              getPath(prevPost.id, prevPost.filePath),
+              lang,
+            )}
             class="flex w-full gap-1 hover:opacity-75"
           >
             <IconChevronLeft class="inline-block flex-none rtl:rotate-180" />
             <div>
-              <span>{t(lang, 'post.previous')}</span>
+              <span>{t(lang, "post.previous")}</span>
               <div class="text-sm text-accent/85">{prevPost.title}</div>
             </div>
           </a>
@@ -156,11 +212,14 @@ const nextPost =
       {
         nextPost && (
           <a
-            href={getLocalizedPath(getPath(nextPost.id, nextPost.filePath), lang)}
+            href={getLocalizedPath(
+              getPath(nextPost.id, nextPost.filePath),
+              lang,
+            )}
             class="flex w-full justify-end gap-1 text-end hover:opacity-75 sm:col-start-2"
           >
             <div>
-              <span>{t(lang, 'post.next')}</span>
+              <span>{t(lang, "post.next")}</span>
               <div class="text-sm text-accent/85">{nextPost.title}</div>
             </div>
             <IconChevronRight class="inline-block flex-none rtl:rotate-180" />
@@ -171,6 +230,41 @@ const nextPost =
   </main>
   <Footer />
 </Layout>
+
+<style>
+  .toc {
+    display: none;
+  }
+  @media (min-width: 78rem) {
+    .toc {
+      display: block;
+      position: absolute;
+      left: calc(100% + 2.25rem);
+      top: 1.75rem;
+      bottom: 0;
+      width: 10.5rem;
+    }
+    .toc nav {
+      position: sticky;
+      top: 7.5rem;
+      max-height: calc(100vh - 9rem);
+      overflow: auto;
+    }
+    .toc a {
+      display: block;
+      padding: 0.42rem 0 0.42rem 0.8rem;
+      line-height: 1.55;
+      font-size: 0.84rem;
+      color: var(--secondary);
+      overflow-wrap: anywhere;
+    }
+    .toc a:hover,
+    .toc a:focus-visible {
+      color: var(--accent);
+      box-shadow: inset 2px 0 currentColor;
+    }
+  }
+</style>
 
 <script is:inline data-astro-rerun define:vars={{ lang }}>
   /** Create a progress indicator
@@ -218,7 +312,7 @@ const nextPost =
    *  allowing sharing of sections easily */
   function addHeadingLinks() {
     const headings = Array.from(
-      document.querySelectorAll("h2, h3, h4, h5, h6")
+      document.querySelectorAll("#article :is(h2,h3,h4,h5,h6)[id]"),
     );
     for (const heading of headings) {
       heading.classList.add("group");
@@ -242,7 +336,7 @@ const nextPost =
     // Translation texts based on lang
     const translations = {
       zh: { copy: "复制", copied: "已复制" },
-      en: { copy: "Copy", copied: "Copied" }
+      en: { copy: "Copy", copied: "Copied" },
     };
 
     const copyButtonLabel = translations[lang]?.copy || translations.en.copy;
@@ -297,6 +391,6 @@ const nextPost =
 
   /* Go to page start after page swap */
   document.addEventListener("astro:after-swap", () =>
-    window.scrollTo({ left: 0, top: 0, behavior: "instant" })
+    window.scrollTo({ left: 0, top: 0, behavior: "instant" }),
   );
 </script>
