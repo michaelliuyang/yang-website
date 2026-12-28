@@ -19,27 +19,6 @@ export default {
     toggle_theme: "切换明暗主题",
   },
 
-  // 语言切换
-  language: {
-    select: "选择语言",
-    current: "当前语言：{language}",
-  },
-
-  // 首页
-  home: {
-    greeting: "YANG",
-    rss_feed: "RSS 订阅",
-    description:
-      "🧑‍💻教育SaaS产品研发负责人 💪专注效率工具｜AI工作流｜数字生活实践 🐶普通打工牛马，一娃，一汪",
-    read_blog: "YANG",
-    readme: "README",
-    for_more_info: "了解更多信息。",
-    social_links: "社交链接",
-    featured: "置顶文章",
-    recent_posts: "最近文章",
-    all_posts: "所有文章",
-  },
-
   // 分页
   pagination: {
     prev: "上一页",
@@ -53,7 +32,6 @@ export default {
     next: "下一篇文章",
     copy: "复制",
     copied: "已复制",
-    edit: "编辑页面",
     back_to_top: "回到顶部",
     share: "分享这篇文章",
     go_back: "返回",
