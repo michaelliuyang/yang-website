@@ -1,38 +1,53 @@
-# build output
+# Astro, Pagefind and deployment output
 dist/
+.astro/
+/public/pagefind/
+/.vercel/
 /.listening-sync/
 
-# generated types
-.astro/
-
-# dependencies
+# Dependencies and caches
 node_modules/
+.pnpm-store/
+.eslintcache
+*.tsbuildinfo
 
-# logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# environment variables
+# Local environment and credentials
 .env
-.env.production
+.env.*
+!.env.example
+!.env.*.example
+.envrc
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_ed25519
 
-# macOS-specific files
+# Logs and test output
+*.log
+*.log.*
+/build-log.txt
+/coverage/
+/playwright-report/
+/test-results/
+
+# Local tools and editor state
 .DS_Store
-
-# jetbrains setting folder
 .idea/
-
-# AI
+.vscode/*.local.json
+*.swp
+*.swo
 .codex/
+.claude/settings.local.json
 .specify/
-
-# MD
+.spec-workflow/
 .obsidian/
-
-# pagefind
-
-public/pagefind
-
 .worktrees/
+
+# Local plans and review screenshots. Keep maintained docs such as listening.md.
+/docs/plans/
+/docs/previews/

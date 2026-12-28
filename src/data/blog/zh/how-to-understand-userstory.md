@@ -87,4 +87,4 @@ description: 介绍用户故事的定义、INVEST准则与估算思路，附模�
 
 ## 计划扑克估算
 
-参考：[计划扑克](http://142.171.229.92/technology/plan-poker/)
+参考：[计划扑克](/zh/posts/plan-poker/)
