@@ -85,4 +85,4 @@ Code quality, developer skill, and familiarity with the business all affect deli
 
 ## Planning Poker Estimation
 
-Reference: [Planning Poker](http://142.171.229.92/technology/plan-poker/)
+Reference: [Planning Poker](/en/posts/plan-poker/)
