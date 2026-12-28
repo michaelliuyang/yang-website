@@ -113,7 +113,7 @@ Google Code Review的描述
 # 参考
 
 - [Code Review最佳实践](https://www.cnblogs.com/dotey/p/11216430.html?hmsr=toutiao.io&utm_campaign=toutiao.io&utm_medium=toutiao.io&utm_source=toutiao.io)
-- [来，一起品品 Google 的 Code Review 规范](https://mp.weixin.qq.com/s?__biz=Mzg3NjU1NzM1Mw==&mid=2247487384&idx=1&sn=5ef9d9123eccafc9bdb59a40f01306cf&chksm=cf312adef846a3c86b19c526cd3263ac7b7f1f79088d538482813d02854643a26bfdc8e0f76e&token=1491313091&lang=zh_CN#rd)
+- [来，一起品品 Google 的 Code Review 规范](https://mp.weixin.qq.com/s?__biz=Mzg3NjU1NzM1Mw==&mid=2247487384&idx=1&sn=5ef9d9123eccafc9bdb59a40f01306cf&chksm=cf312adef846a3c86b19c526cd3263ac7b7f1f79088d538482813d02854643a26bfdc8e0f76e#rd)
 - [如何在团队中做好Code Review](https://mp.weixin.qq.com/s/R9e-2MbfBAcc1kCOZNRuYw)[](https://zhuanlan.zhihu.com/p/31581735?hmsr=toutiao.io&utm_campaign=toutiao.io&utm_medium=toutiao.io&utm_source=toutiao.io)
 - [【译】如何用人类的方式进行 Code Review（二）](https://zhuanlan.zhihu.com/p/31786640)
 - [Code Review 最佳实践](https://juejin.cn/post/6844903425587544071)
