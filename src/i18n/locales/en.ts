@@ -19,27 +19,6 @@ export default {
     toggle_theme: "Toggles light & dark",
   },
 
-  // Language switcher
-  language: {
-    select: "Select language",
-    current: "Language: {language}",
-  },
-
-  // Home page
-  home: {
-    greeting: "YANG",
-    rss_feed: "RSS Feed",
-    description:
-      "🧑‍💻 Head of R&D for an Education SaaS Product｜💪 Focused on productivity tools, AI workflows, and digital life practices｜🐶 An ordinary working professional — one kid, one dog",
-    read_blog: "Read the blog posts or check",
-    readme: "README",
-    for_more_info: "for more info.",
-    social_links: "Social Links",
-    featured: "Featured",
-    recent_posts: "Recent Posts",
-    all_posts: "All Posts",
-  },
-
   // Pagination
   pagination: {
     prev: "Prev",
@@ -53,7 +32,6 @@ export default {
     next: "Next Post",
     copy: "Copy",
     copied: "Copied",
-    edit: "Edit page",
     back_to_top: "Back To Top",
     share: "Share this post on",
     go_back: "Go back",

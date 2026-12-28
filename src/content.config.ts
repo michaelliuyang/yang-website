@@ -23,7 +23,6 @@ const createBlogSchema = (lang: Lang) =>
         ogImage: image().or(z.string()).optional(),
         description: z.string(),
         canonicalURL: z.string().optional(),
-        hideEditPost: z.boolean().optional(),
         timezone: z.string().optional(),
         lang: z.literal(lang).default(lang),
       }),
@@ -36,8 +35,6 @@ const blogEn = createBlogSchema("en");
 export const collections = {
   "blog-zh": blogZh,
   "blog-en": blogEn,
-  // 保留旧的 blog 集合名称以保持向后兼容（可选）
-  blog: blogZh, // 默认指向中文集合
 };
 
 /**
