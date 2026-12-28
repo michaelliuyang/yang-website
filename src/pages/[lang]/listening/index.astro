@@ -17,7 +17,7 @@ const latest = shared.filter((e) => !featured.includes(e)).slice(0, 5);
 
 <ListeningPage {lang} title={text.title} description={text.intro}>
   <div class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-3">
-    <h1 class="sm:self-end"><span aria-hidden="true">~/</span>{text.name}</h1>
+    <h1 class="sm:self-end">{text.name}</h1>
     <Tape class="w-16 sm:row-span-2 sm:w-36" aria-hidden="true" />
     <p class="text-secondary col-span-2 max-w-md sm:col-span-1 sm:self-start">
       {text.intro}

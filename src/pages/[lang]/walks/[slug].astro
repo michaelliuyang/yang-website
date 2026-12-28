@@ -1,0 +1,46 @@
+---
+import { getWalks } from "@/data/walks";
+import { i18nConfig } from "@/i18n/config";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Layout from "@/layouts/Layout.astro";
+import WalkStory from "@/components/WalkStory.astro";
+export async function getStaticPaths() {
+  const groups = await Promise.all(
+    i18nConfig.locales.map(async (lang) => {
+      const walks = await getWalks(lang);
+      return walks.map((walk, i) => ({
+        params: { lang, slug: walk.slug },
+        props: { walk, next: walks[(i + 1) % walks.length] },
+      }));
+    }),
+  );
+  return groups.flat();
+}
+const { lang } = Astro.params;
+const { walk, next } = Astro.props;
+const zh = lang === "zh";
+---
+
+<Layout title={walk.question + " | YANG"} description={walk.lead}>
+  <Header />
+  <main class="personal-page" id="main-content" data-pagefind-body>
+    <a class="folio" href={zh ? "/" : "/en/"}
+      >{zh ? "再走一圈" : "One more lap"}</a
+    >
+    <h1 class="mt-5">{walk.question}</h1>
+    <WalkStory {lang} {walk} />
+    {
+      next.slug !== walk.slug && (
+        <a
+          data-pagefind-ignore
+          class="block border-t py-6 text-accent"
+          href={next.url}
+        >
+          {zh ? "下一个问题" : "Next question"}　{next.question} →
+        </a>
+      )
+    }
+  </main>
+  <Footer />
+</Layout>

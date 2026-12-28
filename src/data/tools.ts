@@ -20,7 +20,7 @@ const obsidian = {
   en: "Connect listening notes and articles to questions I keep coming back to.",
 };
 
-export const recentTools = [codex, obsidian, subcast];
+export const recentTools = [subcast, codex, obsidian];
 
 export const agents = [
   { ...codex, zh: "主力 Agent", en: "Main agent" },

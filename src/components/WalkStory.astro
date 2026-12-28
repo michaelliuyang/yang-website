@@ -1,0 +1,49 @@
+---
+import type { Walk } from "@/data/walks";
+import type { Lang } from "@/i18n/config";
+interface Props {
+  walk: Walk;
+  lang: Lang;
+}
+const { walk, lang } = Astro.props;
+const zh = lang === "zh";
+const stops = [
+  [
+    zh ? "我写过" : "What I wrote",
+    walk.postTitle,
+    walk.article,
+    walk.postUrl,
+    zh ? "读原文" : "Read the essay",
+  ],
+  [
+    zh ? "我听到" : "What I heard",
+    walk.show.name + " · " + walk.code,
+    walk.story,
+    walk.noteUrl,
+    zh ? "读这期听记" : "Read the notes (Chinese)",
+  ],
+  [
+    zh ? "回到日常" : "Back to everyday life",
+    "",
+    walk.end,
+    walk.dest,
+    walk.cta,
+  ],
+];
+---
+
+<p class="my-6 text-lg leading-relaxed">{walk.lead}</p>
+{
+  stops.map(([label, title, description, url, action], i) => (
+    <div class="border-t py-5">
+      <span class="font-mono text-sm text-accent">
+        0{i + 1}　{label}
+      </span>
+      {title && <h2 class="mt-2 text-xl font-bold">{title}</h2>}
+      <p class="my-3 leading-loose">{description}</p>
+      <a class="text-accent font-medium hover:underline" href={url}>
+        {action} →
+      </a>
+    </div>
+  ))
+}

@@ -4,6 +4,9 @@
   /* ===== Override default Tailwind Typography styles ===== */
   .app-prose {
     @apply prose;
+    font-size: clamp(1.0625rem, 1.4vw, 1.125rem);
+    line-height: 1.86;
+    overflow-wrap: anywhere;
 
     h1,
     h2,
@@ -52,6 +55,8 @@
     }
 
     table {
+      display: block;
+      overflow-x: auto;
       th,
       td {
         @apply border border-border p-2;

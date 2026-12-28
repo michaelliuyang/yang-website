@@ -1,0 +1,26 @@
+---
+const paths = {
+  pen: "M14 5l5 5-10 10-6 1 1-6zm0 0 3-3 5 5-3 3M4 15l5 5M17 21h5",
+  phones:
+    "M3 16v-4a9 9 0 0 1 18 0v4M3 13h4v8H5a2 2 0 0 1-2-2zM21 13h-4v8h2a2 2 0 0 0 2-2z",
+  box: "M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10M7 4.5l10 5",
+  tools:
+    "M4 7h16a2 2 0 0 1 2 2v10H2V9a2 2 0 0 1 2-2ZM8 7V4h8v3M2 12h20m-15-1v3m10-3v3",
+  rotate: "M21 10a9 9 0 0 0-16-4L3 9m0-6v6h6M3 14a9 9 0 0 0 16 4l2-3m0 6v-6h-6",
+};
+interface Props {
+  name: keyof typeof paths;
+}
+---
+
+<svg
+  width="1.08em"
+  height="1.08em"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"><path d={paths[Astro.props.name]}></path></svg
+>
