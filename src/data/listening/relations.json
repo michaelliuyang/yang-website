@@ -30,6 +30,21 @@
         "xiaoyuzhou:6b15ae988b841ef58e578cb6"
       ],
       "slug": "platform-entry-and-control"
+    },
+    {
+      "id": "task-economics",
+      "type": "boundary",
+      "question": "Token 用得值，究竟是少花钱还是做成新产品？",
+      "description": "Freda 比同一任务达到同样效果的成本。黄东旭讲 DB9 时，原来没有可交付的版本。",
+      "conditions": [
+        "成熟任务要固定质量并计入失败重试",
+        "新项目要另看真实交付、实际付费，不能用预期收入代替"
+      ],
+      "episode_ids": [
+        "podwise:8012812",
+        "podwise:8712002"
+      ],
+      "slug": "task-economics"
     }
   ]
 }

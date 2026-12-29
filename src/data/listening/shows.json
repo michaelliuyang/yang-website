@@ -12,7 +12,8 @@
         "xiaoyuzhou:6b0c596e4f8498e1dc599fad",
         "xiaoyuzhou:6b0fdc498b841ef58e50e6d9",
         "xiaoyuzhou:6b15ae988b841ef58e578cb6",
-        "xiaoyuzhou:6b1ec5ec8b841ef58e632236"
+        "xiaoyuzhou:6b1ec5ec8b841ef58e632236",
+        "xiaoyuzhou:6b308b1243f8cfef37865313"
       ],
       "medium": "video_podcast",
       "creators": [
@@ -30,6 +31,11 @@
       "style": "轮流主持的圆桌，同一款工具常常能听到几种不同的使用体验。",
       "audience": "正在挑模型、做 AI 产品，或想把生成工具用进创作流程的人。",
       "picks": [
+        {
+          "episode_id": "xiaoyuzhou:6b308b1243f8cfef37865313",
+          "topic": "Agent 与产品设计",
+          "reason": "AJ 想分享旅行攻略，助手却发现里面还夹着三个人的账单。再听汤威讲 Mole 怎样避免误删文件。哪些事可以放心交给 Agent，哪些得先停下来问人？"
+        },
         {
           "episode_id": "xiaoyuzhou:6b1ec5ec8b841ef58e632236",
           "topic": "视频创作",
@@ -75,6 +81,18 @@
       "slug": "next-token",
       "profile_public": true,
       "cover": "covers/cover-402c01aba64a382c9131f1edb3504ffd3325f6af467faa816e5c7dfeb1dda1c2.png"
+    },
+    {
+      "id": "sv101",
+      "name": "硅谷101",
+      "episode_ids": [
+        "podwise:8064332",
+        "podwise:8259187",
+        "podwise:8650847",
+        "podwise:8712002"
+      ],
+      "slug": "sv101",
+      "profile_public": false
     },
     {
       "id": "xushi-zhijian",
@@ -180,6 +198,17 @@
       "slug": "xushi-zhijian",
       "profile_public": true,
       "cover": "covers/cover-f6753577d4f106bfb666d2ea38bdae7d910457d3555d74787e0435022ae1bf49.jpg"
+    },
+    {
+      "id": "zhang-xiaojun",
+      "name": "张小珺Jùn｜商业访谈录",
+      "episode_ids": [
+        "podwise:7838984",
+        "podwise:7949009",
+        "podwise:8012812"
+      ],
+      "slug": "zhang-xiaojun",
+      "profile_public": false
     }
   ]
 }
