@@ -91,8 +91,55 @@
         "podwise:8650847",
         "podwise:8712002"
       ],
+      "medium": "podcast",
+      "creators": [
+        "泓君"
+      ],
+      "platform": "小宇宙",
+      "homepage": "https://www.xiaoyuzhoufm.com/podcast/5e5c52c9418a84a04625e6cc",
+      "duration": "约 91 分钟",
+      "duration_sample": "小宇宙第 256–265 期时长中位数",
+      "intro": "同样是催发货，少了空调主机和少了赠品，客服该怎么处理？硅谷101 追着一张工单，问清 AI 能做哪一步，出了意外谁接手。",
+      "style": "主持人拿具体例子追问嘉宾，有时还把听众的质疑带回现场。创业者说快，下一问就是快在哪里、钱花得值不值。",
+      "audience": "想了解 AI 怎样进入团队日常工作、如何验收交付结果的人。",
+      "picks": [
+        {
+          "episode_id": "podwise:8650847",
+          "topic": "企业落地",
+          "reason": "06:51　同样催发货，少了一台空调和少了赠品，后台该走哪条路？"
+        },
+        {
+          "episode_id": "podwise:8064332",
+          "topic": "团队协作",
+          "reason": "09:52　产品、设计、研发都用了 AI，为什么还是互相等？"
+        },
+        {
+          "episode_id": "podwise:8712002",
+          "topic": "算一笔账",
+          "reason": "13:14　原本做不出来的产品，怎么给它算回报？"
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "需求从哪里来，错单在哪里拦？",
+          "text": "E240 05:47，Jove 先翻人工客服对话找高频问题。接上 E248 06:51，主机、配件和赠品三条路径说明，一类高频问题内部可能藏着相反的处理动作。试着把同一问法配上三张不同订单再验一次。",
+          "episode_ids": [
+            "podwise:8259187",
+            "podwise:8650847"
+          ]
+        },
+        {
+          "title": "团队交得快，客户也更早用上了吗？",
+          "text": "E238 09:52，Clark 描述各岗位分别加速后出现的错拍。E249 13:14，黄东旭讲一个原本做不出来的产品。前者要查等待时间，后者要查首次交付和实际回款。一张 Token 账单回答不了这两个问题。",
+          "episode_ids": [
+            "podwise:8064332",
+            "podwise:8712002"
+          ]
+        }
+      ],
       "slug": "sv101",
-      "profile_public": false
+      "profile_public": true,
+      "cover": "covers/cover-8d351c8023beac91d42ae87eebc813d5944418a5dff541b36d755682080552b2.jpg"
     },
     {
       "id": "xushi-zhijian",
@@ -207,8 +254,42 @@
         "podwise:7949009",
         "podwise:8012812"
       ],
+      "medium": "podcast",
+      "creators": [
+        "张小珺"
+      ],
+      "platform": "小宇宙",
+      "homepage": "https://www.xiaoyuzhoufm.com/podcast/626b46ea9cbbf0451cf5a962",
+      "duration": "约 184 分钟",
+      "duration_sample": "小宇宙第 152–161 期时长中位数",
+      "intro": "研究方向怎么选，训练用的卡怎么分？张小珺把时间拨回做决定的那一天，问嘉宾当时还有哪些选择，为什么放弃了另一条路。",
+      "style": "常在技术细节和个人经历之间来回追问。可以沿着一个人的选择听，也可以把同一道难题交给不同嘉宾回答。",
+      "audience": "想听研究者怎样选方向、技术团队怎样分配算力，或投资人如何衡量 AI 成本的人。",
+      "picks": [
+        {
+          "episode_id": "podwise:7949009",
+          "topic": "怎么选方向",
+          "reason": "1:49:56　姚顺宇从实验瓶颈解释，为什么看起来更接近老本行的路反而不适合他。"
+        },
+        {
+          "episode_id": "podwise:7838984",
+          "topic": "Agent 与团队",
+          "reason": "13:21　从一次心跳任务，听到模型和框架各自该管什么。"
+        }
+      ],
+      "comparisons": [
+        {
+          "title": "研究要平权，训练要有人拍板，冲突吗？",
+          "text": "第 138 期 2:00:15，罗福莉担心职位把研究意见排出了高下。第 140 期 2:02:53，姚顺宇关心的却是大笔资源下注时谁能服众、谁担责任。把一项新想法从提出到拿到卡的过程画出来，看看它在哪一关被挡住。",
+          "episode_ids": [
+            "podwise:7838984",
+            "podwise:7949009"
+          ]
+        }
+      ],
       "slug": "zhang-xiaojun",
-      "profile_public": false
+      "profile_public": true,
+      "cover": "covers/cover-cb7baa1a33264c670b707a26b6ee700e116c990e7cab2c8626f391b4fc5a6754.png"
     }
   ]
 }
