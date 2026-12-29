@@ -4,10 +4,18 @@
 
 ## 更新选集
 
-1. 在资料端复核分享范围。在知识库根目录用 `python3 -B tools/sync_podcast_site.py --check` 预览差异，确认目标后运行 `python3 -B tools/sync_podcast_site.py`。脚本用公开快照替换本项目的 `src/data/listening/`，清理撤回的单集和封面。不要复制本地阅读页、原始转写或私有索引。
+1. 在资料端复核分享范围。在知识库根目录用 `python3 -B tools/sync_podcast_site.py --check` 预览差异，确认目标后，普通增量运行 `python3 -B tools/sync_podcast_site.py --no-withdrawals`。若发现单集或节目页将被移除，脚本会停止。已明确撤回并核对过完整差异时才去掉此开关。脚本用公开快照替换本项目的 `src/data/listening/`，清理撤回的单集和封面。不要复制本地阅读页、原始转写或私有索引。
 2. 核对四份快照。单集和听记来自 `episodes.json`（v2）。节目、主题标签和关联数据分别来自 `shows.json`、`topics.json` 和 `relations.json`（均为 v1）。封面在 `covers/` 中，构建会检查缺图和多余图片。
 3. 数据发生变化时，同步脚本自动运行 `pnpm run build`。构建失败会恢复上一版快照和搜索索引。同步成功后可运行 `pnpm preview`。在 `/zh/listening/` 与 `/en/listening/` 检查精选、最近在听、归档筛选、节目推荐、单集跳转、时间戳与收听链接。检查站点搜索中没有已撤回的内容。
 4. 提交前检查数据差异。提交到公开仓库就会公开文件，之后下架网页也不会擦除 Git 历史。
+
+## 自动化预检
+
+在资料端运行 `python3 -B tools/sync_podcast_site.py --check --json`。退出码 0 表示与当前本地快照一致，1 表示有待复核差异，2 表示失败。先检查报告版本和 `status`，再看 `site_changed` 和 `changes`。只差本地导出产物时无需提交网站。检查通过也不代表网站已部署。
+
+- 核对公开单集数、节目页数、`profiles_hidden` 和 `first_shares`。节目有公开单集但没有公开画像时，可从归档访问，不进入「推荐播客」。先向作者确认公开意愿，不能自动开放画像。
+- 检查新增节目介绍和封面，逐条核对推荐与跨期选听只引用公开单集。检查撤回是否符合本次意图。旧版资料可能导致整批误撤回。
+- 写入后重新运行预检，确认无差异。PR 分支通过网站检查后核对同一提交的 Vercel 预览。合并后再复核生产页面。
 
 ## 分享日期
 
