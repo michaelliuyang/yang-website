@@ -4,6 +4,7 @@
   "version": "5.5.0",
   "scripts": {
     "dev": "astro dev",
+    "brand:assets": "node scripts/brand-assets.mjs",
     "build": "astro check && astro build && pnpm run links:check && pnpm run build:search && pnpm run copy:search",
     "build:search": "pnpm run build:search:zh && pnpm run build:search:en",
     "build:search:zh": "pagefind --site dist --glob \"zh/**/*.html\" --output-path dist/pagefind/zh",

@@ -12,7 +12,7 @@ const fonts = ["latin", "chinese-simplified"].map((subset) => ({
   data: readFileSync(`src/assets/fonts/noto-sans-sc-${subset}-700-normal.woff`),
   weight: 700 as const,
 }));
-const logo = readFileSync("src/assets/images/yang-logo.png").toString("base64");
+const logo = readFileSync("public/assets/logo.png").toString("base64");
 const walk = sharp("src/assets/images/walk.webp").resize(570).png().toBuffer();
 
 function image(data: string, width: number, height: number) {
