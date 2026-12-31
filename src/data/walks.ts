@@ -6,6 +6,11 @@ import getSortedPosts from "@/utils/getSortedPosts";
 // File names match across translations, even where published slugs differ.
 export const picks = [
   {
+    file: "my-2026",
+    zh: "到了四十多岁，又找到了小时候玩电脑的那股劲儿。",
+    en: "At 41, I’m having as much fun with a computer as I did as a kid.",
+  },
+  {
     file: "when-ai-is-more-useful-what-gives-life-value",
     zh: "拿掉效率这把尺子，怎么衡量自己的一天？",
     en: "How do I measure a day without counting what I got done?",
