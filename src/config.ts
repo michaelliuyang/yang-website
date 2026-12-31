@@ -4,7 +4,8 @@ export const SITE = {
   profile: "",
   title: "YANG's Blog",
   logo: {
-    src: "/assets/logo.png",
+    src: "/assets/logo.png?v=3d",
+    avatar: "/assets/yang-avatar.png?v=3d",
   },
   lightAndDarkMode: true,
   postPerPage: 10,

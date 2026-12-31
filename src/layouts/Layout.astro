@@ -69,13 +69,8 @@ const structuredData = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="300x300"
-      href={SITE.logo?.src ?? "/favicon.png"}
-    />
-    <link rel="apple-touch-icon" href={SITE.logo?.src ?? "/favicon.png"} />
+    <link rel="icon" type="image/png" sizes="180x180" href={SITE.logo.avatar} />
+    <link rel="apple-touch-icon" href={SITE.logo.src} />
     {
       languagePaths[lang] ? (
         <link rel="canonical" href={canonicalURL} />

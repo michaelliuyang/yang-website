@@ -142,11 +142,6 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   );
   io.observe($("#screen"));
 }
-const logo = $(".brand img"),
-  favicon = document.createElement("link");
-favicon.rel = "icon";
-favicon.href = logo.src;
-document.head.appendChild(favicon);
 function onSwipe(el, change) {
   let start;
   el.addEventListener(
