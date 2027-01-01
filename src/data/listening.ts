@@ -55,7 +55,7 @@ const reading = z.object({
   moments: z
     .array(cue.extend({ recap: z.string().min(1), url: https.nullable() }))
     .min(3)
-    .max(5),
+    .max(6),
   highlights: z.record(
     z.enum(["产品与工具", "实践", "趋势", "观点"]),
     z.array(cue),
